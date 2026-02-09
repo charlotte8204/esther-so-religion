@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del 7: Jämföra religionerna - Esthers religionskunskap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sidebar-bg:#f8f0f4;--card:#fff;--border:#e8d5d0;--text:#4a4a4a;--text-light:#6a6a6a;
+  --primary:#d4a5b5;--primary-dark:#c08a9e;--concept:#7ba5c4;--concept-bg:#e1ecf8;
+  --fact:#98d4a5;--fact-bg:#e1f8e8;--person:#d4a0a0;--person-bg:#f8e1e8;
+  --funfact:#c4a55a;--funfact-bg:#f8f4e1;--success:#98d4a5;--success-bg:#e1f8e8;
+  --warning:#e8a94e;--error:#d4a0a0;--pause-bg:#efe1f8;--hint-bg:#f5f0e8;
+  --task-border:#e8d5d0;
+}
+
+/* Progress bar fixed top */
+#progressBar{position:fixed;top:0;left:0;width:100%;height:6px;background:#e8d5d0;z-index:1000}
+#progressFill{height:100%;width:0%;background:var(--success);transition:width 0.5s ease;border-radius:0 3px 3px 0}
+
+body{font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.7;color:var(--text);background:linear-gradient(135deg, #fdf6f9 0%, #f0f4f8 100%);margin:0;padding-top:6px}
+
+/* 3-column layout */
+.layout{display:flex;min-height:100vh}
+
+/* Left sidebar */
+.left-sidebar{width:220px;min-width:220px;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:24px 16px;position:fixed;top:6px;left:0;height:calc(100vh - 6px);overflow-y:auto;z-index:10}
+.left-sidebar h2{font-size:17px;color:var(--primary-dark);margin-bottom:20px;line-height:1.4}
+.nav-list{list-style:none;padding:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.4;margin-bottom:4px;transition:background 0.2s;color:var(--text)}
+.nav-item:hover{background:rgba(212,165,181,0.1)}
+.nav-item.active{background:rgba(212,165,181,0.15);font-weight:bold;color:var(--primary-dark)}
+.nav-item.completed .nav-dot{background:var(--success);border-color:var(--success)}
+.nav-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all 0.3s}
+.nav-dot.active-dot{border-color:var(--primary);background:var(--primary)}
+.back-link{display:inline-flex;align-items:center;gap:6px;margin-top:30px;color:var(--primary);text-decoration:none;font-size:14px;padding:8px 0}
+.back-link:hover{color:var(--primary-dark);text-decoration:underline}
+
+/* Center content */
+.center{flex:1;max-width:650px;margin:0 auto;padding:30px 24px 60px;margin-left:220px;margin-right:200px}
+
+/* Right sidebar */
+.right-sidebar{width:200px;min-width:200px;background:var(--sidebar-bg);border-left:1px solid var(--border);padding:20px 14px;position:fixed;top:6px;right:0;height:calc(100vh - 6px);overflow-y:auto;z-index:10}
+.points-box{background:var(--funfact-bg);border:1px solid #d4c68a;border-radius:10px;padding:16px;text-align:center;margin-bottom:16px}
+.points-box .pts-num{font-size:32px;font-weight:bold;color:var(--funfact)}
+.points-box .pts-label{font-size:12px;color:#8a7430;text-transform:uppercase;letter-spacing:0.5px}
+.tips-box{background:var(--hint-bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px;font-size:14px;line-height:1.5;color:var(--text-light)}
+.tips-box strong{display:block;font-size:15px;color:var(--primary-dark);margin-bottom:6px}
+.pause-btn{width:100%;min-height:44px;background:var(--pause-bg);border:2px solid #c9b8e0;border-radius:12px;font-family:Verdana,sans-serif;font-size:15px;color:#6b5b8a;cursor:pointer;margin-bottom:12px;transition:all 0.2s}
+.pause-btn:hover{background:#e2d9f0;border-color:#b0a0c8}
+.font-controls{display:flex;gap:8px}
+.font-btn{flex:1;min-height:44px;background:var(--card);border:2px solid var(--border);border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;color:var(--text);cursor:pointer;transition:all 0.2s}
+.font-btn:hover{border-color:var(--primary)}
+
+/* Pause overlay */
+.pause-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(250,248,245,0.95);z-index:2000;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:30px}
+.pause-overlay.show{display:flex}
+.pause-msg{font-size:22px;color:var(--primary-dark);max-width:420px;line-height:1.6;margin-bottom:30px}
+.pause-dismiss{min-height:44px;padding:12px 32px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;transition:background 0.2s}
+.pause-dismiss:hover{background:var(--primary-dark)}
+
+/* Cards & content */
+.page-section{display:none}
+.page-section.active{display:block}
+h1{font-size:24px;color:var(--primary-dark);margin-bottom:4px}
+.goal-text{font-size:14px;color:var(--text-light);margin-bottom:20px;font-style:italic}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.card h3{font-size:18px;color:var(--primary-dark);margin-bottom:10px}
+.card p{margin-bottom:10px}
+.concept{color:#7ba5c4;font-weight:bold;border-bottom:2px dotted #7ba5c4}
+.fact{background:#e8f5e9;padding:2px 6px;border-radius:4px;font-weight:bold}
+.person{color:#d4a0a0;font-weight:bold}
+.funfact-box{background:#f8f4e1;border-left:3px solid #c4a55a;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+
+/* Task area */
+.task-area{border:2px solid var(--task-border);border-radius:12px;padding:20px;background:var(--card);margin-bottom:18px}
+.task-area h3{font-size:17px;color:var(--primary-dark);margin-bottom:14px}
+.task-area label{font-size:16px;display:block;margin-bottom:10px;line-height:1.5}
+
+/* True/False */
+.tf-group{display:flex;gap:12px;margin:10px 0}
+.tf-btn{flex:1;min-height:44px;padding:12px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:16px;color:var(--text);cursor:pointer;text-align:center;transition:all 0.2s}
+.tf-btn:hover:not(.locked){border-color:var(--primary);background:rgba(212,165,181,0.05)}
+.tf-btn.correct{border-color:var(--success);background:var(--success-bg);color:#2e5e3e}
+.tf-btn.wrong{border-color:var(--error);background:var(--person-bg);color:var(--error)}
+.tf-btn.locked{cursor:default;opacity:0.8}
+
+/* Match pairs */
+.match-container{margin:14px 0}
+.match-col-label{font-size:14px;font-weight:bold;color:var(--primary-dark);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.match-items{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.match-item{min-height:44px;padding:10px 16px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:15px;color:var(--text);cursor:pointer;transition:all 0.2s;user-select:none;line-height:1.4}
+.match-item:hover:not(.locked):not(.matched){border-color:var(--primary);background:rgba(212,165,181,0.05)}
+.match-item.selected{border-color:var(--primary);background:rgba(212,165,181,0.15);font-weight:bold}
+.match-item.matched{border-color:var(--success);background:var(--success-bg);color:#2e5e3e;cursor:default}
+.match-item.wrong-flash{border-color:var(--error);background:var(--person-bg);color:var(--error)}
+.match-item.locked{cursor:default;opacity:0.8}
+.match-pairs-display{margin-top:12px}
+.match-pair-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:8px 12px;background:var(--success-bg);border-radius:8px;font-size:15px;color:#2e5e3e}
+.match-pair-row .arrow-icon{color:var(--success);font-weight:bold}
+
+/* Textarea */
+.open-textarea{width:100%;min-height:120px;padding:14px 16px;border:2px solid var(--border);border-radius:10px;font-family:Verdana,sans-serif;font-size:16px;color:var(--text);line-height:1.6;resize:vertical;background:var(--card);transition:border-color 0.2s}
+.open-textarea:focus{outline:none;border-color:var(--primary)}
+.word-count{font-size:13px;color:var(--text-light);margin-top:4px}
+
+/* Reasoning support */
+.reasoning-box{background:var(--concept-bg);border:1px solid #b8cfe0;border-radius:10px;margin:14px 0;overflow:hidden}
+.reasoning-toggle{width:100%;padding:12px 16px;background:none;border:none;font-family:Verdana,sans-serif;font-size:15px;color:var(--primary-dark);cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;font-weight:bold}
+.reasoning-toggle .arrow{transition:transform 0.3s;font-size:12px}
+.reasoning-toggle.open .arrow{transform:rotate(90deg)}
+.reasoning-content{display:none;padding:0 16px 14px;font-size:15px;line-height:1.7}
+.reasoning-content.show{display:block}
+.reasoning-content ul{margin:8px 0 8px 18px;list-style:none}
+.reasoning-content ul li{margin-bottom:6px;font-style:italic;color:var(--text-light)}
+.reasoning-content ul li::before{content:'"';color:var(--primary)}
+.reasoning-content ul li::after{content:'"';color:var(--primary)}
+.reasoning-note{font-size:14px;color:var(--success);font-weight:bold;margin-top:8px}
+
+/* Model answer */
+.model-answer{background:var(--success-bg);border:1px solid #a3c9a8;border-radius:10px;padding:16px;margin:12px 0;display:none}
+.model-answer h4{font-size:15px;color:#2e5e3e;margin-bottom:6px}
+.model-answer p{font-size:15px;color:#3a5e42;margin:0}
+
+/* Self-assessment */
+.self-assess{background:var(--hint-bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0;display:none}
+.self-assess h4{font-size:15px;color:var(--primary-dark);margin-bottom:10px}
+.self-assess-btns{display:flex;gap:8px;flex-wrap:wrap}
+.assess-btn{min-height:44px;padding:10px 16px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:14px;color:var(--text);cursor:pointer;transition:all 0.2s}
+.assess-btn:hover{border-color:var(--primary)}
+.assess-btn.chosen{border-color:var(--success);background:var(--success-bg)}
+
+/* Feedback */
+.feedback{margin-top:12px;padding:14px 16px;border-radius:10px;font-size:16px;line-height:1.5;display:none}
+.feedback.success{background:var(--success-bg);border:1px solid #a3c9a8;color:#2e5e3e}
+.feedback.error{background:var(--person-bg);border:1px solid #ddb5ad;color:#7d3a30}
+.feedback.show{display:block}
+.points-anim{display:inline-block;font-weight:bold;color:var(--funfact);animation:popPoints 0.6s ease}
+@keyframes popPoints{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+/* Hints */
+.hint-area{margin-top:14px}
+.hint-btn{min-height:44px;padding:10px 20px;background:var(--hint-bg);border:2px solid var(--border);border-radius:12px;font-family:Verdana,sans-serif;font-size:15px;color:var(--text-light);cursor:pointer;transition:all 0.2s}
+.hint-btn:hover{border-color:var(--primary);color:var(--primary-dark)}
+.hint-text{margin-top:8px;padding:10px 14px;background:var(--hint-bg);border-radius:8px;font-size:15px;color:var(--text-light);font-style:italic;display:none}
+.hint-text.show{display:block}
+
+/* Buttons */
+.btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-primary{min-height:44px;padding:12px 28px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;transition:all 0.2s}
+.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn-primary:disabled{opacity:0.45;cursor:not-allowed}
+.btn-secondary{min-height:44px;padding:12px 20px;background:var(--card);color:var(--text-light);border:2px solid var(--border);border-radius:12px;font-family:Verdana,sans-serif;font-size:15px;cursor:pointer;transition:all 0.2s}
+.btn-secondary:hover{border-color:var(--primary);color:var(--primary-dark)}
+.btn-check{min-height:44px;padding:12px 24px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;transition:all 0.2s}
+.btn-check:hover:not(:disabled){background:var(--primary-dark)}
+.btn-check:disabled{opacity:0.45;cursor:not-allowed}
+
+/* Comparison table */
+.compare-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:10px;overflow:hidden;margin:14px 0;font-size:15px}
+.compare-table th{background:var(--primary);color:#fff;padding:12px 14px;text-align:left;font-weight:bold;font-size:14px}
+.compare-table th:first-child{width:30%}
+.compare-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table tr:nth-child(even) td{background:rgba(212,165,181,0.04)}
+.compare-table tr:nth-child(odd) td{background:var(--card)}
+
+/* Celebration page styles */
+.celebration-section{display:none}
+.celebration-section.active{display:block}
+.celebration-hero{text-align:center;padding:30px 20px;background:linear-gradient(135deg,#e1ecf8,#f5f0e8);border-radius:16px;border:2px solid var(--primary);margin-bottom:24px}
+.celebration-hero h1{font-size:28px;color:var(--success);margin-bottom:8px}
+.celebration-hero .big-star{font-size:48px;display:block;margin-bottom:12px}
+.celebration-hero p{font-size:17px;color:var(--text-light);margin-bottom:4px}
+.celebration-pts{font-size:36px;font-weight:bold;color:var(--funfact);margin:16px 0 8px}
+.celebration-pts-label{font-size:14px;color:#8a7430;text-transform:uppercase;letter-spacing:0.5px}
+
+.obj-checklist{list-style:none;padding:0;margin:14px 0}
+.obj-checklist li{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5}
+.obj-checklist li:last-child{border-bottom:none}
+.obj-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;margin-top:1px;transition:all 0.3s}
+.obj-check.done{background:var(--success);border-color:var(--success);color:#fff}
+.obj-check.pending{background:var(--hint-bg);border-color:var(--border);color:var(--text-light)}
+
+.stats-row{display:flex;gap:14px;margin:16px 0;flex-wrap:wrap}
+.stat-card{flex:1;min-width:140px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.stat-card .stat-num{font-size:28px;font-weight:bold;color:var(--primary-dark)}
+.stat-card .stat-label{font-size:12px;color:var(--text-light);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px}
+
+.skipped-box{background:var(--funfact-bg);border:1px solid #d4c68a;border-radius:10px;padding:16px;margin:16px 0}
+.skipped-box h4{font-size:15px;color:#8a7430;margin-bottom:8px}
+.skipped-box a{color:var(--primary);font-size:14px}
+
+.closing-msg{text-align:center;padding:20px;background:var(--concept-bg);border-radius:12px;margin-top:20px;font-size:16px;line-height:1.7;color:var(--primary-dark)}
+
+/* Confetti */
+.confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3000;overflow:hidden}
+.confetti-piece{position:absolute;width:10px;height:14px;border-radius:2px;top:-20px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateX(var(--drift)) rotate(720deg);opacity:0}}
+
+/* Responsive */
+@media(max-width:900px){
+  .left-sidebar,.right-sidebar{display:none}
+  .center{margin-left:0;margin-right:0;max-width:100%;padding:20px 16px 60px}
+  .mobile-header{display:flex !important;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--sidebar-bg);border-bottom:1px solid var(--border);position:sticky;top:6px;z-index:10}
+  .mobile-pts{font-weight:bold;color:var(--funfact);font-size:16px}
+  .mobile-pause{min-height:36px;padding:6px 14px;background:var(--pause-bg);border:1px solid #c9b8e0;border-radius:8px;font-family:Verdana,sans-serif;font-size:14px;color:#6b5b8a;cursor:pointer}
+  .compare-table{font-size:13px}
+  .compare-table th,.compare-table td{padding:8px 10px}
+  .stats-row{flex-direction:column}
+}
+@media(min-width:901px){
+  .mobile-header{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progressBar"><div id="progressFill"></div></div>
+
+<!-- Pause overlay -->
+<div class="pause-overlay" id="pauseOverlay">
+  <div class="pause-msg" id="pauseMsg"></div>
+  <button class="pause-dismiss" onclick="closePause()">Jag vill fortsätta</button>
+</div>
+
+<!-- Mobile header -->
+<div class="mobile-header">
+  <a href="index.html" style="color:var(--primary);text-decoration:none;font-size:14px">&larr; Start</a>
+  <span class="mobile-pts" id="mobilePts">0 p</span>
+  <button class="mobile-pause" onclick="openPause()">Paus</button>
+</div>
+
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<nav class="left-sidebar">
+  <h2>🔍 Del 7: Jämföra religionerna</h2>
+  <ul class="nav-list">
+    <li class="nav-item active" data-page="1" onclick="goToPage(1)">
+      <span class="nav-dot active-dot"></span>
+      <span>Likheter</span>
+    </li>
+    <li class="nav-item" data-page="2" onclick="goToPage(2)">
+      <span class="nav-dot"></span>
+      <span>Skillnader</span>
+    </li>
+    <li class="nav-item" data-page="3" onclick="goToPage(3)">
+      <span class="nav-dot"></span>
+      <span>Resonemang</span>
+    </li>
+    <li class="nav-item" data-page="4" onclick="goToPage(4)">
+      <span class="nav-dot"></span>
+      <span>Förhör dig själv</span>
+    </li>
+    <li class="nav-item" data-page="5" onclick="goToPage(5)">
+      <span class="nav-dot"></span>
+      <span>Avslutning</span>
+    </li>
+  </ul>
+  <a href="index.html" class="back-link">&larr; Tillbaka till start</a>
+</nav>
+
+<!-- CENTER CONTENT -->
+<main class="center">
+
+  <!-- ============ PAGE 1: Likheter ============ -->
+  <div class="page-section active" id="page1">
+    <h1>Likheter mellan hinduism och buddhism</h1>
+    <p class="goal-text">Mål: Du ska kunna nämna likheter mellan hinduism och buddhism.</p>
+
+    <div class="card">
+      <h3>Mycket gemensamt</h3>
+      <p>Hinduism och buddhism har mycket gemensamt:</p>
+      <ul style="margin:8px 0 8px 20px;line-height:2.2">
+        <li>Båda tror på <span class="concept">samsara</span> - det eviga kretsloppet</li>
+        <li>Båda tror på <span class="concept">återfödelse</span></li>
+        <li>Båda tror på <span class="concept">karma</span> - att handlingar har konsekvenser</li>
+        <li>Båda kommer från <span class="fact">Indien/Sydasien</span></li>
+        <li>Båda använder <span class="concept">meditation</span></li>
+        <li>Båda har som mål att bryta kretsloppet</li>
+      </ul>
+    </div>
+
+    <div class="task-area" id="task1">
+      <h3>Sant eller falskt?</h3>
+      <p style="font-size:16px;margin-bottom:12px"><em>"Både hinduism och buddhism tror på karma och återfödelse."</em></p>
+      <div class="tf-group" id="tfGroup1">
+        <button class="tf-btn" data-val="sant" onclick="checkPage1('sant')">Sant</button>
+        <button class="tf-btn" data-val="falskt" onclick="checkPage1('falskt')">Falskt</button>
+      </div>
+      <div class="hint-area">
+        <button class="hint-btn" id="hintBtn1" onclick="showHint(1)">Tips</button>
+        <div class="hint-text" id="hint1-1">Tänk på vad du läst om båda religionerna...</div>
+        <div class="hint-text" id="hint1-2">Vad har de gemensamt?</div>
+        <div class="hint-text" id="hint1-3">Ja, båda tror på karma OCH återfödelse.</div>
+      </div>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="next1" disabled onclick="goToPage(2)">Nästa &rarr;</button>
+      <button class="btn-secondary" onclick="skipPage(1)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 2: Skillnader ============ -->
+  <div class="page-section" id="page2">
+    <h1>Skillnader mellan hinduism och buddhism</h1>
+    <p class="goal-text">Mål: Du ska kunna nämna skillnader mellan hinduism och buddhism.</p>
+
+    <div class="card">
+      <h3>Trots likheterna finns stora skillnader</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Hinduism</th>
+            <th>Buddhism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gudar</strong></td>
+            <td><span class="fact">Tusentals gudar</span></td>
+            <td><span class="fact">Ofta inga gudar</span></td>
+          </tr>
+          <tr>
+            <td><strong>Grundare</strong></td>
+            <td><span class="fact">Ingen enskild grundare</span></td>
+            <td><span class="person">Siddharta Gautama (Buddha)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Kastsystem</strong></td>
+            <td><span class="fact">Ja</span></td>
+            <td><span class="fact">Nej</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mål</strong></td>
+            <td><span class="concept">Moksha</span></td>
+            <td><span class="concept">Nirvana</span></td>
+          </tr>
+          <tr>
+            <td><strong>Ålder</strong></td>
+            <td><span class="fact">Äldsta religionen</span></td>
+            <td><span class="fact">Ca 500 f.Kr.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="task-area" id="task2">
+      <h3>Para ihop rätt!</h3>
+      <p style="font-size:15px;margin-bottom:14px;color:var(--text-light)">Klicka först på ett begrepp, sedan på rätt religion. Para ihop alla fyra.</p>
+
+      <div class="match-col-label">Begrepp</div>
+      <div class="match-items" id="matchTerms">
+        <button class="match-item" data-term="tusentals" onclick="selectTerm(this)">Tusentals gudar</button>
+        <button class="match-item" data-term="inga" onclick="selectTerm(this)">Ofta inga gudar</button>
+        <button class="match-item" data-term="moksha" onclick="selectTerm(this)">Moksha</button>
+        <button class="match-item" data-term="nirvana" onclick="selectTerm(this)">Nirvana</button>
+      </div>
+
+      <div class="match-col-label">Religion</div>
+      <div class="match-items" id="matchReligions">
+        <button class="match-item" data-religion="hinduism" onclick="selectReligion(this)">Hinduism</button>
+        <button class="match-item" data-religion="buddhism" onclick="selectReligion(this)">Buddhism</button>
+      </div>
+
+      <div class="match-pairs-display" id="matchPairsDisplay"></div>
+
+      <div class="hint-area">
+        <button class="hint-btn" id="hintBtn2" onclick="showHint(2)">Tips</button>
+        <div class="hint-text" id="hint2-1">Vilken religion har gudar?</div>
+        <div class="hint-text" id="hint2-2">Hinduism = MÅNGA gudar, Buddhism = ofta INGA.</div>
+        <div class="hint-text" id="hint2-3">Moksha hör till hinduism, Nirvana till buddhism.</div>
+      </div>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="next2" disabled onclick="goToPage(3)">Nästa &rarr;</button>
+      <button class="btn-secondary" onclick="skipPage(2)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 3: Resonemang ============ -->
+  <div class="page-section" id="page3">
+    <h1>Resonemang: Jämföra religionerna</h1>
+    <p class="goal-text">Mål: Du ska kunna resonera om likheter och skillnader.</p>
+
+    <div class="reasoning-box">
+      <button class="reasoning-toggle" id="reasonToggle3" onclick="toggleReasoning('reason3')">
+        <span class="arrow">&#9654;</span> Så här kan du tänka när du jämför:
+      </button>
+      <div class="reasoning-content" id="reason3">
+        <ul>
+          <li>En likhet mellan hinduism och buddhism är att...</li>
+          <li>En skillnad är att hinduismen... medan buddhismen...</li>
+          <li>Jag tycker den viktigaste skillnaden är... eftersom...</li>
+          <li>Å ena sidan... å andra sidan...</li>
+        </ul>
+        <p class="reasoning-note">Det finns inget perfekt svar - dina tankar räknas!</p>
+      </div>
+    </div>
+
+    <div class="task-area" id="task3">
+      <h3>Beskriv med egna ord</h3>
+      <label for="open3">Beskriv minst två likheter och två skillnader mellan hinduism och buddhism.</label>
+      <textarea class="open-textarea" id="open3" placeholder="Skriv ditt svar här..."></textarea>
+      <div class="word-count" id="wc3">0 ord (minst 20)</div>
+      <div class="btn-row">
+        <button class="btn-check" id="check3" onclick="checkPage3()" disabled>Visa modellsvar</button>
+      </div>
+      <div class="model-answer" id="model3">
+        <h4>Modellsvar</h4>
+        <p>Likheter: Båda religionerna tror på samsara, karma och återfödelse. Båda kommer från Indien och använder meditation. Skillnader: Hinduismen har tusentals gudar medan buddhismen ofta inte har några gudar alls. Hinduismen har ingen enskild grundare men buddhismen grundades av Siddharta Gautama. Hinduismen har kastsystem men buddhismen har det inte.</p>
+      </div>
+      <div class="self-assess" id="assess3">
+        <h4>Hur kändes det? Jämför ditt svar med modellsvaret.</h4>
+        <div class="self-assess-btns">
+          <button class="assess-btn" onclick="selfAssess(3,'bra')">Jag är nöjd med mitt svar</button>
+          <button class="assess-btn" onclick="selfAssess(3,'ok')">Det var okej</button>
+          <button class="assess-btn" onclick="selfAssess(3,'igen')">Jag vill försöka igen</button>
+        </div>
+      </div>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="next3" disabled onclick="goToPage(4)">Nästa &rarr;</button>
+      <button class="btn-secondary" onclick="skipPage(3)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 4: Förhör ============ -->
+  <div class="page-section" id="page4">
+    <h1>Förhör dig själv - Jämförelse</h1>
+    <p class="goal-text">Utmaning! +20 poäng per fråga.</p>
+
+    <div class="reasoning-box">
+      <button class="reasoning-toggle" id="reasonToggle4" onclick="toggleReasoning('reason4')">
+        <span class="arrow">&#9654;</span> Så här kan du tänka:
+      </button>
+      <div class="reasoning-content" id="reason4">
+        <ul>
+          <li>En likhet mellan hinduism och buddhism är att...</li>
+          <li>En skillnad är att hinduismen... medan buddhismen...</li>
+          <li>Jag tycker den viktigaste skillnaden är... eftersom...</li>
+          <li>Å ena sidan... å andra sidan...</li>
+        </ul>
+        <p class="reasoning-note">Det finns inget perfekt svar - dina tankar räknas!</p>
+      </div>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="task-area" id="task4q1" style="margin-top:16px">
+      <h3>Fråga 1</h3>
+      <label for="open4q1">Förklara: Vad har hinduism och buddhism gemensamt när det gäller synen på livet?</label>
+      <textarea class="open-textarea" id="open4q1" placeholder="Skriv ditt svar här..."></textarea>
+      <div class="word-count" id="wc4q1">0 ord (minst 15)</div>
+      <div class="btn-row">
+        <button class="btn-check" id="check4q1" onclick="checkPage4Q(1)" disabled>Visa modellsvar</button>
+      </div>
+      <div class="model-answer" id="model4q1">
+        <h4>Modellsvar</h4>
+        <p>Båda religionerna tror att livet är ett kretslopp (samsara) av födelse, död och återfödelse. Båda tror att karma - våra handlingar - styr vad som händer i nästa liv. Och båda har som mål att bryta kretsloppet.</p>
+      </div>
+      <div class="self-assess" id="assess4q1">
+        <h4>Hur kändes det? Jämför ditt svar med modellsvaret.</h4>
+        <div class="self-assess-btns">
+          <button class="assess-btn" onclick="selfAssess4(1,'bra')">Jag är nöjd med mitt svar</button>
+          <button class="assess-btn" onclick="selfAssess4(1,'ok')">Det var okej</button>
+          <button class="assess-btn" onclick="selfAssess4(1,'igen')">Jag vill försöka igen</button>
+        </div>
+      </div>
+      <div class="feedback" id="fb4q1"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="task-area" id="task4q2">
+      <h3>Fråga 2</h3>
+      <label for="open4q2">Nämna tre skillnader mellan hinduism och buddhism.</label>
+      <textarea class="open-textarea" id="open4q2" placeholder="Skriv ditt svar här..."></textarea>
+      <div class="word-count" id="wc4q2">0 ord (minst 15)</div>
+      <div class="btn-row">
+        <button class="btn-check" id="check4q2" onclick="checkPage4Q(2)" disabled>Visa modellsvar</button>
+      </div>
+      <div class="model-answer" id="model4q2">
+        <h4>Modellsvar</h4>
+        <p>1. Hinduismen har tusentals gudar, buddhismen har ofta inga gudar. 2. Hinduismen har ingen grundare, buddhismen grundades av Buddha. 3. Hinduismen har kastsystem, buddhismen har det inte. 4. Hinduismen kallar målet moksha, buddhismen kallar det nirvana.</p>
+      </div>
+      <div class="self-assess" id="assess4q2">
+        <h4>Hur kändes det? Jämför ditt svar med modellsvaret.</h4>
+        <div class="self-assess-btns">
+          <button class="assess-btn" onclick="selfAssess4(2,'bra')">Jag är nöjd med mitt svar</button>
+          <button class="assess-btn" onclick="selfAssess4(2,'ok')">Det var okej</button>
+          <button class="assess-btn" onclick="selfAssess4(2,'igen')">Jag vill försöka igen</button>
+        </div>
+      </div>
+      <div class="feedback" id="fb4q2"></div>
+    </div>
+
+    <div class="btn-row" id="finishRow4" style="display:none">
+      <button class="btn-primary" onclick="goToPage(5)">Nästa &rarr; Avslutning</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="skipPage(4)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 5: Avslutning / Celebration ============ -->
+  <div class="page-section" id="page5">
+    <div class="celebration-hero">
+      <span class="big-star">&#11088;</span>
+      <h1>Fantastiskt jobbat, Esther!</h1>
+      <p>Du har gått igenom hela religionskunskapen.</p>
+      <div class="celebration-pts" id="celebPts">0</div>
+      <div class="celebration-pts-label">Poäng totalt</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="statPages">0</div>
+        <div class="stat-label">av 45 sidor klara</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statDels">0</div>
+        <div class="stat-label">av 7 delar klara</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Dina lärandemål</h3>
+      <p style="font-size:14px;color:var(--text-light);margin-bottom:10px">Här ser du vad du har lärt dig:</p>
+      <ul class="obj-checklist" id="objChecklist">
+        <li>
+          <span class="obj-check" id="obj1"></span>
+          <span>Beskriva hur synen på kristendom i Sverige har förändrats sedan 1800-talet</span>
+        </li>
+        <li>
+          <span class="obj-check" id="obj2"></span>
+          <span>Beskriva hur den svenska kyrkan har förändrats de senaste 100 åren</span>
+        </li>
+        <li>
+          <span class="obj-check" id="obj3"></span>
+          <span>Beskriva vad begreppet livsåskådning betyder och hur det påverkar människors liv</span>
+        </li>
+        <li>
+          <span class="obj-check" id="obj4"></span>
+          <span>Beskriva skillnaden mellan en religiös och en sekulär livsåskådning</span>
+        </li>
+        <li>
+          <span class="obj-check" id="obj5"></span>
+          <span>Beskriva och använda begrepp inom etik och moral</span>
+        </li>
+        <li>
+          <span class="obj-check" id="obj6"></span>
+          <span>Beskriva begreppen samsara, återfödelse och karma</span>
+        </li>
+        <li>
+          <span class="obj-check" id="obj7"></span>
+          <span>Beskriva heliga rum, experter, gudsyn, levnadsregler, ritualer, högtider och platser inom hinduism och buddhism</span>
+        </li>
+        <li>
+          <span class="obj-check" id="obj8"></span>
+          <span>Beskriva likheter och skillnader mellan hinduism och buddhism</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="skipped-box" id="skippedBox" style="display:none">
+      <h4 id="skippedTitle"></h4>
+      <div id="skippedLinks"></div>
+    </div>
+
+    <div class="closing-msg">
+      Du har lärt dig massor om religionskunskap! Kom ihåg - du kan alltid gå tillbaka och öva mer. Du är grym, Esther!
+    </div>
+
+    <div class="btn-row" style="justify-content:center;margin-top:24px">
+      <a href="index.html" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:14px 32px;font-size:17px">🎉 Tillbaka till startsidan</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="right-sidebar">
+  <div class="points-box">
+    <div class="pts-num" id="sidebarPts">0</div>
+    <div class="pts-label">Poäng</div>
+  </div>
+  <div class="tips-box">
+    <strong>💡 Tips</strong>
+    Läs texten i lugn takt. Du kan alltid gå tillbaka och läsa igen. Använd tipsen om du känner dig osäker.
+  </div>
+  <button class="pause-btn" onclick="openPause()">🧘 Ta en paus</button>
+  <div class="font-controls">
+    <button class="font-btn" onclick="changeFontSize(-2)" aria-label="Minska textstorlek">A-</button>
+    <button class="font-btn" onclick="changeFontSize(2)" aria-label="Öka textstorlek">A+</button>
+  </div>
+</aside>
+
+</div>
+
+<script>
+/* =========================================
+   ESTHER SO RELIGION - DEL 7: JÄMFÖRELSE
+   ========================================= */
+
+const PREFIX = 'esther-so-religion-';
+const TOTAL_PAGES = 5;
+let currentPage = 1;
+
+// Pause messages
+const pauseMessages = [
+  'Andas in... och ut. Du gör det jättebra, Esther!',
+  'En liten paus är bra för hjärnan. Vila ögonen ett tag.',
+  'Tänk på något som gör dig glad. Redo snart igen!',
+  'Ställ dig upp och sträcka på dig. Det känner kroppen!',
+  'Du är duktig som jobbar på. Vila lite nu.',
+  'Titta ut genom fönstret en stund. Vilken färg ser du mest av?',
+  'Rulla på axlarna, framåt och bakåt. Skön paus!',
+  'Tänk på det roligaste du gjort den här veckan.'
+];
+
+// ---- POINTS ----
+function getPoints() {
+  return parseInt(localStorage.getItem(PREFIX + 'points')) || 0;
+}
+function addPoints(n) {
+  const p = getPoints() + n;
+  localStorage.setItem(PREFIX + 'points', p);
+  updatePointsDisplay();
+  return p;
+}
+function updatePointsDisplay() {
+  const p = getPoints();
+  const el1 = document.getElementById('sidebarPts');
+  const el2 = document.getElementById('mobilePts');
+  if (el1) el1.textContent = p;
+  if (el2) el2.textContent = p + ' p';
+}
+
+// ---- PROGRESS BAR ----
+function updateProgress() {
+  let done = 0;
+  for (let i = 1; i <= TOTAL_PAGES; i++) {
+    if (localStorage.getItem(PREFIX + 'del7-page' + i + '-status') === 'completed') done++;
+  }
+  const pct = (done / TOTAL_PAGES) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  // Update nav dots
+  document.querySelectorAll('.nav-item').forEach(function(item) {
+    var pg = parseInt(item.dataset.page);
+    if (localStorage.getItem(PREFIX + 'del7-page' + pg + '-status') === 'completed') {
+      item.classList.add('completed');
+    }
+  });
+}
+
+// ---- NAV ----
+function goToPage(n) {
+  if (n < 1 || n > TOTAL_PAGES) return;
+  currentPage = n;
+  document.querySelectorAll('.page-section').forEach(function(s) { s.classList.remove('active'); });
+  var pg = document.getElementById('page' + n);
+  if (pg) pg.classList.add('active');
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(function(item) {
+    item.classList.remove('active');
+    item.querySelector('.nav-dot').classList.remove('active-dot');
+    if (parseInt(item.dataset.page) === n) {
+      item.classList.add('active');
+      item.querySelector('.nav-dot').classList.add('active-dot');
+    }
+  });
+  window.scrollTo(0, 0);
+  restorePageState(n);
+  // If page 5 (celebration), build it
+  if (n === 5) {
+    buildCelebration();
+  }
+}
+
+// ---- SKIP ----
+function skipPage(n) {
+  var nextP = n + 1;
+  if (nextP <= TOTAL_PAGES) {
+    enableNext(n);
+    goToPage(nextP);
+  }
+}
+
+function enableNext(n) {
+  var btn = document.getElementById('next' + n);
+  if (btn) btn.disabled = false;
+}
+
+function markComplete(n) {
+  localStorage.setItem(PREFIX + 'del7-page' + n + '-status', 'completed');
+  enableNext(n);
+  updateProgress();
+}
+
+// ---- HINTS ----
+function showHint(page) {
+  var hintCount = parseInt(localStorage.getItem(PREFIX + 'del7-page' + page + '-hints')) || 0;
+  var next = hintCount + 1;
+  if (next > 3) return;
+  var el = document.getElementById('hint' + page + '-' + next);
+  if (el) el.classList.add('show');
+  localStorage.setItem(PREFIX + 'del7-page' + page + '-hints', next);
+  if (next >= 3) {
+    var btn = document.getElementById('hintBtn' + page);
+    if (btn) btn.disabled = true;
+  }
+}
+
+// ---- FEEDBACK ----
+function showFeedback(id, msg, type) {
+  var el = document.getElementById(id);
+  el.className = 'feedback ' + type + ' show';
+  el.innerHTML = msg;
+}
+
+// ---- PAGE 1: TRUE/FALSE ----
+function checkPage1(val) {
+  var btns = document.querySelectorAll('#tfGroup1 .tf-btn');
+  var attempts = (parseInt(localStorage.getItem(PREFIX + 'del7-page1-attempts')) || 0) + 1;
+  localStorage.setItem(PREFIX + 'del7-page1-attempts', attempts);
+
+  btns.forEach(function(b) { b.classList.add('locked'); });
+
+  if (val === 'sant') {
+    localStorage.setItem(PREFIX + 'del7-page1-answer', val);
+    btns.forEach(function(b) {
+      if (b.dataset.val === 'sant') b.classList.add('correct');
+    });
+    addPoints(10);
+    showFeedback('fb1', 'Precis! Det är en av de stora likheterna - båda religionerna tror att våra handlingar (karma) påverkar vad som händer i nästa liv. <span class="points-anim">+10 poäng</span>', 'success');
+    markComplete(1);
+  } else {
+    btns.forEach(function(b) {
+      if (b.dataset.val === 'falskt') b.classList.add('wrong');
+      if (b.dataset.val === 'sant') b.classList.add('correct');
+    });
+    showFeedback('fb1', 'Det är faktiskt sant, Esther. Både hinduism och buddhism tror på karma och återfödelse - det är en av deras stora likheter.', 'error');
+    markComplete(1);
+  }
+}
+
+// ---- PAGE 2: MATCH PAIRS ----
+var matchCorrect = {
+  'tusentals': 'hinduism',
+  'inga': 'buddhism',
+  'moksha': 'hinduism',
+  'nirvana': 'buddhism'
+};
+var matchLabels = {
+  'tusentals': 'Tusentals gudar',
+  'inga': 'Ofta inga gudar',
+  'moksha': 'Moksha',
+  'nirvana': 'Nirvana'
+};
+var selectedTerm = null;
+var matchedPairs = [];
+var matchAttempts = 0;
+
+function selectTerm(btn) {
+  if (btn.classList.contains('matched') || btn.classList.contains('locked')) return;
+  // Deselect all terms
+  document.querySelectorAll('#matchTerms .match-item').forEach(function(b) { b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  selectedTerm = btn.dataset.term;
+  // Also deselect religions
+  document.querySelectorAll('#matchReligions .match-item').forEach(function(b) { b.classList.remove('selected'); });
+}
+
+function selectReligion(btn) {
+  if (!selectedTerm) return;
+  if (btn.classList.contains('locked')) return;
+
+  matchAttempts++;
+  var chosenReligion = btn.dataset.religion;
+  var correctReligion = matchCorrect[selectedTerm];
+
+  if (chosenReligion === correctReligion) {
+    // Correct match
+    matchedPairs.push({ term: selectedTerm, religion: chosenReligion });
+
+    // Mark term as matched
+    var termBtn = document.querySelector('#matchTerms .match-item[data-term="' + selectedTerm + '"]');
+    if (termBtn) termBtn.classList.add('matched');
+
+    // Show paired result
+    var display = document.getElementById('matchPairsDisplay');
+    var row = document.createElement('div');
+    row.className = 'match-pair-row';
+    row.innerHTML = matchLabels[selectedTerm] + ' <span class="arrow-icon">&harr;</span> ' + (chosenReligion === 'hinduism' ? 'Hinduism' : 'Buddhism');
+    display.appendChild(row);
+
+    selectedTerm = null;
+    document.querySelectorAll('#matchTerms .match-item').forEach(function(b) { b.classList.remove('selected'); });
+
+    // Check if all matched
+    if (matchedPairs.length === 4) {
+      addPoints(10);
+      showFeedback('fb2', 'Alla rätt, Esther! Du kan verkligen skillnaderna. <span class="points-anim">+10 poäng</span>', 'success');
+      localStorage.setItem(PREFIX + 'del7-page2-answer', JSON.stringify(matchedPairs));
+      markComplete(2);
+      // Lock everything
+      document.querySelectorAll('#matchTerms .match-item, #matchReligions .match-item').forEach(function(b) { b.classList.add('locked'); });
+    }
+  } else {
+    // Wrong match - flash
+    var termBtn = document.querySelector('#matchTerms .match-item[data-term="' + selectedTerm + '"]');
+    if (termBtn) termBtn.classList.add('wrong-flash');
+    btn.classList.add('wrong-flash');
+    setTimeout(function() {
+      if (termBtn) termBtn.classList.remove('wrong-flash');
+      btn.classList.remove('wrong-flash');
+    }, 800);
+
+    // After 3 wrong attempts, show feedback
+    if (matchAttempts >= 6 && matchedPairs.length < 4) {
+      showFeedback('fb2', 'Första gången är alltid det jobbigaste, Esther. Använd tipsen för att få hjälp!', 'error');
+    }
+
+    selectedTerm = null;
+    document.querySelectorAll('#matchTerms .match-item').forEach(function(b) { b.classList.remove('selected'); });
+  }
+}
+
+// ---- PAGE 3: OPEN QUESTION ----
+document.getElementById('open3').addEventListener('input', function() {
+  var words = this.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+  document.getElementById('wc3').textContent = words + ' ord (minst 20)';
+  document.getElementById('check3').disabled = words < 20;
+});
+
+function checkPage3() {
+  var answer = document.getElementById('open3').value.trim();
+  localStorage.setItem(PREFIX + 'del7-page3-answer', answer);
+  document.getElementById('model3').style.display = 'block';
+  document.getElementById('assess3').style.display = 'block';
+  document.getElementById('check3').disabled = true;
+}
+
+function selfAssess(page, level) {
+  var assessEl = document.getElementById('assess' + page);
+  assessEl.querySelectorAll('.assess-btn').forEach(function(b) { b.classList.remove('chosen'); });
+  event.target.classList.add('chosen');
+
+  if (level === 'igen') {
+    document.getElementById('open' + page).value = '';
+    document.getElementById('model' + page).style.display = 'none';
+    document.getElementById('assess' + page).style.display = 'none';
+    document.getElementById('check' + page).disabled = false;
+    var minWords = page === 3 ? 20 : 15;
+    document.getElementById('wc' + page).textContent = '0 ord (minst ' + minWords + ')';
+    return;
+  }
+
+  addPoints(10);
+  showFeedback('fb' + page, 'Bra jobbat, Esther! Du tar dig an det här riktigt bra. <span class="points-anim">+10 poäng</span>', 'success');
+  document.getElementById('open' + page).disabled = true;
+  markComplete(page);
+}
+
+// ---- PAGE 4: FORHOR ----
+var forhorState = { q1: false, q2: false };
+
+document.getElementById('open4q1').addEventListener('input', function() {
+  var words = this.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+  document.getElementById('wc4q1').textContent = words + ' ord (minst 15)';
+  document.getElementById('check4q1').disabled = words < 15;
+});
+
+document.getElementById('open4q2').addEventListener('input', function() {
+  var words = this.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+  document.getElementById('wc4q2').textContent = words + ' ord (minst 15)';
+  document.getElementById('check4q2').disabled = words < 15;
+});
+
+function checkPage4Q(qNum) {
+  var answer = document.getElementById('open4q' + qNum).value.trim();
+  localStorage.setItem(PREFIX + 'del7-forhor-fraga' + qNum, answer);
+  document.getElementById('model4q' + qNum).style.display = 'block';
+  document.getElementById('assess4q' + qNum).style.display = 'block';
+  document.getElementById('check4q' + qNum).disabled = true;
+}
+
+function selfAssess4(qNum, level) {
+  var assessEl = document.getElementById('assess4q' + qNum);
+  assessEl.querySelectorAll('.assess-btn').forEach(function(b) { b.classList.remove('chosen'); });
+  event.target.classList.add('chosen');
+
+  if (level === 'igen') {
+    document.getElementById('open4q' + qNum).value = '';
+    document.getElementById('model4q' + qNum).style.display = 'none';
+    document.getElementById('assess4q' + qNum).style.display = 'none';
+    document.getElementById('check4q' + qNum).disabled = false;
+    document.getElementById('wc4q' + qNum).textContent = '0 ord (minst 15)';
+    return;
+  }
+
+  forhorState['q' + qNum] = true;
+  addPoints(20);
+  showFeedback('fb4q' + qNum, 'Toppen, Esther! <span class="points-anim">+20 poäng</span>', 'success');
+  document.getElementById('open4q' + qNum).disabled = true;
+
+  // Save individual question status
+  localStorage.setItem(PREFIX + 'del7-forhor-fraga' + qNum + '-status', 'completed');
+
+  // Check if both done
+  if (forhorState.q1 && forhorState.q2) {
+    markComplete(4);
+    document.getElementById('finishRow4').style.display = 'flex';
+  }
+}
+
+// ---- PAGE 5: CELEBRATION / SUMMARY ----
+function buildCelebration() {
+  // Total points
+  var pts = getPoints();
+  document.getElementById('celebPts').textContent = pts;
+
+  // Count completed pages across ALL dels
+  var DELS = [
+    { key: 'del1', pages: 8 },
+    { key: 'del2', pages: 5 },
+    { key: 'del3', pages: 6 },
+    { key: 'del4', pages: 5 },
+    { key: 'del5', pages: 8 },
+    { key: 'del6', pages: 8 },
+    { key: 'del7', pages: 5 }
+  ];
+
+  var totalDone = 0;
+  var totalPages = 0;
+  var delsCompleted = 0;
+  var skippedDels = [];
+
+  DELS.forEach(function(d) {
+    var done = 0;
+    for (var i = 1; i <= d.pages; i++) {
+      if (localStorage.getItem(PREFIX + d.key + '-page' + i + '-status') === 'completed') done++;
+    }
+    totalDone += done;
+    totalPages += d.pages;
+    if (done === d.pages) {
+      delsCompleted++;
+    } else if (done < d.pages) {
+      var skipped = d.pages - done;
+      skippedDels.push({ key: d.key, skipped: skipped, total: d.pages, done: done });
+    }
+  });
+
+  document.getElementById('statPages').textContent = totalDone;
+  document.getElementById('statDels').textContent = delsCompleted;
+
+  // Learning objectives checklist (same logic as index.html)
+  // chk1+chk2 = del3 completed
+  // chk3+chk4 = del2 completed
+  // chk5 = del1 completed
+  // chk6 = del4 completed
+  // chk7 = del5+del6 completed
+  // chk8 = del7 pages 1-4 completed
+
+  function isDelComplete(delKey, pageCount) {
+    for (var i = 1; i <= pageCount; i++) {
+      if (localStorage.getItem(PREFIX + delKey + '-page' + i + '-status') !== 'completed') return false;
+    }
+    return true;
+  }
+
+  var del1Done = isDelComplete('del1', 8);
+  var del2Done = isDelComplete('del2', 5);
+  var del3Done = isDelComplete('del3', 6);
+  var del4Done = isDelComplete('del4', 5);
+  var del5Done = isDelComplete('del5', 8);
+  var del6Done = isDelComplete('del6', 8);
+
+  // chk8: del7 pages 1-4 completed
+  var del7p1to4 = true;
+  for (var i = 1; i <= 4; i++) {
+    if (localStorage.getItem(PREFIX + 'del7-page' + i + '-status') !== 'completed') { del7p1to4 = false; break; }
+  }
+
+  var objectives = [
+    { id: 'obj1', done: del3Done },
+    { id: 'obj2', done: del3Done },
+    { id: 'obj3', done: del2Done },
+    { id: 'obj4', done: del2Done },
+    { id: 'obj5', done: del1Done },
+    { id: 'obj6', done: del4Done },
+    { id: 'obj7', done: del5Done && del6Done },
+    { id: 'obj8', done: del7p1to4 }
+  ];
+
+  objectives.forEach(function(obj) {
+    var el = document.getElementById(obj.id);
+    if (obj.done) {
+      el.classList.add('done');
+      el.classList.remove('pending');
+      el.textContent = '\u2713';
+    } else {
+      el.classList.add('pending');
+      el.classList.remove('done');
+      el.textContent = '';
+    }
+  });
+
+  // Skipped pages
+  var totalSkipped = 0;
+  skippedDels.forEach(function(d) { totalSkipped += d.skipped; });
+
+  if (totalSkipped > 0) {
+    var box = document.getElementById('skippedBox');
+    box.style.display = 'block';
+    document.getElementById('skippedTitle').textContent = 'Du har hoppat över ' + totalSkipped + ' sidor. Vill du gå tillbaka?';
+    var linksHtml = '';
+    var delNames = {
+      'del1': 'Del 1: Etik och moral',
+      'del2': 'Del 2: Livsåskådning',
+      'del3': 'Del 3: Kristendomen i Sverige',
+      'del4': 'Del 4: Samsara och karma',
+      'del5': 'Del 5: Hinduismen',
+      'del6': 'Del 6: Buddhismen',
+      'del7': 'Del 7: Jämföra religionerna'
+    };
+    var delFiles = {
+      'del1': 'del1-etik-moral.html',
+      'del2': 'del2-livsaskadning.html',
+      'del3': 'del3-kristendomen.html',
+      'del4': 'del4-samsara-karma.html',
+      'del5': 'del5-hinduismen.html',
+      'del6': 'del6-buddhismen.html',
+      'del7': 'del7-jamforelse.html'
+    };
+    skippedDels.forEach(function(d) {
+      if (d.skipped > 0) {
+        linksHtml += '<div style="margin-bottom:6px"><a href="' + delFiles[d.key] + '">' + delNames[d.key] + '</a> (' + d.done + '/' + d.total + ' klara)</div>';
+      }
+    });
+    document.getElementById('skippedLinks').innerHTML = linksHtml;
+  }
+
+  // Mark page 5 as completed (celebration page)
+  localStorage.setItem(PREFIX + 'del7-page5-status', 'completed');
+  updateProgress();
+
+  // Launch confetti
+  launchConfetti();
+}
+
+// ---- REASONING TOGGLE ----
+function toggleReasoning(id) {
+  var content = document.getElementById(id);
+  var toggle = content.previousElementSibling;
+  content.classList.toggle('show');
+  toggle.classList.toggle('open');
+}
+
+// ---- CONFETTI ----
+function launchConfetti() {
+  var container = document.createElement('div');
+  container.className = 'confetti';
+  document.body.appendChild(container);
+  var colors = ['#d4a5b5','#98d4a5','#e8a94e','#d4a0a0','#c4a55a','#7ba5c4'];
+  for (var i = 0; i < 80; i++) {
+    var piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.animationDelay = Math.random() * 2 + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(function() { container.remove(); }, 6000);
+}
+
+// ---- PAUSE ----
+function openPause() {
+  var msg = pauseMessages[Math.floor(Math.random() * pauseMessages.length)];
+  document.getElementById('pauseMsg').textContent = msg;
+  document.getElementById('pauseOverlay').classList.add('show');
+}
+function closePause() {
+  document.getElementById('pauseOverlay').classList.remove('show');
+}
+
+// ---- FONT SIZE ----
+function changeFontSize(delta) {
+  var current = parseFloat(getComputedStyle(document.body).fontSize);
+  var newSize = Math.max(14, Math.min(28, current + delta));
+  document.body.style.fontSize = newSize + 'px';
+  localStorage.setItem(PREFIX + 'fontSize', newSize);
+}
+
+// ---- RESTORE STATE ----
+function restorePageState(n) {
+  if (n === 1) {
+    var status = localStorage.getItem(PREFIX + 'del7-page1-status');
+    if (status === 'completed') {
+      var answer = localStorage.getItem(PREFIX + 'del7-page1-answer');
+      document.querySelectorAll('#tfGroup1 .tf-btn').forEach(function(b) {
+        b.classList.add('locked');
+        if (b.dataset.val === 'sant') b.classList.add('correct');
+        if (answer && b.dataset.val !== 'sant' && b.dataset.val === answer) b.classList.add('wrong');
+      });
+      enableNext(1);
+      showFeedback('fb1', 'Du har redan svarat på den här frågan!', 'success');
+    }
+    var hints = parseInt(localStorage.getItem(PREFIX + 'del7-page1-hints')) || 0;
+    for (var i = 1; i <= hints; i++) {
+      var el = document.getElementById('hint1-' + i);
+      if (el) el.classList.add('show');
+    }
+    if (hints >= 3) { var btn = document.getElementById('hintBtn1'); if (btn) btn.disabled = true; }
+  }
+
+  if (n === 2) {
+    var status = localStorage.getItem(PREFIX + 'del7-page2-status');
+    if (status === 'completed') {
+      // Restore matched pairs
+      var saved = localStorage.getItem(PREFIX + 'del7-page2-answer');
+      if (saved) {
+        try {
+          var pairs = JSON.parse(saved);
+          matchedPairs = pairs;
+          var display = document.getElementById('matchPairsDisplay');
+          display.innerHTML = '';
+          pairs.forEach(function(p) {
+            var termBtn = document.querySelector('#matchTerms .match-item[data-term="' + p.term + '"]');
+            if (termBtn) termBtn.classList.add('matched');
+            var row = document.createElement('div');
+            row.className = 'match-pair-row';
+            row.innerHTML = matchLabels[p.term] + ' <span class="arrow-icon">&harr;</span> ' + (p.religion === 'hinduism' ? 'Hinduism' : 'Buddhism');
+            display.appendChild(row);
+          });
+        } catch(e) {}
+      }
+      document.querySelectorAll('#matchTerms .match-item, #matchReligions .match-item').forEach(function(b) { b.classList.add('locked'); });
+      enableNext(2);
+      showFeedback('fb2', 'Du har redan svarat på den här frågan!', 'success');
+    }
+    var hints = parseInt(localStorage.getItem(PREFIX + 'del7-page2-hints')) || 0;
+    for (var i = 1; i <= hints; i++) {
+      var el = document.getElementById('hint2-' + i);
+      if (el) el.classList.add('show');
+    }
+    if (hints >= 3) { var btn = document.getElementById('hintBtn2'); if (btn) btn.disabled = true; }
+  }
+
+  if (n === 3) {
+    var answer = localStorage.getItem(PREFIX + 'del7-page3-answer');
+    var status = localStorage.getItem(PREFIX + 'del7-page3-status');
+    if (answer) {
+      document.getElementById('open3').value = answer;
+      var words = answer.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+      document.getElementById('wc3').textContent = words + ' ord (minst 20)';
+    }
+    if (status === 'completed') {
+      document.getElementById('open3').disabled = true;
+      document.getElementById('check3').disabled = true;
+      enableNext(3);
+      showFeedback('fb3', 'Du har redan svarat på den här frågan!', 'success');
+    }
+  }
+
+  if (n === 4) {
+    // Restore Q1
+    var a1 = localStorage.getItem(PREFIX + 'del7-forhor-fraga1');
+    var s1 = localStorage.getItem(PREFIX + 'del7-forhor-fraga1-status');
+    if (a1) {
+      document.getElementById('open4q1').value = a1;
+      var words = a1.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+      document.getElementById('wc4q1').textContent = words + ' ord (minst 15)';
+    }
+    if (s1 === 'completed') {
+      document.getElementById('open4q1').disabled = true;
+      document.getElementById('check4q1').disabled = true;
+      forhorState.q1 = true;
+      showFeedback('fb4q1', 'Du har redan svarat på den här frågan!', 'success');
+    }
+
+    // Restore Q2
+    var a2 = localStorage.getItem(PREFIX + 'del7-forhor-fraga2');
+    var s2 = localStorage.getItem(PREFIX + 'del7-forhor-fraga2-status');
+    if (a2) {
+      document.getElementById('open4q2').value = a2;
+      var words = a2.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+      document.getElementById('wc4q2').textContent = words + ' ord (minst 15)';
+    }
+    if (s2 === 'completed') {
+      document.getElementById('open4q2').disabled = true;
+      document.getElementById('check4q2').disabled = true;
+      forhorState.q2 = true;
+      showFeedback('fb4q2', 'Du har redan svarat på den här frågan!', 'success');
+    }
+
+    if (forhorState.q1 && forhorState.q2) {
+      document.getElementById('finishRow4').style.display = 'flex';
+      markComplete(4);
+    }
+  }
+}
+
+// ---- INIT ----
+function init() {
+  // Restore font size
+  var savedSize = localStorage.getItem(PREFIX + 'fontSize');
+  if (savedSize) document.body.style.fontSize = savedSize + 'px';
+
+  updatePointsDisplay();
+  updateProgress();
+  restorePageState(1);
+
+  // Enable next buttons for completed pages
+  for (var i = 1; i <= TOTAL_PAGES; i++) {
+    if (localStorage.getItem(PREFIX + 'del7-page' + i + '-status') === 'completed') {
+      enableNext(i);
+    }
+  }
+}
+
+init();
+</script>
+</body>
+</html>

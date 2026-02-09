@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del 3: Kristendomen i Sverige - Esther</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fdf6f9;--sidebar-bg:#f8f0f4;--card:#fff;--border:#e8d5d0;--text:#4a4a4a;--text-light:#6a6a6a;
+  --primary:#d4a5b5;--primary-dark:#c08a9e;--concept:#7ba5c4;--concept-bg:#e1ecf8;
+  --fact:#7db89a;--fact-bg:#e1f8e8;--person:#d4a0a0;--person-bg:#f8e1e8;
+  --funfact:#c4a55a;--funfact-bg:#f8f4e1;--success:#98d4a5;--success-bg:#e1f8e8;
+  --warning:#e8a94e;--error:#d4a0a0;--pause-bg:#efe1f8;--hint-bg:#f8f4e1;
+}
+body{font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.7;color:var(--text);background:linear-gradient(135deg, #fdf6f9 0%, #f0f4f8 100%);min-height:100vh;margin:0}
+
+/* === LAYOUT === */
+.layout{display:flex;min-height:100vh}
+
+/* Left sidebar */
+.sidebar-left{width:220px;background:var(--sidebar-bg);padding:20px 16px;position:fixed;height:100vh;overflow-y:auto;border-right:1px solid var(--border);z-index:10}
+.sidebar-left h3{color:var(--primary-dark);font-size:15px;margin-bottom:16px;line-height:1.4}
+.nav-link{display:block;padding:8px 12px;margin-bottom:4px;border-radius:8px;text-decoration:none;color:var(--text-light);font-size:14px;transition:all 0.2s;cursor:pointer}
+.nav-link:hover{background:rgba(212,165,181,0.15)}
+.nav-link.active{background:var(--concept-bg);color:var(--primary-dark);font-weight:bold}
+.nav-link.completed{color:var(--success)}
+.nav-link.completed::before{content:"\2713 "}
+.nav-link.skipped{color:var(--warning)}
+.nav-link.skipped::before{content:"\2192 "}
+.back-link{display:block;margin-top:24px;padding:10px 12px;color:var(--primary);text-decoration:none;font-size:14px;border-radius:8px;transition:background 0.2s}
+.back-link:hover{background:rgba(212,165,181,0.15)}
+
+/* Center */
+.main{flex:1;margin-left:220px;margin-right:200px;padding:30px 40px;max-width:calc(100% - 420px);display:flex;justify-content:center}
+.main-inner{max-width:650px;width:100%}
+
+/* Right sidebar */
+.sidebar-right{width:200px;position:fixed;right:0;top:0;height:100vh;overflow-y:auto;padding:20px 14px;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--border);background:var(--bg)}
+
+.right-box{border-radius:12px;padding:14px;font-size:13px;line-height:1.5}
+.points-box{background:var(--funfact-bg);border:1px solid #e8d4a5;text-align:center}
+.points-box .pts-number{font-size:32px;font-weight:bold;color:var(--funfact)}
+.points-box .pts-label{color:#8a7430;font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
+.tips-box{background:var(--hint-bg);border:1px solid var(--border)}
+.tips-box .tips-title{font-weight:bold;color:var(--primary-dark);margin-bottom:6px;font-size:14px}
+.tips-box ul{list-style:none;padding:0}
+.tips-box li{padding:4px 0;font-size:13px;color:var(--text-light)}
+.tips-box li::before{content:"\2022 ";color:var(--primary)}
+.pause-box{background:var(--pause-bg);border:1px solid #d4c0e8;text-align:center}
+.pause-box .pause-title{font-weight:bold;color:#8b6b9b;margin-bottom:6px;font-size:14px}
+.pause-box p{font-size:12px;color:#8b6b9b;margin-bottom:8px}
+.pause-btn{background:#d4c0e8;border:none;padding:8px 16px;border-radius:12px;font-family:inherit;font-size:13px;color:#6a4a7a;cursor:pointer;min-height:44px;width:100%;transition:background 0.2s}
+.pause-btn:hover{background:#c4b0d8}
+.size-controls{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.size-btn{min-height:44px;min-width:44px;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-family:inherit;font-size:16px;color:var(--text);transition:all 0.2s}
+.size-btn:hover{border-color:var(--primary)}
+
+/* === PROGRESS BAR === */
+.progress-bar-container{position:fixed;top:0;left:220px;right:200px;height:6px;background:var(--border);z-index:20}
+.progress-bar{height:100%;background:linear-gradient(90deg, var(--primary), #e8b5c5);transition:width 0.4s ease;border-radius:0 3px 3px 0}
+
+/* === CONTENT === */
+.page-container{display:none}
+.page-container.active{display:block}
+
+.page-header{margin-bottom:20px}
+.page-label{font-size:13px;color:var(--text-light);margin-bottom:4px}
+.page-title{font-size:24px;color:var(--primary-dark);margin-bottom:6px}
+.page-goal{font-size:14px;color:var(--text-light);background:var(--concept-bg);padding:8px 14px;border-radius:8px;border-left:3px solid var(--concept);display:inline-block}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+
+.content-text{font-size:18px;line-height:1.8;margin-bottom:20px}
+.content-text p{margin-bottom:12px}
+
+/* Semantic spans */
+.concept{color:#7ba5c4;font-weight:bold;border-bottom:2px dotted #7ba5c4}
+.fact{background:#e1f8e8;padding:2px 6px;border-radius:4px;font-weight:bold}
+.person{color:#d4a0a0;font-weight:bold}
+.funfact-box{background:#f8f4e1;border-left:3px solid #c4a55a;padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+
+/* === TASK SECTION === */
+.task-section{background:#fef9f7;border:2px solid var(--border);border-radius:12px;padding:24px;margin-top:24px}
+.task-label{font-size:14px;color:var(--primary);font-weight:bold;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px}
+.task-question{font-size:18px;margin-bottom:16px;line-height:1.6}
+
+/* Fill-in */
+.fill-container{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;line-height:2.2;margin-bottom:16px}
+.fill-input{border:2px solid var(--primary);border-radius:8px;padding:8px 14px;font-size:18px;font-family:inherit;width:200px;text-align:center;transition:border-color 0.2s}
+.fill-input:focus{outline:none;border-color:var(--primary-dark);box-shadow:0 0 0 3px rgba(212,165,181,0.2)}
+.fill-input.correct{border-color:var(--success);background:var(--success-bg)}
+.fill-input.wrong{border-color:var(--error);background:#fce8e5}
+
+/* Multiple choice */
+.options-list{list-style:none;padding:0;margin-bottom:16px}
+.option-btn{display:block;width:100%;text-align:left;padding:14px 18px;margin-bottom:8px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:inherit;font-size:17px;color:var(--text);cursor:pointer;transition:all 0.2s;min-height:44px;line-height:1.5}
+.option-btn:hover{border-color:var(--primary);background:var(--concept-bg)}
+.option-btn.selected{border-color:var(--primary);background:var(--concept-bg);font-weight:bold}
+.option-btn.correct{border-color:var(--success);background:var(--success-bg);font-weight:bold}
+.option-btn.wrong{border-color:var(--error);background:#fce8e5}
+.option-btn:disabled{cursor:default;opacity:0.85}
+
+/* True/False */
+.tf-container{display:flex;gap:12px;margin-bottom:16px}
+.tf-btn{flex:1;padding:14px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:inherit;font-size:17px;font-weight:bold;color:var(--text);cursor:pointer;transition:all 0.2s;min-height:44px}
+.tf-btn:hover{border-color:var(--primary)}
+.tf-btn.selected{border-color:var(--primary);background:var(--concept-bg)}
+.tf-btn.correct{border-color:var(--success);background:var(--success-bg)}
+.tf-btn.wrong{border-color:var(--error);background:#fce8e5}
+
+/* Open question */
+.open-textarea{width:100%;min-height:120px;border:2px solid var(--border);border-radius:12px;padding:14px;font-family:inherit;font-size:17px;line-height:1.7;color:var(--text);resize:vertical;transition:border-color 0.2s}
+.open-textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(212,165,181,0.2)}
+.word-count{font-size:13px;color:var(--text-light);margin-top:6px;text-align:right}
+
+/* Reasoning support */
+.reasoning-box{background:var(--concept-bg);border:1px solid #c4d4e8;border-radius:12px;padding:18px;margin-bottom:16px}
+.reasoning-box .reasoning-title{font-weight:bold;color:var(--primary-dark);margin-bottom:10px;font-size:15px}
+.reasoning-box .starters{list-style:none;padding:0}
+.reasoning-box .starters li{padding:4px 0;font-size:15px;color:var(--concept);cursor:pointer;transition:color 0.2s}
+.reasoning-box .starters li:hover{color:var(--primary-dark)}
+.reasoning-box .starters li::before{content:'\201C ';font-weight:bold}
+.reasoning-box .starters li::after{content:' \201D'}
+.reasoning-box .encourage{font-size:14px;color:var(--text-light);margin-top:10px;font-style:italic}
+
+/* Self-assessment */
+.self-assess{background:var(--hint-bg);border-radius:12px;padding:18px;margin-top:16px;display:none}
+.self-assess .sa-title{font-weight:bold;color:var(--primary-dark);margin-bottom:10px;font-size:15px}
+.sa-options{display:flex;gap:8px;flex-wrap:wrap}
+.sa-btn{padding:10px 18px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:inherit;font-size:14px;cursor:pointer;min-height:44px;transition:all 0.2s}
+.sa-btn:hover{border-color:var(--primary)}
+.sa-btn.chosen{border-color:var(--success);background:var(--success-bg)}
+
+/* Buttons */
+.check-btn{background:var(--primary);color:#fff;border:none;padding:12px 28px;border-radius:12px;font-family:inherit;font-size:16px;cursor:pointer;min-height:44px;transition:all 0.2s;margin-top:8px}
+.check-btn:hover{background:var(--primary-dark)}
+.check-btn:disabled{background:#c8c3bc;cursor:not-allowed}
+
+/* Feedback */
+.feedback{margin-top:16px;padding:14px 18px;border-radius:12px;display:none;font-size:16px;line-height:1.6}
+.feedback.show{display:block}
+.feedback.correct{background:var(--success-bg);border:1px solid var(--success);color:#2d5e3a}
+.feedback.incorrect{background:#fce8e5;border:1px solid var(--error);color:#8a4a3e}
+
+/* Hints */
+.hints-section{margin-top:14px;margin-bottom:14px}
+.hint-btn{background:var(--hint-bg);border:2px solid var(--border);padding:8px 18px;border-radius:12px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--text-light);margin-right:8px;margin-bottom:8px;min-height:44px;transition:all 0.2s}
+.hint-btn:hover{border-color:var(--warning);color:var(--warning)}
+.hint-btn:disabled{opacity:0.4;cursor:not-allowed}
+.hint-btn:disabled:hover{border-color:var(--border);color:var(--text-light)}
+.hint-text{background:var(--funfact-bg);border-left:3px solid var(--funfact);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px;font-size:15px;display:none}
+.hint-text.show{display:block}
+
+/* Model answer */
+.model-answer{background:var(--concept-bg);border:1px solid #c4d4e8;border-radius:12px;padding:16px;margin-top:14px;display:none}
+.model-answer .ma-title{font-weight:bold;color:var(--primary-dark);margin-bottom:6px;font-size:14px}
+.model-answer p{font-size:15px;color:var(--text)}
+
+/* Navigation */
+.nav-buttons{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:10px;flex-wrap:wrap}
+.nav-btn{padding:12px 24px;border-radius:12px;text-decoration:none;font-family:inherit;font-size:15px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;transition:all 0.2s;border:2px solid transparent}
+.nav-btn.prev{background:var(--sidebar-bg);color:var(--text-light);border-color:var(--border)}
+.nav-btn.prev:hover{border-color:var(--primary)}
+.nav-btn.next{background:var(--primary);color:#fff;font-weight:bold;border-color:var(--primary)}
+.nav-btn.next:hover{background:var(--primary-dark)}
+.nav-btn.next.locked{background:#c8c3bc;border-color:#c8c3bc;cursor:not-allowed;pointer-events:none}
+.skip-btn{background:transparent;border:2px solid var(--border);padding:10px 20px;border-radius:12px;color:var(--text-light);cursor:pointer;font-family:inherit;font-size:14px;min-height:44px;transition:all 0.2s}
+.skip-btn:hover{border-color:var(--warning);color:var(--warning)}
+
+/* Celebration */
+.celebration{display:none;text-align:center;padding:30px;margin-top:20px}
+.celebration.show{display:block}
+.celebration h2{color:var(--success);font-size:26px;margin-bottom:10px}
+.celebration p{font-size:17px;color:var(--text-light);margin-bottom:8px}
+.celebration .big-pts{font-size:36px;font-weight:bold;color:var(--funfact);margin:16px 0}
+.confetti{font-size:40px;animation:bounce 0.6s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+
+/* Already completed */
+.already-done{background:var(--success-bg);border:2px solid var(--success);border-radius:12px;padding:20px;margin-bottom:20px;text-align:center;display:none}
+.already-done.show{display:block}
+.already-done h4{color:#2d5e3a;margin-bottom:6px}
+.already-done .saved-ans{background:var(--card);padding:8px 14px;border-radius:8px;display:inline-block;margin:8px 0;font-weight:bold;color:#2d5e3a}
+.redo-btn{background:transparent;border:2px solid var(--success);padding:8px 20px;border-radius:12px;color:#2d5e3a;cursor:pointer;font-family:inherit;font-size:14px;min-height:44px;transition:all 0.2s}
+.redo-btn:hover{background:var(--success);color:#fff}
+
+/* Section complete celebration */
+.section-celebration{display:none;text-align:center}
+.section-celebration.show{display:block}
+
+/* Pause modal */
+.pause-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.45);z-index:100;justify-content:center;align-items:center}
+.pause-modal.show{display:flex}
+.pause-content{background:var(--card);padding:36px;border-radius:16px;text-align:center;max-width:400px;margin:20px;box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+.pause-content h2{color:var(--primary-dark);margin-bottom:16px}
+.pause-content p{color:var(--text-light);margin-bottom:16px;font-size:16px;line-height:1.6}
+.continue-btn{background:var(--primary);color:#fff;border:none;padding:14px 36px;border-radius:12px;font-family:inherit;font-size:17px;cursor:pointer;min-height:44px;transition:background 0.2s}
+.continue-btn:hover{background:var(--primary-dark)}
+
+/* === RESPONSIVE === */
+@media(max-width:900px){
+  .sidebar-left{display:none}
+  .sidebar-right{display:none}
+  .main{margin-left:0;margin-right:0;max-width:100%;padding:20px 16px}
+  .progress-bar-container{left:0;right:0}
+  .mobile-header{display:flex !important;justify-content:space-between;align-items:center;margin-bottom:16px;padding:10px 0;border-bottom:1px solid var(--border)}
+  .mobile-pts{background:var(--funfact-bg);padding:6px 14px;border-radius:20px;font-weight:bold;color:var(--funfact);font-size:14px}
+  .mobile-pause{background:var(--pause-bg);border:none;padding:8px 14px;border-radius:12px;font-family:inherit;font-size:13px;color:#6b5b7b;cursor:pointer;min-height:44px}
+  .mobile-menu-btn{background:var(--sidebar-bg);border:1px solid var(--border);padding:8px 14px;border-radius:12px;font-family:inherit;font-size:13px;color:var(--text);cursor:pointer;min-height:44px}
+}
+@media(min-width:901px){
+  .mobile-header{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+
+<!-- Pause modal -->
+<div class="pause-modal" id="pauseModal">
+  <div class="pause-content">
+    <h2>Paus!</h2>
+    <p>Bra jobbat, Esther! Ta en liten paus. Sträck på dig, ta ett glas vatten, eller bara andas djupt några gånger.</p>
+    <p style="font-size:14px;color:var(--text-light)">Du har klarat <strong id="pauseDone">0</strong> av 6 sidor i den här delen.</p>
+    <button class="continue-btn" onclick="closePause()">Fortsätt</button>
+  </div>
+</div>
+
+<!-- LEFT SIDEBAR -->
+<nav class="sidebar-left">
+  <h3>⛪ Del 3: Kristendomen i Sverige</h3>
+  <div id="navLinks">
+    <a class="nav-link active" data-page="1" onclick="goToPage(1)">1. Sverige &ndash; ett kristet land</a>
+    <a class="nav-link" data-page="2" onclick="goToPage(2)">2. 1800-talet &ndash; nya tankar</a>
+    <a class="nav-link" data-page="3" onclick="goToPage(3)">3. 1900-talet &ndash; religionsfrihet</a>
+    <a class="nav-link" data-page="4" onclick="goToPage(4)">4. Svenska kyrkan idag</a>
+    <a class="nav-link" data-page="5" onclick="goToPage(5)">5. Resonemang</a>
+    <a class="nav-link" data-page="6" onclick="goToPage(6)">6. Förhör dig själv</a>
+  </div>
+  <a href="index.html" class="back-link">&larr; Tillbaka till start</a>
+</nav>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="sidebar-right">
+  <div class="right-box points-box">
+    <div class="pts-number" id="pointsDisplay">0</div>
+    <div class="pts-label">Poäng</div>
+  </div>
+  <div class="right-box tips-box">
+    <div class="tips-title">💡 Tips till dig, Esther</div>
+    <ul>
+      <li>Läs texten i lugn takt</li>
+      <li>Använd ledtrådarna</li>
+      <li>Det är okej att prova igen</li>
+      <li>Du gör det jättebra!</li>
+    </ul>
+  </div>
+  <div class="right-box pause-box">
+    <div class="pause-title">🧘 Behöver du en paus?</div>
+    <p>Det är helt okej att vila en stund.</p>
+    <button class="pause-btn" onclick="openPause()">🧘 Ta en paus</button>
+  </div>
+  <div class="size-controls">
+    <button class="size-btn" onclick="changeSize(-2)" aria-label="Minska textstorlek">A-</button>
+    <button class="size-btn" onclick="changeSize(2)" aria-label="Öka textstorlek">A+</button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="layout">
+<main class="main">
+<div class="main-inner">
+
+  <!-- Mobile header -->
+  <div class="mobile-header">
+    <button class="mobile-menu-btn" onclick="openPause()">Paus</button>
+    <span class="mobile-pts" id="mobilePoints">0 p</span>
+    <button class="mobile-menu-btn" onclick="goToPage(currentPage)">Sida <span id="mobilePageNum">1</span>/6</button>
+  </div>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page-container active" id="page1">
+    <div class="page-header">
+      <div class="page-label">Sida 1 av 6</div>
+      <h1 class="page-title">Sverige &ndash; ett kristet land</h1>
+      <div class="page-goal">Mål: ...berätta om kristendomens historia i Sverige</div>
+    </div>
+
+    <div class="card">
+      <div class="content-text">
+        <p>Sverige har varit kristet i nästan <span class="person">1000 år</span>. Under medeltiden var Sverige <span class="concept">katolskt</span>.</p>
+        <p>På <span class="person">1500-talet</span> ändrade <span class="person">Gustav Vasa</span> kristendomen till <span class="concept">protestantisk</span> och gjorde kyrkan till en <span class="concept">statskyrka</span> (staten styrde kyrkan).</p>
+        <p>På <span class="person">1600-talet</span> var alla tvungna att gå i kyrkan på söndagar.</p>
+      </div>
+    </div>
+
+    <div class="already-done" id="p1-done">
+      <h4>Du har redan svarat på den här sidan!</h4>
+      <div>Ditt svar:</div>
+      <div class="saved-ans" id="p1-saved"></div>
+      <br><button class="redo-btn" onclick="redoPage(1)">Gör om uppgiften</button>
+    </div>
+
+    <div class="task-section" id="p1-task">
+      <div class="task-label">Din uppgift</div>
+      <p class="task-question">Fyll i det saknade ordet:</p>
+      <div class="fill-container">
+        <span>&ldquo;På 1500-talet gjorde</span>
+        <input type="text" class="fill-input" id="p1-input" placeholder="..." aria-label="Skriv ditt svar">
+        <span>kyrkan till en statskyrka.&rdquo;</span>
+      </div>
+
+      <div class="hints-section">
+        <button class="hint-btn" id="p1-hint-btn1" onclick="showHint(1,1)">Ledtråd 1</button>
+        <button class="hint-btn" id="p1-hint-btn2" onclick="showHint(1,2)" disabled>Ledtråd 2</button>
+        <button class="hint-btn" id="p1-hint-btn3" onclick="showHint(1,3)" disabled>Ledtråd 3</button>
+        <div class="hint-text" id="p1-hint1">Det var en kung som ändrade kristendomen...</div>
+        <div class="hint-text" id="p1-hint2">Han levde på 1500-talet.</div>
+        <div class="hint-text" id="p1-hint3">Förnamnet börjar på G.</div>
+      </div>
+
+      <button class="check-btn" id="p1-check" onclick="checkPage1()">Kolla svaret</button>
+      <div class="feedback" id="p1-feedback"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn prev">&larr; Start</a>
+      <button class="skip-btn" onclick="skipPage(1)">Hoppa över</button>
+      <button class="nav-btn next locked" id="p1-next" onclick="goToPage(2)">Nästa &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page-container" id="page2">
+    <div class="page-header">
+      <div class="page-label">Sida 2 av 6</div>
+      <h1 class="page-title">1800-talet &ndash; nya tankar</h1>
+      <div class="page-goal">Mål: ...berätta vad som hände med kristendomen på 1800-talet</div>
+    </div>
+
+    <div class="card">
+      <div class="content-text">
+        <p>Under <span class="person">1800-talet</span> ville människor ha större friheter. Nya tankar dök upp:</p>
+        <p>Kritik mot all religion. <span class="concept">Ateister</span> = personer som anser att det inte finns någon gud.</p>
+        <p>Det blev tillåtet att bilda <span class="concept">frikyrkor</span> &ndash; egna kyrkor där man fick läsa och tolka Bibeln fritt. Ledarna kallades <span class="concept">pastorer</span> (inte präster).</p>
+      </div>
+    </div>
+
+    <div class="already-done" id="p2-done">
+      <h4>Du har redan svarat på den här sidan!</h4>
+      <div>Ditt svar:</div>
+      <div class="saved-ans" id="p2-saved"></div>
+      <br><button class="redo-btn" onclick="redoPage(2)">Gör om uppgiften</button>
+    </div>
+
+    <div class="task-section" id="p2-task">
+      <div class="task-label">Din uppgift</div>
+      <p class="task-question">Vad är en ateist?</p>
+      <ul class="options-list">
+        <li><button class="option-btn" id="p2-optA" onclick="selectOption(2,'A')">A) En person som tror på många gudar</button></li>
+        <li><button class="option-btn" id="p2-optB" onclick="selectOption(2,'B')">B) En person som inte tror att det finns någon gud</button></li>
+        <li><button class="option-btn" id="p2-optC" onclick="selectOption(2,'C')">C) En person som är med i en frikyrka</button></li>
+      </ul>
+
+      <div class="hints-section">
+        <button class="hint-btn" id="p2-hint-btn1" onclick="showHint(2,1)">Ledtråd 1</button>
+        <button class="hint-btn" id="p2-hint-btn2" onclick="showHint(2,2)" disabled>Ledtråd 2</button>
+        <button class="hint-btn" id="p2-hint-btn3" onclick="showHint(2,3)" disabled>Ledtråd 3</button>
+        <div class="hint-text" id="p2-hint1">Tänk på vad du just läste om ateister...</div>
+        <div class="hint-text" id="p2-hint2">Det handlar om tro på gud.</div>
+        <div class="hint-text" id="p2-hint3">A-teist: &ldquo;a&rdquo; kan betyda &ldquo;utan&rdquo;.</div>
+      </div>
+
+      <button class="check-btn" id="p2-check" onclick="checkPage2()" disabled>Kolla svaret</button>
+      <div class="feedback" id="p2-feedback"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn prev" onclick="goToPage(1)">&larr; Tillbaka</button>
+      <button class="skip-btn" onclick="skipPage(2)">Hoppa över</button>
+      <button class="nav-btn next locked" id="p2-next" onclick="goToPage(3)">Nästa &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page-container" id="page3">
+    <div class="page-header">
+      <div class="page-label">Sida 3 av 6</div>
+      <h1 class="page-title">1900-talet &ndash; religionsfrihet</h1>
+      <div class="page-goal">Mål: ...berätta om religionsfrihet och förändringar på 1900-talet</div>
+    </div>
+
+    <div class="card">
+      <div class="content-text">
+        <p><span class="person">1952</span> beslutades att Sverige skulle ha <span class="concept">religionsfrihet</span> &ndash; alla har rätt att välja sin religion eller livsåskådning.</p>
+        <p><span class="person">1958</span> blev det tillåtet för <span class="fact">kvinnor att bli präster</span>.</p>
+        <p>Nya frikyrkor tillkom: <span class="concept">Pingströrelsen</span> (från USA) och <span class="concept">Livets ord</span> (slutet av 1900-talet).</p>
+      </div>
+    </div>
+
+    <div class="already-done" id="p3-done">
+      <h4>Du har redan svarat på den här sidan!</h4>
+      <div>Ditt svar:</div>
+      <div class="saved-ans" id="p3-saved"></div>
+      <br><button class="redo-btn" onclick="redoPage(3)">Gör om uppgiften</button>
+    </div>
+
+    <div class="task-section" id="p3-task">
+      <div class="task-label">Din uppgift</div>
+      <p class="task-question">Sant eller falskt?</p>
+      <p style="font-size:17px;margin-bottom:14px;font-style:italic">&ldquo;Sverige fick religionsfrihet år 1952.&rdquo;</p>
+
+      <div class="tf-container">
+        <button class="tf-btn" id="p3-sant" onclick="selectTF(3,'sant')">SANT</button>
+        <button class="tf-btn" id="p3-falskt" onclick="selectTF(3,'falskt')">FALSKT</button>
+      </div>
+
+      <div class="hints-section">
+        <button class="hint-btn" id="p3-hint-btn1" onclick="showHint(3,1)">Ledtråd 1</button>
+        <button class="hint-btn" id="p3-hint-btn2" onclick="showHint(3,2)" disabled>Ledtråd 2</button>
+        <button class="hint-btn" id="p3-hint-btn3" onclick="showHint(3,3)" disabled>Ledtråd 3</button>
+        <div class="hint-text" id="p3-hint1">Läs texten ovan en gång till...</div>
+        <div class="hint-text" id="p3-hint2">Det står ett tydligt årtal...</div>
+        <div class="hint-text" id="p3-hint3">Det var i mitten av 1900-talet.</div>
+      </div>
+
+      <button class="check-btn" id="p3-check" onclick="checkPage3()" disabled>Kolla svaret</button>
+      <div class="feedback" id="p3-feedback"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn prev" onclick="goToPage(2)">&larr; Tillbaka</button>
+      <button class="skip-btn" onclick="skipPage(3)">Hoppa över</button>
+      <button class="nav-btn next locked" id="p3-next" onclick="goToPage(4)">Nästa &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page-container" id="page4">
+    <div class="page-header">
+      <div class="page-label">Sida 4 av 6</div>
+      <h1 class="page-title">Svenska kyrkan idag</h1>
+      <div class="page-goal">Mål: ...berätta om Svenska kyrkan idag</div>
+    </div>
+
+    <div class="card">
+      <div class="content-text">
+        <p><span class="person">År 2000</span> skildes Svenska kyrkan från staten.</p>
+        <p>Kyrkan arbetar fortfarande med dop, konfirmation, begravningar. <span class="fact">Knappt 60% av befolkningen är medlemmar.</span></p>
+        <p><span class="person">2009</span> fick <span class="fact">personer av samma kön rätt att gifta sig i kyrkan</span>.</p>
+        <p>Idag arbetar fler kvinnor än män som präster. Många gifter sig borgerligt (utan präst) och döper inte sina barn.</p>
+      </div>
+    </div>
+
+    <div class="already-done" id="p4-done">
+      <h4>Du har redan svarat på den här sidan!</h4>
+      <div>Ditt svar:</div>
+      <div class="saved-ans" id="p4-saved"></div>
+      <br><button class="redo-btn" onclick="redoPage(4)">Gör om uppgiften</button>
+    </div>
+
+    <div class="task-section" id="p4-task">
+      <div class="task-label">Din uppgift</div>
+      <p class="task-question">Fyll i det saknade talet:</p>
+      <div class="fill-container">
+        <span>&ldquo;Ungefär</span>
+        <input type="text" class="fill-input" id="p4-input" placeholder="..." style="width:100px" aria-label="Skriv ditt svar">
+        <span>procent av befolkningen är medlemmar i Svenska kyrkan.&rdquo;</span>
+      </div>
+
+      <div class="hints-section">
+        <button class="hint-btn" id="p4-hint-btn1" onclick="showHint(4,1)">Ledtråd 1</button>
+        <button class="hint-btn" id="p4-hint-btn2" onclick="showHint(4,2)" disabled>Ledtråd 2</button>
+        <button class="hint-btn" id="p4-hint-btn3" onclick="showHint(4,3)" disabled>Ledtråd 3</button>
+        <div class="hint-text" id="p4-hint1">Tänk på vad du just läste...</div>
+        <div class="hint-text" id="p4-hint2">Det är lite mer än hälften.</div>
+        <div class="hint-text" id="p4-hint3">Det var knappt 60.</div>
+      </div>
+
+      <button class="check-btn" id="p4-check" onclick="checkPage4()">Kolla svaret</button>
+      <div class="feedback" id="p4-feedback"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn prev" onclick="goToPage(3)">&larr; Tillbaka</button>
+      <button class="skip-btn" onclick="skipPage(4)">Hoppa över</button>
+      <button class="nav-btn next locked" id="p4-next" onclick="goToPage(5)">Nästa &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <div class="page-container" id="page5">
+    <div class="page-header">
+      <div class="page-label">Sida 5 av 6</div>
+      <h1 class="page-title">Resonemang: Hur har kristendomen förändrats?</h1>
+      <div class="page-goal">Mål: ...resonera om hur kristendomen i Sverige har förändrats</div>
+    </div>
+
+    <div class="card">
+      <div class="content-text">
+        <p>Tänk på allt du lärt dig om kristendomen i Sverige. Nu får du visa att du kan resonera och dra slutsatser.</p>
+      </div>
+    </div>
+
+    <div class="already-done" id="p5-done">
+      <h4>Du har redan svarat på den här sidan!</h4>
+      <div>Ditt svar:</div>
+      <div class="saved-ans" id="p5-saved" style="text-align:left;max-width:500px;margin:8px auto"></div>
+      <br><button class="redo-btn" onclick="redoPage(5)">Gör om uppgiften</button>
+    </div>
+
+    <div class="task-section" id="p5-task">
+      <div class="task-label">Din uppgift &ndash; Resonemang</div>
+
+      <div class="reasoning-box">
+        <div class="reasoning-title">Hjälp att komma igång</div>
+        <p style="font-size:14px;color:var(--text-light);margin-bottom:8px">Klicka på en mening för att klistra in den:</p>
+        <ul class="starters">
+          <li onclick="insertStarter(this)">På 1800-talet förändrades...</li>
+          <li onclick="insertStarter(this)">En viktig förändring var att...</li>
+          <li onclick="insertStarter(this)">Idag är det annorlunda eftersom...</li>
+          <li onclick="insertStarter(this)">Jag tror att... eftersom...</li>
+        </ul>
+        <p class="encourage">Det finns inget perfekt svar &ndash; dina tankar räknas!</p>
+      </div>
+
+      <p class="task-question">Beskriv hur synen på kristendomen i Sverige har förändrats sedan 1800-talet. Nämn minst två förändringar.</p>
+      <textarea class="open-textarea" id="p5-textarea" placeholder="Skriv ditt svar här..." oninput="updateWordCount(5)"></textarea>
+      <div class="word-count" id="p5-wc">0 ord (minst 15)</div>
+
+      <div class="hints-section">
+        <button class="hint-btn" id="p5-hint-btn1" onclick="showHint(5,1)">Ledtråd 1</button>
+        <button class="hint-btn" id="p5-hint-btn2" onclick="showHint(5,2)" disabled>Ledtråd 2</button>
+        <button class="hint-btn" id="p5-hint-btn3" onclick="showHint(5,3)" disabled>Ledtråd 3</button>
+        <div class="hint-text" id="p5-hint1">Tänk på vad som hände med frikyrkor och ateism...</div>
+        <div class="hint-text" id="p5-hint2">Vad hände 1952 och 2000?</div>
+        <div class="hint-text" id="p5-hint3">Tänk på skillnaden mellan då och nu &ndash; hur många är med i kyrkan idag?</div>
+      </div>
+
+      <button class="check-btn" id="p5-check" onclick="checkPage5()">Skicka in svar</button>
+      <div class="feedback" id="p5-feedback"></div>
+
+      <div class="model-answer" id="p5-model">
+        <div class="ma-title">Exempelsvar (för jämförelse):</div>
+        <p>Sedan 1800-talet har mycket förändrats. Då var det vanligt med kritik mot religion och ateism blev vanligare. Frikyrkor bildades. 1952 fick Sverige religionsfrihet så alla kunde välja sin egen tro. År 2000 skildes kyrkan från staten. Idag är det fler som inte är religiösa.</p>
+      </div>
+
+      <div class="self-assess" id="p5-selfassess">
+        <div class="sa-title">Hur känner du att det gick?</div>
+        <div class="sa-options">
+          <button class="sa-btn" onclick="selfAssess(5,'bra')">Jag känner mig säker</button>
+          <button class="sa-btn" onclick="selfAssess(5,'okej')">Det gick okej</button>
+          <button class="sa-btn" onclick="selfAssess(5,'osäker')">Jag behöver öva mer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn prev" onclick="goToPage(4)">&larr; Tillbaka</button>
+      <button class="skip-btn" onclick="skipPage(5)">Hoppa över</button>
+      <button class="nav-btn next locked" id="p5-next" onclick="goToPage(6)">Nästa &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 6 ==================== -->
+  <div class="page-container" id="page6">
+    <div class="page-header">
+      <div class="page-label">Sida 6 av 6</div>
+      <h1 class="page-title">Förhör dig själv &ndash; Kristendomen i Sverige</h1>
+      <div class="page-goal">Utmaning! +20 poäng per fråga</div>
+    </div>
+
+    <div class="card" style="background:var(--funfact-bg);border-color:#d4c07a">
+      <p style="text-align:center;font-size:16px;color:#8a7430">Det här är en utmaning, Esther! Här får du chansen att visa allt du lärt dig. Du är redo för det här!</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="already-done" id="p6q1-done">
+      <h4>Du har redan svarat på fråga 1!</h4>
+      <div>Ditt svar:</div>
+      <div class="saved-ans" id="p6q1-saved" style="text-align:left;max-width:500px;margin:8px auto"></div>
+      <br><button class="redo-btn" onclick="redoForhor(1)">Gör om frågan</button>
+    </div>
+
+    <div class="task-section" id="p6-q1-task">
+      <div class="task-label">Fråga 1 av 2 (+20 poäng)</div>
+      <p class="task-question">Vad betydde det att kyrkan var en statskyrka?</p>
+
+      <div class="reasoning-box">
+        <div class="reasoning-title">Hjälp att komma igång</div>
+        <ul class="starters">
+          <li onclick="insertStarterQ(1,this)">Det betydde att staten...</li>
+          <li onclick="insertStarterQ(1,this)">Alla var tvungna att...</li>
+        </ul>
+      </div>
+
+      <textarea class="open-textarea" id="p6q1-textarea" placeholder="Skriv ditt svar här..." oninput="updateForhorWC(1)"></textarea>
+      <div class="word-count" id="p6q1-wc">0 ord (minst 8)</div>
+
+      <div class="hints-section">
+        <button class="hint-btn" id="p6q1-hint-btn1" onclick="showForhorHint(1,1)">Ledtråd 1</button>
+        <button class="hint-btn" id="p6q1-hint-btn2" onclick="showForhorHint(1,2)" disabled>Ledtråd 2</button>
+        <div class="hint-text" id="p6q1-hint1">Tänk på vem som bestämde över kyrkan...</div>
+        <div class="hint-text" id="p6q1-hint2">Vad innebar det för vanliga människor?</div>
+      </div>
+
+      <button class="check-btn" id="p6q1-check" onclick="checkForhor(1)">Skicka in svar</button>
+      <div class="feedback" id="p6q1-feedback"></div>
+      <div class="model-answer" id="p6q1-model">
+        <div class="ma-title">Exempelsvar:</div>
+        <p>Det betydde att staten styrde kyrkan. Alla var tvungna att tillhöra samma kyrka.</p>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="already-done" id="p6q2-done">
+      <h4>Du har redan svarat på fråga 2!</h4>
+      <div>Ditt svar:</div>
+      <div class="saved-ans" id="p6q2-saved" style="text-align:left;max-width:500px;margin:8px auto"></div>
+      <br><button class="redo-btn" onclick="redoForhor(2)">Gör om frågan</button>
+    </div>
+
+    <div class="task-section" id="p6-q2-task" style="margin-top:24px">
+      <div class="task-label">Fråga 2 av 2 (+20 poäng)</div>
+      <p class="task-question">Nämn tre förändringar som skett i den svenska kyrkan de senaste 100 åren.</p>
+
+      <div class="reasoning-box">
+        <div class="reasoning-title">Hjälp att komma igång</div>
+        <ul class="starters">
+          <li onclick="insertStarterQ(2,this)">1952 kom...</li>
+          <li onclick="insertStarterQ(2,this)">1958 fick...</li>
+          <li onclick="insertStarterQ(2,this)">År 2000 skildes...</li>
+          <li onclick="insertStarterQ(2,this)">2009 fick...</li>
+        </ul>
+      </div>
+
+      <textarea class="open-textarea" id="p6q2-textarea" placeholder="Skriv ditt svar här..." oninput="updateForhorWC(2)"></textarea>
+      <div class="word-count" id="p6q2-wc">0 ord (minst 15)</div>
+
+      <div class="hints-section">
+        <button class="hint-btn" id="p6q2-hint-btn1" onclick="showForhorHint(2,1)">Ledtråd 1</button>
+        <button class="hint-btn" id="p6q2-hint-btn2" onclick="showForhorHint(2,2)" disabled>Ledtråd 2</button>
+        <div class="hint-text" id="p6q2-hint1">Tänk på religionsfrihet, kvinnliga präster, kyrka och stat...</div>
+        <div class="hint-text" id="p6q2-hint2">Vad hände 2009 med samkönade par?</div>
+      </div>
+
+      <button class="check-btn" id="p6q2-check" onclick="checkForhor(2)">Skicka in svar</button>
+      <div class="feedback" id="p6q2-feedback"></div>
+      <div class="model-answer" id="p6q2-model">
+        <div class="ma-title">Exempelsvar:</div>
+        <p>1952 kom religionsfrihet. 1958 fick kvinnor bli präster. 2000 skildes kyrkan från staten. 2009 fick samkönade par gifta sig i kyrkan. Idag är fler kvinnor än män präster.</p>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn prev" onclick="goToPage(5)">&larr; Tillbaka</button>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div style="margin-top:24px;padding-top:20px;border-top:2px solid #e8d5d0;text-align:center">
+      <a href="del4-samsara-karma.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#98d4a5;color:#fff;border-radius:12px;text-decoration:none;font-family:Verdana,sans-serif;font-size:16px;font-weight:bold">Nästa del: ☸️ Samsara och karma &rarr;</a>
+    </div>
+
+    <!-- Section celebration -->
+    <div class="celebration" id="sectionCelebration">
+      <div class="confetti">🎉</div>
+      <h2>Fantastiskt, Esther!</h2>
+      <p>Du har klarat hela Del 3: Kristendomen i Sverige!</p>
+      <div class="big-pts" id="celebrationPts">0</div>
+      <p>poäng totalt</p>
+      <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="del4-samsara-karma.html" class="nav-btn next" style="text-decoration:none;background:var(--success);border-color:var(--success)">Nästa avsnitt: ☸️ Samsara och karma &rarr;</a>
+        <a href="index.html" class="nav-btn next" style="text-decoration:none">&larr; Tillbaka till översikten</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+</div>
+
+<script>
+/* ===== CONSTANTS ===== */
+const PREFIX = 'esther-so-religion-';
+const DEL = 'del3';
+const TOTAL_PAGES = 6;
+let currentPage = 1;
+
+/* ===== LOCAL STORAGE HELPERS ===== */
+function lsGet(key){ return localStorage.getItem(PREFIX + key); }
+function lsSet(key, val){ localStorage.setItem(PREFIX + key, val); }
+
+/* ===== POINTS ===== */
+function getPoints(){ return parseInt(lsGet('points')) || 0; }
+function addPoints(n){
+  const cur = getPoints();
+  lsSet('points', cur + n);
+  updatePointsDisplay();
+}
+function updatePointsDisplay(){
+  const pts = getPoints();
+  document.getElementById('pointsDisplay').textContent = pts;
+  const mp = document.getElementById('mobilePoints');
+  if(mp) mp.textContent = pts + ' p';
+}
+
+/* ===== PAGE STATUS ===== */
+function getPageStatus(p){ return lsGet(DEL + '-page' + p + '-status') || ''; }
+function setPageStatus(p, status){ lsSet(DEL + '-page' + p + '-status', status); }
+function getPageAnswer(p){ return lsGet(DEL + '-page' + p + '-answer') || ''; }
+function setPageAnswer(p, ans){ lsSet(DEL + '-page' + p + '-answer', ans); }
+function getPageHints(p){ return parseInt(lsGet(DEL + '-page' + p + '-hints')) || 0; }
+function setPageHints(p, n){ lsSet(DEL + '-page' + p + '-hints', n); }
+function getPageAttempts(p){ return parseInt(lsGet(DEL + '-page' + p + '-attempts')) || 0; }
+function setPageAttempts(p, n){ lsSet(DEL + '-page' + p + '-attempts', n); }
+function getPageTime(p){ return parseInt(lsGet(DEL + '-page' + p + '-time')) || 0; }
+function setPageTime(p, t){ lsSet(DEL + '-page' + p + '-time', t); }
+function getForhorAnswer(q){ return lsGet(DEL + '-forhor-q' + q + '-answer') || ''; }
+function setForhorAnswer(q, ans){ lsSet(DEL + '-forhor-q' + q + '-answer', ans); }
+function getForhorStatus(q){ return lsGet(DEL + '-forhor-q' + q + '-status') || ''; }
+function setForhorStatus(q, s){ lsSet(DEL + '-forhor-q' + q + '-status', s); }
+
+/* ===== TIMER ===== */
+let pageStartTime = Date.now();
+function saveTime(p){
+  const elapsed = Math.round((Date.now() - pageStartTime) / 1000);
+  const prev = getPageTime(p);
+  setPageTime(p, prev + elapsed);
+  pageStartTime = Date.now();
+}
+
+/* ===== PROGRESS BAR ===== */
+function updateProgress(){
+  let done = 0;
+  for(let i = 1; i <= TOTAL_PAGES; i++){
+    if(getPageStatus(i) === 'completed') done++;
+  }
+  const pct = Math.round((done / TOTAL_PAGES) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+/* ===== NAVIGATION ===== */
+function goToPage(p){
+  if(p < 1 || p > TOTAL_PAGES) return;
+  // Save time for current page
+  saveTime(currentPage);
+  // Hide all pages
+  document.querySelectorAll('.page-container').forEach(function(el){ el.classList.remove('active'); });
+  document.getElementById('page' + p).classList.add('active');
+  currentPage = p;
+  pageStartTime = Date.now();
+  // Update nav
+  document.querySelectorAll('#navLinks .nav-link').forEach(function(link){
+    link.classList.remove('active');
+    var pg = parseInt(link.getAttribute('data-page'));
+    if(pg === p) link.classList.add('active');
+  });
+  // Mobile page number
+  var mpn = document.getElementById('mobilePageNum');
+  if(mpn) mpn.textContent = p;
+  // Scroll to top
+  window.scrollTo(0, 0);
+  updateNavStates();
+}
+
+function updateNavStates(){
+  // Update sidebar nav links based on completion
+  document.querySelectorAll('#navLinks .nav-link').forEach(function(link){
+    var pg = parseInt(link.getAttribute('data-page'));
+    link.classList.remove('completed','skipped');
+    var status = getPageStatus(pg);
+    if(status === 'completed') link.classList.add('completed');
+    else if(status === 'skipped') link.classList.add('skipped');
+  });
+
+  // Update next button states
+  for(var i = 1; i <= TOTAL_PAGES; i++){
+    var nextBtn = document.getElementById('p' + i + '-next');
+    if(nextBtn){
+      var status = getPageStatus(i);
+      if(status === 'completed' || status === 'skipped'){
+        nextBtn.classList.remove('locked');
+      }
+    }
+  }
+  updateProgress();
+}
+
+function skipPage(p){
+  if(getPageStatus(p) !== 'completed'){
+    setPageStatus(p, 'skipped');
+  }
+  if(p < TOTAL_PAGES){
+    goToPage(p + 1);
+  }
+  updateNavStates();
+}
+
+/* ===== HINTS ===== */
+function showHint(page, num){
+  var el = document.getElementById('p' + page + '-hint' + num);
+  if(el) el.classList.add('show');
+  // Enable next hint button
+  var nextBtn = document.getElementById('p' + page + '-hint-btn' + (num + 1));
+  if(nextBtn) nextBtn.disabled = false;
+  // Track
+  var cur = getPageHints(page);
+  if(num > cur) setPageHints(page, num);
+}
+
+/* ===== TEXT SIZE ===== */
+function changeSize(delta){
+  var body = document.body;
+  var cur = parseInt(window.getComputedStyle(body).fontSize);
+  var newSize = Math.max(14, Math.min(28, cur + delta));
+  body.style.fontSize = newSize + 'px';
+}
+
+/* ===== PAUSE ===== */
+function openPause(){
+  var done = 0;
+  for(var i = 1; i <= TOTAL_PAGES; i++){
+    if(getPageStatus(i) === 'completed') done++;
+  }
+  document.getElementById('pauseDone').textContent = done;
+  document.getElementById('pauseModal').classList.add('show');
+}
+function closePause(){
+  document.getElementById('pauseModal').classList.remove('show');
+}
+
+/* ===== REDO ===== */
+function redoPage(p){
+  document.getElementById('p' + p + '-done').classList.remove('show');
+  document.getElementById('p' + p + '-task').style.display = '';
+  // Reset specific inputs
+  if(p === 1){
+    document.getElementById('p1-input').value = '';
+    document.getElementById('p1-input').className = 'fill-input';
+    document.getElementById('p1-check').disabled = false;
+  } else if(p === 2){
+    document.querySelectorAll('#p2-task .option-btn').forEach(function(b){ b.className = 'option-btn'; b.disabled = false; });
+    document.getElementById('p2-check').disabled = true;
+    p2Selected = '';
+  } else if(p === 3){
+    document.getElementById('p3-sant').className = 'tf-btn';
+    document.getElementById('p3-falskt').className = 'tf-btn';
+    document.getElementById('p3-sant').disabled = false;
+    document.getElementById('p3-falskt').disabled = false;
+    document.getElementById('p3-check').disabled = true;
+    p3Selected = '';
+  } else if(p === 4){
+    document.getElementById('p4-input').value = '';
+    document.getElementById('p4-input').className = 'fill-input';
+    document.getElementById('p4-check').disabled = false;
+  } else if(p === 5){
+    document.getElementById('p5-textarea').value = '';
+    document.getElementById('p5-check').disabled = false;
+    document.getElementById('p5-selfassess').style.display = 'none';
+    document.getElementById('p5-model').style.display = 'none';
+    updateWordCount(5);
+  }
+  // Reset feedback
+  var fb = document.getElementById('p' + p + '-feedback');
+  if(fb){ fb.className = 'feedback'; fb.innerHTML = ''; }
+}
+
+/* ===== PAGE 1: FILL IN BLANK ===== */
+function checkPage1(){
+  var input = document.getElementById('p1-input');
+  var val = input.value.trim().toLowerCase();
+  var fb = document.getElementById('p1-feedback');
+  var att = getPageAttempts(1);
+  att++;
+  setPageAttempts(1, att);
+
+  if(val === 'gustav vasa'){
+    input.className = 'fill-input correct';
+    fb.className = 'feedback show correct';
+    fb.innerHTML = '<strong>Helt rätt, Esther!</strong> På 1500-talet gjorde Gustav Vasa kyrkan till en statskyrka. Snyggt jobbat!';
+    document.getElementById('p1-check').disabled = true;
+    setPageStatus(1, 'completed');
+    setPageAnswer(1, input.value.trim());
+    addPoints(10);
+    unlockNext(1);
+    updateNavStates();
+  } else {
+    input.className = 'fill-input wrong';
+    fb.className = 'feedback show incorrect';
+    if(att === 1){
+      fb.innerHTML = 'Inte riktigt, men du är på god väg! Försök igen. Det var en kung som levde på 1500-talet.';
+    } else {
+      fb.innerHTML = 'Prova att använda ledtrådarna. De hjälper dig!';
+    }
+    setTimeout(function(){ input.className = 'fill-input'; }, 1200);
+  }
+}
+
+/* ===== PAGE 2: MULTIPLE CHOICE ===== */
+var p2Selected = '';
+function selectOption(page, opt){
+  if(page === 2){
+    document.querySelectorAll('#p2-task .option-btn').forEach(function(b){ b.classList.remove('selected'); });
+    document.getElementById('p2-opt' + opt).classList.add('selected');
+    p2Selected = opt;
+    document.getElementById('p2-check').disabled = false;
+  }
+}
+
+function checkPage2(){
+  var fb = document.getElementById('p2-feedback');
+  var att = getPageAttempts(2);
+  att++;
+  setPageAttempts(2, att);
+
+  // Disable all options
+  document.querySelectorAll('#p2-task .option-btn').forEach(function(b){ b.disabled = true; });
+
+  if(p2Selected === 'B'){
+    document.getElementById('p2-optB').className = 'option-btn correct';
+    fb.className = 'feedback show correct';
+    fb.innerHTML = '<strong>Precis rätt!</strong> En ateist är en person som inte tror att det finns någon gud. Du är duktig, Esther!';
+    document.getElementById('p2-check').disabled = true;
+    setPageStatus(2, 'completed');
+    setPageAnswer(2, 'B');
+    addPoints(10);
+    unlockNext(2);
+    updateNavStates();
+  } else {
+    document.getElementById('p2-opt' + p2Selected).className = 'option-btn wrong';
+    document.getElementById('p2-optB').className = 'option-btn correct';
+    fb.className = 'feedback show incorrect';
+    fb.innerHTML = 'Det rätta svaret är B. En ateist är en person som inte tror att det finns någon gud. Nu vet du det till nästa gång!';
+    document.getElementById('p2-check').disabled = true;
+    setPageStatus(2, 'completed');
+    setPageAnswer(2, p2Selected);
+    addPoints(5);
+    unlockNext(2);
+    updateNavStates();
+  }
+}
+
+/* ===== PAGE 3: TRUE/FALSE ===== */
+var p3Selected = '';
+function selectTF(page, val){
+  if(page === 3){
+    document.getElementById('p3-sant').classList.remove('selected');
+    document.getElementById('p3-falskt').classList.remove('selected');
+    document.getElementById('p3-' + val).classList.add('selected');
+    p3Selected = val;
+    document.getElementById('p3-check').disabled = false;
+  }
+}
+
+function checkPage3(){
+  var fb = document.getElementById('p3-feedback');
+  var att = getPageAttempts(3);
+  att++;
+  setPageAttempts(3, att);
+
+  document.getElementById('p3-sant').disabled = true;
+  document.getElementById('p3-falskt').disabled = true;
+
+  if(p3Selected === 'sant'){
+    document.getElementById('p3-sant').className = 'tf-btn correct';
+    fb.className = 'feedback show correct';
+    fb.innerHTML = '<strong>Helt rätt!</strong> Från 1952 har alla i Sverige rätt att välja sin egen religion eller livsåskådning. Bra jobbat, Esther!';
+    document.getElementById('p3-check').disabled = true;
+    setPageStatus(3, 'completed');
+    setPageAnswer(3, 'sant');
+    addPoints(10);
+    unlockNext(3);
+    updateNavStates();
+  } else {
+    document.getElementById('p3-falskt').className = 'tf-btn wrong';
+    document.getElementById('p3-sant').className = 'tf-btn correct';
+    fb.className = 'feedback show incorrect';
+    fb.innerHTML = 'Det rätta svaret är SANT. Sverige fick religionsfrihet år 1952. Nu vet du det!';
+    document.getElementById('p3-check').disabled = true;
+    setPageStatus(3, 'completed');
+    setPageAnswer(3, 'falskt');
+    addPoints(5);
+    unlockNext(3);
+    updateNavStates();
+  }
+}
+
+/* ===== PAGE 4: FILL IN NUMBER ===== */
+function checkPage4(){
+  var input = document.getElementById('p4-input');
+  var val = input.value.trim().toLowerCase();
+  var fb = document.getElementById('p4-feedback');
+  var att = getPageAttempts(4);
+  att++;
+  setPageAttempts(4, att);
+
+  if(val === '60' || val === 'sextio'){
+    input.className = 'fill-input correct';
+    fb.className = 'feedback show correct';
+    fb.innerHTML = '<strong>Rätt svar!</strong> Knappt 60% av befolkningen är medlemmar i Svenska kyrkan. Du kommer ihåg det! Bra, Esther!';
+    document.getElementById('p4-check').disabled = true;
+    setPageStatus(4, 'completed');
+    setPageAnswer(4, input.value.trim());
+    addPoints(10);
+    unlockNext(4);
+    updateNavStates();
+  } else {
+    input.className = 'fill-input wrong';
+    fb.className = 'feedback show incorrect';
+    if(att === 1){
+      fb.innerHTML = 'Inte riktigt, men du är nära! Prova igen.';
+    } else {
+      fb.innerHTML = 'Använd ledtrådarna. De hjälper dig hitta rätt!';
+    }
+    setTimeout(function(){ input.className = 'fill-input'; }, 1200);
+  }
+}
+
+/* ===== PAGE 5: OPEN QUESTION ===== */
+function updateWordCount(page){
+  var ta = document.getElementById('p' + page + '-textarea');
+  var wc = document.getElementById('p' + page + '-wc');
+  var words = ta.value.trim().split(/\s+/).filter(function(w){ return w.length > 0; }).length;
+  var min = 15;
+  wc.textContent = words + ' ord (minst ' + min + ')';
+  wc.style.color = words >= min ? 'var(--success)' : 'var(--text-light)';
+}
+
+function insertStarter(el){
+  var ta = document.getElementById('p5-textarea');
+  var text = el.textContent.replace(/[\u201C\u201D]/g, '');
+  if(ta.value.length > 0 && !ta.value.endsWith(' ') && !ta.value.endsWith('\n')){
+    ta.value += ' ';
+  }
+  ta.value += text;
+  ta.focus();
+  updateWordCount(5);
+}
+
+function checkPage5(){
+  var ta = document.getElementById('p5-textarea');
+  var val = ta.value.trim();
+  var words = val.split(/\s+/).filter(function(w){ return w.length > 0; }).length;
+  var fb = document.getElementById('p5-feedback');
+
+  if(words < 15){
+    fb.className = 'feedback show incorrect';
+    fb.innerHTML = 'Du behöver skriva lite mer. Försök nämna minst två förändringar. Du klarar det!';
+    return;
+  }
+
+  fb.className = 'feedback show correct';
+  fb.innerHTML = '<strong>Bra jobbat, Esther!</strong> Du har skrivit ett genomtänkt svar. Jämför gärna med exempelsvaret nedan.';
+  document.getElementById('p5-model').style.display = 'block';
+  document.getElementById('p5-selfassess').style.display = 'block';
+  document.getElementById('p5-check').disabled = true;
+  setPageStatus(5, 'completed');
+  setPageAnswer(5, val);
+  addPoints(10);
+  unlockNext(5);
+  updateNavStates();
+}
+
+function selfAssess(page, level){
+  document.querySelectorAll('#p' + page + '-selfassess .sa-btn').forEach(function(b){ b.classList.remove('chosen'); });
+  event.target.classList.add('chosen');
+  lsSet(DEL + '-page' + page + '-selfassess', level);
+}
+
+/* ===== PAGE 6: FÖRHÖR ===== */
+var forhorMinWords = {1: 8, 2: 15};
+var forhorDone = {1: false, 2: false};
+
+function insertStarterQ(q, el){
+  var ta = document.getElementById('p6q' + q + '-textarea');
+  var text = el.textContent.replace(/[\u201C\u201D]/g, '');
+  if(ta.value.length > 0 && !ta.value.endsWith(' ') && !ta.value.endsWith('\n')){
+    ta.value += ' ';
+  }
+  ta.value += text;
+  ta.focus();
+  updateForhorWC(q);
+}
+
+function updateForhorWC(q){
+  var ta = document.getElementById('p6q' + q + '-textarea');
+  var wc = document.getElementById('p6q' + q + '-wc');
+  var words = ta.value.trim().split(/\s+/).filter(function(w){ return w.length > 0; }).length;
+  var min = forhorMinWords[q];
+  wc.textContent = words + ' ord (minst ' + min + ')';
+  wc.style.color = words >= min ? 'var(--success)' : 'var(--text-light)';
+}
+
+function showForhorHint(q, num){
+  var el = document.getElementById('p6q' + q + '-hint' + num);
+  if(el) el.classList.add('show');
+  var nextBtn = document.getElementById('p6q' + q + '-hint-btn' + (num + 1));
+  if(nextBtn) nextBtn.disabled = false;
+}
+
+function checkForhor(q){
+  var ta = document.getElementById('p6q' + q + '-textarea');
+  var val = ta.value.trim();
+  var words = val.split(/\s+/).filter(function(w){ return w.length > 0; }).length;
+  var fb = document.getElementById('p6q' + q + '-feedback');
+  var min = forhorMinWords[q];
+
+  if(words < min){
+    fb.className = 'feedback show incorrect';
+    fb.innerHTML = 'Du behöver skriva lite mer. Minst ' + min + ' ord. Du klarar det, Esther!';
+    return;
+  }
+
+  fb.className = 'feedback show correct';
+  fb.innerHTML = '<strong>Superbt, Esther!</strong> Du har skrivit ett bra svar. Jämför gärna med exempelsvaret.';
+  document.getElementById('p6q' + q + '-model').style.display = 'block';
+  document.getElementById('p6q' + q + '-check').disabled = true;
+  setForhorAnswer(q, val);
+  setForhorStatus(q, 'completed');
+  addPoints(20);
+  forhorDone[q] = true;
+
+  // Check if both done -> page 6 completed
+  if(forhorDone[1] && forhorDone[2]){
+    setPageStatus(6, 'completed');
+    updateNavStates();
+    checkSectionComplete();
+  }
+}
+
+function redoForhor(q){
+  document.getElementById('p6q' + q + '-done').classList.remove('show');
+  document.getElementById('p6-q' + q + '-task').style.display = '';
+  document.getElementById('p6q' + q + '-textarea').value = '';
+  document.getElementById('p6q' + q + '-check').disabled = false;
+  document.getElementById('p6q' + q + '-model').style.display = 'none';
+  var fb = document.getElementById('p6q' + q + '-feedback');
+  fb.className = 'feedback'; fb.innerHTML = '';
+  updateForhorWC(q);
+  forhorDone[q] = false;
+}
+
+/* ===== SECTION CELEBRATION ===== */
+function checkSectionComplete(){
+  var allDone = true;
+  for(var i = 1; i <= TOTAL_PAGES; i++){
+    if(getPageStatus(i) !== 'completed'){ allDone = false; break; }
+  }
+  if(allDone){
+    var celeb = document.getElementById('sectionCelebration');
+    celeb.classList.add('show');
+    document.getElementById('celebrationPts').textContent = getPoints();
+  }
+}
+
+/* ===== UNLOCK NEXT ===== */
+function unlockNext(p){
+  var btn = document.getElementById('p' + p + '-next');
+  if(btn) btn.classList.remove('locked');
+}
+
+/* ===== RESTORE STATE ===== */
+function restoreState(){
+  // Pages 1-4: fill/choice
+  for(var p = 1; p <= 4; p++){
+    var status = getPageStatus(p);
+    var answer = getPageAnswer(p);
+    if(status === 'completed' && answer){
+      document.getElementById('p' + p + '-done').classList.add('show');
+      document.getElementById('p' + p + '-saved').textContent = answer;
+      document.getElementById('p' + p + '-task').style.display = 'none';
+      unlockNext(p);
+    } else if(status === 'skipped'){
+      unlockNext(p);
+    }
+  }
+
+  // Page 5: open question
+  var p5status = getPageStatus(5);
+  var p5answer = getPageAnswer(5);
+  if(p5status === 'completed' && p5answer){
+    document.getElementById('p5-done').classList.add('show');
+    document.getElementById('p5-saved').textContent = p5answer;
+    document.getElementById('p5-task').style.display = 'none';
+    unlockNext(5);
+  } else if(p5status === 'skipped'){
+    unlockNext(5);
+  }
+
+  // Page 6: förhör questions
+  for(var q = 1; q <= 2; q++){
+    var qs = getForhorStatus(q);
+    var qa = getForhorAnswer(q);
+    if(qs === 'completed' && qa){
+      document.getElementById('p6q' + q + '-done').classList.add('show');
+      document.getElementById('p6q' + q + '-saved').textContent = qa;
+      document.getElementById('p6-q' + q + '-task').style.display = 'none';
+      forhorDone[q] = true;
+    }
+  }
+  if(forhorDone[1] && forhorDone[2]){
+    setPageStatus(6, 'completed');
+  }
+
+  // Restore hints visibility
+  for(var p = 1; p <= 5; p++){
+    var h = getPageHints(p);
+    for(var i = 1; i <= h; i++){
+      var el = document.getElementById('p' + p + '-hint' + i);
+      if(el) el.classList.add('show');
+      var nb = document.getElementById('p' + p + '-hint-btn' + (i + 1));
+      if(nb) nb.disabled = false;
+    }
+  }
+
+  updatePointsDisplay();
+  updateNavStates();
+  checkSectionComplete();
+}
+
+/* ===== SAVE TIME ON UNLOAD ===== */
+window.addEventListener('beforeunload', function(){
+  saveTime(currentPage);
+});
+
+/* ===== INIT ===== */
+restoreState();
+</script>
+</body>
+</html>

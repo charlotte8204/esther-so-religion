@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del 5: Hinduismen - Esthers religionskunskap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === PROGRESS BAR TOP === */
+#progressBarTop{position:fixed;top:0;left:0;width:100%;height:6px;background:#e8d5d0;z-index:9999}
+#progressBarFill{height:100%;width:0%;background:linear-gradient(90deg,#d4a5b5,#e8b5c5);transition:width 0.4s ease;border-radius:0 3px 3px 0}
+
+/* === LAYOUT === */
+body{font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.7;color:#4a4a4a;background:linear-gradient(135deg, #fdf6f9 0%, #f0f4f8 100%);margin:0;padding:0}
+.layout{display:flex;min-height:100vh}
+
+/* LEFT SIDEBAR */
+.sidebar-left{width:220px;min-width:220px;background:#f8f0f4;border-right:1px solid #e8d5d0;position:fixed;top:6px;left:0;height:calc(100vh - 6px);overflow-y:auto;padding:20px 14px;z-index:100}
+.sidebar-left h2{font-size:17px;color:#c08a9e;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e8d5d0}
+.sidebar-left a.back-link{display:block;font-size:13px;color:#d4a5b5;text-decoration:none;margin-bottom:14px;padding:6px 0}
+.sidebar-left a.back-link:hover{color:#c08a9e}
+.nav-list{list-style:none}
+.nav-list li{margin-bottom:4px}
+.nav-list button{width:100%;text-align:left;background:none;border:none;font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#3a3a3a;padding:9px 10px;border-radius:8px;cursor:pointer;line-height:1.4;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav-list button:hover{background:rgba(212,165,181,0.15)}
+.nav-list button.active{background:#fff;color:#c08a9e;font-weight:bold;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.nav-list button .nav-num{width:22px;height:22px;border-radius:50%;background:#e8d5d0;color:#c08a9e;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;flex-shrink:0}
+.nav-list button.completed .nav-num{background:#98d4a5;color:#fff}
+.nav-list button.active .nav-num{background:#d4a5b5;color:#fff}
+
+/* CENTER */
+.center{flex:1;max-width:650px;margin:0 auto;padding:26px 30px 60px 30px;margin-left:220px;margin-right:200px}
+
+/* RIGHT SIDEBAR */
+.sidebar-right{width:200px;min-width:200px;position:fixed;top:6px;right:0;height:calc(100vh - 6px);overflow-y:auto;padding:20px 14px;background:#fdf6f9;border-left:1px solid #e8d5d0;z-index:100}
+.points-box{background:#f8f4e1;border:2px solid #c4a55a;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px}
+.points-box .pts-num{font-size:32px;font-weight:bold;color:#c4a55a}
+.points-box .pts-label{font-size:12px;color:#8a7430;text-transform:uppercase;letter-spacing:0.5px}
+.tips-box{background:#fff;border:1px solid #e8d5d0;border-radius:12px;padding:14px;margin-bottom:12px;font-size:13px;color:#6a6a6a;line-height:1.5}
+.tips-box strong{color:#c08a9e;display:block;margin-bottom:4px;font-size:14px}
+.pause-btn{width:100%;min-height:44px;background:#efe1f8;border:none;border-radius:12px;font-family:Verdana,Geneva,sans-serif;font-size:14px;color:#8b6b9b;cursor:pointer;padding:10px;margin-bottom:12px;font-weight:bold}
+.pause-btn:hover{background:#e8d5f0}
+.font-controls{display:flex;gap:8px;justify-content:center}
+.font-btn{min-width:44px;min-height:44px;border:1px solid #e0dbd3;background:#fff;border-radius:12px;font-family:Verdana,Geneva,sans-serif;cursor:pointer;font-size:16px;color:#3a3a3a;display:flex;align-items:center;justify-content:center}
+.font-btn:hover{border-color:#d4a5b5;color:#c08a9e}
+
+/* === CARDS & CONTENT === */
+.card{background:#fff;border:1px solid #e8d5d0;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.page-header{margin-bottom:20px}
+.page-header h1{font-size:24px;color:#c08a9e;margin-bottom:4px}
+.page-goal{font-size:14px;color:#6a6a6a;background:#e1ecf8;padding:10px 14px;border-radius:8px;margin-top:8px;line-height:1.5}
+.page-goal strong{color:#7ba5c4}
+
+/* Inline styled spans */
+.concept{color:#7ba5c4;font-weight:bold;border-bottom:2px dotted #7ba5c4}
+.fact{background:#e1f8e8;padding:2px 6px;border-radius:4px;font-weight:bold}
+.person{color:#d4a0a0;font-weight:bold}
+.funfact-box{background:#f8f4e1;border-left:3px solid #c4a55a;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:16px;line-height:1.6}
+
+.content-text{font-size:18px;line-height:1.7;margin-bottom:18px}
+.content-text p{margin-bottom:12px}
+
+/* === TASK AREA === */
+.task-area{border:2px solid #e8d5d0;border-radius:12px;padding:22px;margin-top:18px;background:#fef9f7}
+.task-area h3{font-size:17px;color:#c08a9e;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.task-question{font-size:17px;margin-bottom:14px;line-height:1.6;color:#3a3a3a}
+
+/* Fill-in */
+.fill-input{font-family:Verdana,Geneva,sans-serif;font-size:17px;padding:10px 14px;border:2px solid #e0dbd3;border-radius:10px;width:100%;max-width:350px;color:#3a3a3a;outline:none;transition:border-color 0.2s}
+.fill-input:focus{border-color:#d4a5b5}
+.fill-input.correct{border-color:#98d4a5;background:#e1f8e8}
+.fill-input.wrong{border-color:#d4a0a0;background:#f8e1e8}
+
+/* Multiple choice */
+.mc-options{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.mc-btn{min-height:44px;border:2px solid #e0dbd3;border-radius:12px;background:#fff;font-family:Verdana,Geneva,sans-serif;font-size:16px;padding:12px 16px;text-align:left;cursor:pointer;color:#3a3a3a;transition:all 0.2s;line-height:1.4}
+.mc-btn:hover:not(.chosen){border-color:#d4a5b5;background:#fdf0f4}
+.mc-btn.chosen.correct-choice{border-color:#98d4a5;background:#e1f8e8;color:#3a6b4a;font-weight:bold}
+.mc-btn.chosen.wrong-choice{border-color:#d4a0a0;background:#f8e1e8;color:#8a4a40}
+.mc-btn.reveal-correct{border-color:#98d4a5;background:#e1f8e8}
+.mc-btn.disabled{pointer-events:none;opacity:0.7}
+
+/* True/False */
+.tf-btns{display:flex;gap:10px;margin-bottom:14px}
+.tf-btn{flex:1;min-height:44px;border:2px solid #e0dbd3;border-radius:12px;background:#fff;font-family:Verdana,Geneva,sans-serif;font-size:16px;cursor:pointer;color:#3a3a3a;font-weight:bold;transition:all 0.2s}
+.tf-btn:hover:not(.chosen){border-color:#d4a5b5}
+.tf-btn.chosen.correct-choice{border-color:#98d4a5;background:#e1f8e8;color:#3a6b4a}
+.tf-btn.chosen.wrong-choice{border-color:#d4a0a0;background:#f8e1e8;color:#8a4a40}
+.tf-btn.reveal-correct{border-color:#98d4a5;background:#e1f8e8}
+.tf-btn.disabled{pointer-events:none;opacity:0.7}
+
+/* Match */
+.match-area{margin-bottom:14px}
+.match-cols{display:flex;gap:20px;flex-wrap:wrap}
+.match-col{flex:1;min-width:140px}
+.match-col h4{font-size:13px;color:#d4a5b5;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.match-item{min-height:44px;border:2px solid #e8d5d0;border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:14px;cursor:pointer;background:#fff;transition:all 0.2s;line-height:1.4;user-select:none}
+.match-item:hover:not(.matched){border-color:#d4a5b5;background:#fdf0f4}
+.match-item.selected{border-color:#d4a5b5;background:#fdf0f4;box-shadow:0 0 0 2px rgba(212,165,181,0.3)}
+.match-item.matched{border-color:#98d4a5;background:#e1f8e8;cursor:default;opacity:0.85}
+.match-item.wrong-flash{border-color:#d4a0a0;background:#f8e1e8}
+
+/* Open-ended (page 8) */
+.open-textarea{width:100%;min-height:100px;font-family:Verdana,Geneva,sans-serif;font-size:16px;padding:12px 14px;border:2px solid #e0dbd3;border-radius:10px;resize:vertical;color:#3a3a3a;line-height:1.6;outline:none}
+.open-textarea:focus{border-color:#d4a5b5}
+.word-count{font-size:12px;color:#6a6a6a;text-align:right;margin-top:4px}
+.model-answer{background:#e1ecf8;border-left:3px solid #7ba5c4;padding:12px 16px;border-radius:0 8px 8px 0;margin-top:10px;font-size:15px;line-height:1.6;display:none}
+.model-answer strong{color:#7ba5c4}
+.self-assess{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.self-assess button{min-height:44px;border:2px solid #e8d5d0;border-radius:12px;background:#fff;font-family:Verdana,Geneva,sans-serif;font-size:14px;padding:8px 16px;cursor:pointer;color:#4a4a4a;transition:all 0.2s}
+.self-assess button:hover{border-color:#d4a5b5}
+.self-assess button.selected{border-color:#98d4a5;background:#e1f8e8;font-weight:bold}
+
+/* Reasoning support box */
+.reasoning-box{background:#f5f0e8;border:2px solid #e8d5d0;border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.reasoning-box h4{font-size:15px;color:#c08a9e;margin-bottom:8px}
+.reasoning-box ul{margin-left:18px;font-size:15px;color:#6a6a6a;line-height:1.7}
+
+/* === BUTTONS === */
+.btn{min-height:44px;border:none;border-radius:12px;font-family:Verdana,Geneva,sans-serif;font-size:16px;padding:10px 22px;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:#d4a5b5;color:#fff}
+.btn-primary:hover{background:#c08a9e}
+.btn-success{background:#98d4a5;color:#fff}
+.btn-success:hover{background:#7ab88c}
+.btn-hint{background:#f5f0e8;color:#8a7430;border:1px solid #e0dbd3}
+.btn-hint:hover{background:#eee8d8}
+.btn:disabled{opacity:0.5;cursor:default}
+
+/* Feedback */
+.feedback{padding:12px 16px;border-radius:10px;margin-top:12px;font-size:15px;line-height:1.5;display:none}
+.feedback.success{background:#e8f5e9;border:1px solid #6a9e7e;color:#3a6b4a;display:block}
+.feedback.error{background:#fce8e5;border:1px solid #c47a6e;color:#8a4a40;display:block}
+.feedback.info{background:#e1ecf8;border:1px solid #d4a5b5;color:#c08a9e;display:block}
+
+/* Hints */
+.hint-box{background:#f5f0e8;border-left:3px solid #b89a3e;padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px;font-size:15px;color:#8a7430;display:none;line-height:1.5}
+
+/* Navigation bottom */
+.page-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:12px;flex-wrap:wrap}
+
+/* Celebration overlay */
+.celebration{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:10000;align-items:center;justify-content:center}
+.celebration.show{display:flex}
+.celebration-box{background:#fff;border-radius:16px;padding:40px;text-align:center;max-width:460px;width:90%;box-shadow:0 8px 40px rgba(0,0,0,0.2);animation:popIn 0.4s ease}
+.celebration-box h2{font-size:24px;color:#c08a9e;margin-bottom:10px}
+.celebration-box p{font-size:16px;color:#6b6b6b;line-height:1.6;margin-bottom:18px}
+.celebration-box .big-star{font-size:60px;margin-bottom:10px}
+@keyframes popIn{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Pause overlay */
+.pause-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(237,229,245,0.95);z-index:10000;align-items:center;justify-content:center;flex-direction:column}
+.pause-overlay.show{display:flex}
+.pause-content{text-align:center;padding:40px}
+.pause-content h2{font-size:26px;color:#7b6b8a;margin-bottom:12px}
+.pause-content p{font-size:17px;color:#6b6b6b;line-height:1.7;margin-bottom:6px;max-width:400px}
+.pause-content .btn{margin-top:20px;background:#7b6b8a;color:#fff}
+.pause-content .btn:hover{background:#6a5a7a}
+
+/* Page indicator */
+.page-indicator{text-align:center;font-size:13px;color:#6b6b6b;margin-bottom:16px}
+
+/* Hidden pages */
+.page{display:none}
+.page.active{display:block}
+
+/* === RESPONSIVE === */
+@media(max-width:1100px){
+  .sidebar-right{display:none}
+  .center{margin-right:0}
+}
+@media(max-width:800px){
+  .sidebar-left{display:none}
+  .center{margin-left:0;padding:20px 16px 60px 16px}
+  .mobile-header{display:flex !important}
+}
+.mobile-header{display:none;background:#f8f0f4;padding:12px 16px;align-items:center;justify-content:space-between;position:sticky;top:6px;z-index:99;border-bottom:1px solid #e8d5d0;border-radius:0 0 12px 12px;margin-bottom:12px}
+.mobile-header h3{font-size:15px;color:#c08a9e}
+.mobile-menu-btn{min-width:44px;min-height:44px;border:none;background:none;font-size:22px;cursor:pointer;color:#c08a9e}
+.mobile-nav{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:10000}
+.mobile-nav.show{display:block}
+.mobile-nav-panel{width:280px;height:100%;background:#f8f0f4;padding:20px;overflow-y:auto;animation:slideIn 0.2s ease}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.mobile-nav .nav-list button{font-size:15px;padding:12px}
+.mobile-nav-close{min-width:44px;min-height:44px;border:none;background:none;font-size:24px;cursor:pointer;color:#c08a9e;position:absolute;top:12px;right:12px}
+.mobile-pts{background:#f9f3e0;padding:6px 14px;border-radius:20px;font-size:14px;font-weight:bold;color:#b89a3e}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR TOP -->
+<div id="progressBarTop"><div id="progressBarFill"></div></div>
+
+<!-- PAUSE OVERLAY -->
+<div class="pause-overlay" id="pauseOverlay">
+<div class="pause-content">
+  <h2>Paus!</h2>
+  <p>Bra jobbat, Esther! Ta en stund och andas lugnt.</p>
+  <p>Sträck lite på dig, ta ett glas vatten eller titta ut genom fönstret en stund.</p>
+  <p style="font-size:40px;margin:16px 0">&#127793;</p>
+  <button class="btn" onclick="closePause()">Jag är redo igen</button>
+</div>
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<div class="celebration" id="celebrationOverlay">
+<div class="celebration-box">
+  <div class="big-star">&#11088;</div>
+  <h2>Fantastiskt, Esther!</h2>
+  <p>Du har klarat alla sidor i Del 5 - Hinduismen! Du har verkligen lärt dig massor.</p>
+  <p style="font-weight:bold;color:#c4a55a;font-size:18px" id="celebPoints"></p>
+  <a href="del6-buddhismen.html" class="btn btn-primary" style="text-decoration:none;display:inline-block;margin-bottom:12px">Nästa avsnitt: 🪷 Buddhismen →</a>
+  <br>
+  <a href="index.html" style="color:#d4a5b5;font-size:14px">Tillbaka till startsidan</a>
+</div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav" onclick="closeMobileNav(event)">
+<div class="mobile-nav-panel" onclick="event.stopPropagation()">
+  <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Stäng meny">&#10005;</button>
+  <h2 style="font-size:17px;color:#c08a9e;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e8d5d0">🙏 Del 5: Hinduismen</h2>
+  <a href="index.html" style="display:block;font-size:13px;color:#d4a5b5;text-decoration:none;margin-bottom:14px;padding:6px 0">&#8592; Tillbaka till startsidan</a>
+  <ul class="nav-list" id="mobileNavList"></ul>
+</div>
+</div>
+
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<nav class="sidebar-left" aria-label="Sidnavigering">
+  <h2>🙏 Del 5: Hinduismen</h2>
+  <a href="index.html" class="back-link">&#8592; Tillbaka till startsidan</a>
+  <ul class="nav-list" id="sidebarNav">
+    <li><button onclick="goToPage(1)" data-page="1"><span class="nav-num">1</span>Introduktion</button></li>
+    <li><button onclick="goToPage(2)" data-page="2"><span class="nav-num">2</span>Gudar</button></li>
+    <li><button onclick="goToPage(3)" data-page="3"><span class="nav-num">3</span>Texter & tempel</button></li>
+    <li><button onclick="goToPage(4)" data-page="4"><span class="nav-num">4</span>Kastsystemet</button></li>
+    <li><button onclick="goToPage(5)" data-page="5"><span class="nav-num">5</span>Levnadsregler</button></li>
+    <li><button onclick="goToPage(6)" data-page="6"><span class="nav-num">6</span>Ritualer</button></li>
+    <li><button onclick="goToPage(7)" data-page="7"><span class="nav-num">7</span>Högtider</button></li>
+    <li><button onclick="goToPage(8)" data-page="8"><span class="nav-num">8</span>Förhör dig själv</button></li>
+  </ul>
+</nav>
+
+<!-- CENTER CONTENT -->
+<main class="center" id="mainContent">
+
+  <!-- Mobile header -->
+  <div class="mobile-header">
+    <button class="mobile-menu-btn" onclick="openMobileNav()" aria-label="Öppna meny">&#9776;</button>
+    <h3>Del 5: Hinduismen</h3>
+    <span class="mobile-pts" id="mobilePts">0 p</span>
+  </div>
+
+  <div class="page-indicator" id="pageIndicator">Sida 1 av 8</div>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page active" id="page1">
+    <div class="page-header">
+      <h1>Introduktion till hinduismen</h1>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du berätta grundläggande fakta om hinduismen.</div>
+    </div>
+    <div class="card">
+      <div class="content-text">
+        <p>Hinduismen är <span class="fact">världens äldsta religion</span> med <span class="fact">1,1 miljarder troende</span>. Flest hinduer bor i <span class="fact">Indien, Nepal och Bangladesh</span>. I Sverige finns cirka 25 000 hinduer.</p>
+        <p>Hinduismen har vuxit fram under lång tid och har ingen enskild grundare. Symbolen <span class="concept">Aum (Om)</span> är helig inom hinduismen.</p>
+      </div>
+      <div class="task-area">
+        <h3>&#9997;&#65039; Din tur</h3>
+        <p class="task-question">Fyll i det som saknas:</p>
+        <p style="font-size:17px;line-height:1.7">Hinduismen har flest troende i <input type="text" class="fill-input" id="p1-input" placeholder="..." autocomplete="off" aria-label="Fyll i land">, Nepal och Bangladesh.</p>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="p1-check" onclick="checkPage1()">Kolla svar</button>
+          <button class="btn btn-hint" id="p1-hint-btn" onclick="showHint(1)">Ledtråd</button>
+        </div>
+        <div class="hint-box" id="p1-hint1">Det är det största landet i Sydasien.</div>
+        <div class="hint-box" id="p1-hint2">Det börjar på I.</div>
+        <div class="hint-box" id="p1-hint3">I_d_en</div>
+        <div class="feedback" id="p1-feedback"></div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="goToPage(2)">Nästa sida &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page" id="page2">
+    <div class="page-header">
+      <h1>Hinduismens gudar</h1>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du nämna viktiga gudar inom hinduismen.</div>
+    </div>
+    <div class="card">
+      <div class="content-text">
+        <p>Det finns <span class="fact">tusentals gudar</span> inom hinduismen. Tre är viktigare än andra:</p>
+        <p><span class="person">Brahma</span> skapade världen (avbildas med 4 huvuden).</p>
+        <p><span class="person">Vishnu</span> håller ordning i världen (populär gud).</p>
+        <p><span class="person">Shiva</span> härskar över liv och död.</p>
+        <p>Det finns också gudinnor: <span class="person">Lakshmi</span> (Vishnus fru, ger lycka och framgång) och <span class="person">Ganesha</span> (Shivas son, elefanthuvud, visdomens gud).</p>
+      </div>
+      <div class="task-area">
+        <h3>&#9997;&#65039; Din tur</h3>
+        <p class="task-question">Vilken gud skapade världen enligt hinduismen?</p>
+        <div class="mc-options" id="p2-options">
+          <button class="mc-btn" data-val="A" onclick="checkPage2(this,'A')">A) Vishnu</button>
+          <button class="mc-btn" data-val="B" onclick="checkPage2(this,'B')">B) Brahma</button>
+          <button class="mc-btn" data-val="C" onclick="checkPage2(this,'C')">C) Shiva</button>
+        </div>
+        <button class="btn btn-hint" id="p2-hint-btn" onclick="showHint(2)">Ledtråd</button>
+        <div class="hint-box" id="p2-hint1">Det finns tre viktiga gudar med olika roller...</div>
+        <div class="hint-box" id="p2-hint2">En skapar, en håller ordning, en härskar över liv och död.</div>
+        <div class="hint-box" id="p2-hint3">Skaparen heter Br...</div>
+        <div class="feedback" id="p2-feedback"></div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <button class="btn btn-primary" onclick="goToPage(1)">&#8592; Föregående</button>
+      <button class="btn btn-primary" onclick="goToPage(3)">Nästa sida &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page" id="page3">
+    <div class="page-header">
+      <h1>Heliga texter och tempel</h1>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du nämna heliga texter och förklara vad tempel är.</div>
+    </div>
+    <div class="card">
+      <div class="content-text">
+        <p>Det finns flera heliga texter. De äldsta är <span class="fact">över 3000 år gamla</span>: <span class="concept">Vedaskrifterna</span>, <span class="concept">Upanishaderna</span> och <span class="concept">Bhagavadgita</span>.</p>
+        <p>Ett <span class="concept">hinduiskt tempel</span> är en helig byggnad. Den som besöker templet tar av sig skorna och kvinnorna täcker sina huvuden för att visa respekt. Man ber, tänder rökelse och offrar frukt eller blommor.</p>
+      </div>
+      <div class="task-area">
+        <h3>&#9997;&#65039; Din tur</h3>
+        <p class="task-question">Sant eller falskt?</p>
+        <p style="font-size:17px;line-height:1.7;margin-bottom:14px;font-style:italic">"Hinduismens heliga texter är ungefär 500 år gamla."</p>
+        <div class="tf-btns" id="p3-options">
+          <button class="tf-btn" onclick="checkPage3(this,'sant')">SANT</button>
+          <button class="tf-btn" onclick="checkPage3(this,'falskt')">FALSKT</button>
+        </div>
+        <button class="btn btn-hint" id="p3-hint-btn" onclick="showHint(3)">Ledtråd</button>
+        <div class="hint-box" id="p3-hint1">Hur gammal är hinduismen?</div>
+        <div class="hint-box" id="p3-hint2">Texterna är MYCKET äldre än 500 år.</div>
+        <div class="hint-box" id="p3-hint3">De är över 3000 år.</div>
+        <div class="feedback" id="p3-feedback"></div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <button class="btn btn-primary" onclick="goToPage(2)">&#8592; Föregående</button>
+      <button class="btn btn-primary" onclick="goToPage(4)">Nästa sida &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page" id="page4">
+    <div class="page-header">
+      <h1>Brahminer och kastsystemet</h1>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du förklara vad brahminer och kastsystemet är.</div>
+    </div>
+    <div class="card">
+      <div class="content-text">
+        <p>En <span class="concept">brahmin</span> är en hinduisk präst som har hand om ritualer och hjälper folk tolka de heliga skrifterna.</p>
+        <p><span class="concept">Kastsystemet</span> delar upp befolkningen i fyra grupper: präster, krigare, bönder/köpmän och arbetare. Det finns också <span class="concept">kastlösa</span> som inte tillhör någon grupp.</p>
+      </div>
+      <div class="task-area">
+        <h3>&#9997;&#65039; Din tur</h3>
+        <p class="task-question">Para ihop varje begrepp med rätt förklaring. Klicka först på ett begrepp till vänster, sedan på rätt förklaring till höger.</p>
+        <div class="match-area" id="p4-match">
+          <div class="match-cols">
+            <div class="match-col">
+              <h4>Begrepp</h4>
+              <div class="match-item" data-side="left" data-key="brahmin" onclick="matchClick(4,this)">Brahmin</div>
+              <div class="match-item" data-side="left" data-key="kastsystemet" onclick="matchClick(4,this)">Kastsystemet</div>
+              <div class="match-item" data-side="left" data-key="kastlosa" onclick="matchClick(4,this)">Kastlösa</div>
+            </div>
+            <div class="match-col">
+              <h4>Förklaring</h4>
+              <div class="match-item" data-side="right" data-key="kastsystemet" onclick="matchClick(4,this)">Delar in människor i fyra grupper</div>
+              <div class="match-item" data-side="right" data-key="kastlosa" onclick="matchClick(4,this)">Tillhör ingen grupp</div>
+              <div class="match-item" data-side="right" data-key="brahmin" onclick="matchClick(4,this)">Hinduisk präst</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-hint" id="p4-hint-btn" onclick="showHint(4)">Ledtråd</button>
+        <div class="hint-box" id="p4-hint1">Varje begrepp har sin förklaring.</div>
+        <div class="hint-box" id="p4-hint2">Brahmin har med religion att göra...</div>
+        <div class="hint-box" id="p4-hint3">Kastsystemet handlar om grupper i samhället.</div>
+        <div class="feedback" id="p4-feedback"></div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <button class="btn btn-primary" onclick="goToPage(3)">&#8592; Föregående</button>
+      <button class="btn btn-primary" onclick="goToPage(5)">Nästa sida &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 5 ==================== -->
+  <div class="page" id="page5">
+    <div class="page-header">
+      <h1>Levnadsregler</h1>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du beskriva levnadsregler inom hinduismen.</div>
+    </div>
+    <div class="card">
+      <div class="content-text">
+        <p>Det finns tre vägar till <span class="concept">moksha</span>:</p>
+        <p><span class="concept">Gärningarnas väg</span> (fem regler: inte skada, inte stjäla, inte ljuga, inte vara onyktrig, vara givmild).</p>
+        <p><span class="concept">Kärlekens väg</span> (personlig kärlek till en gud).</p>
+        <p><span class="concept">Tänkandets väg</span> (moksha genom kunskap).</p>
+        <p>Många hinduer är <span class="fact">vegetarianer</span>. <span class="concept">Meditation</span> är viktig. <span class="concept">Heliga män</span> ägnar hela sitt liv åt religion.</p>
+      </div>
+      <div class="task-area">
+        <h3>&#9997;&#65039; Din tur</h3>
+        <p class="task-question">Hur många vägar till moksha finns det inom hinduismen?</p>
+        <div class="mc-options" id="p5-options">
+          <button class="mc-btn" data-val="A" onclick="checkPage5(this,'A')">A) 2</button>
+          <button class="mc-btn" data-val="B" onclick="checkPage5(this,'B')">B) 3</button>
+          <button class="mc-btn" data-val="C" onclick="checkPage5(this,'C')">C) 5</button>
+        </div>
+        <button class="btn btn-hint" id="p5-hint-btn" onclick="showHint(5)">Ledtråd</button>
+        <div class="hint-box" id="p5-hint1">Räkna vägarna du just läste om...</div>
+        <div class="hint-box" id="p5-hint2">Gärningarnas, Kärlekens och...</div>
+        <div class="hint-box" id="p5-hint3">Det finns tre vägar.</div>
+        <div class="feedback" id="p5-feedback"></div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <button class="btn btn-primary" onclick="goToPage(4)">&#8592; Föregående</button>
+      <button class="btn btn-primary" onclick="goToPage(6)">Nästa sida &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 6 ==================== -->
+  <div class="page" id="page6">
+    <div class="page-header">
+      <h1>Ritualer inom hinduismen</h1>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du beskriva ritualer inom hinduismen.</div>
+    </div>
+    <div class="card">
+      <div class="content-text">
+        <p><span class="concept">Bön (puja)</span>: Hinduer ber varje morgon framför statyer av gudarna.</p>
+        <p><span class="concept">Födelse</span>: Nyfödd tvättas och huvudet rakas.</p>
+        <p><span class="concept">Heliga snöret</span>: Pojke 10-12 år får bomullssnöre av brahmin som visar att han är redo att läsa heliga texter.</p>
+        <p><span class="concept">Giftermål</span>: Viktigt, paret går runt eld.</p>
+        <p><span class="concept">Begravning</span>: Kroppen kremeras (bränns), askan sprids i heliga floden Ganges.</p>
+      </div>
+      <div class="task-area">
+        <h3>&#9997;&#65039; Din tur</h3>
+        <p class="task-question">Fyll i det som saknas:</p>
+        <p style="font-size:17px;line-height:1.7">Vid en hinduisk begravning sprids askan i den heliga floden <input type="text" class="fill-input" id="p6-input" placeholder="..." autocomplete="off" aria-label="Fyll i flodnamn">.</p>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="p6-check" onclick="checkPage6()">Kolla svar</button>
+          <button class="btn btn-hint" id="p6-hint-btn" onclick="showHint(6)">Ledtråd</button>
+        </div>
+        <div class="hint-box" id="p6-hint1">Det är en flod i Indien...</div>
+        <div class="hint-box" id="p6-hint2">En av de heligaste platserna.</div>
+        <div class="hint-box" id="p6-hint3">Floden heter G_____</div>
+        <div class="feedback" id="p6-feedback"></div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <button class="btn btn-primary" onclick="goToPage(5)">&#8592; Föregående</button>
+      <button class="btn btn-primary" onclick="goToPage(7)">Nästa sida &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 7 ==================== -->
+  <div class="page" id="page7">
+    <div class="page-header">
+      <h1>Högtider och heliga platser</h1>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du nämna högtider och heliga platser inom hinduismen.</div>
+    </div>
+    <div class="card">
+      <div class="content-text">
+        <p><span class="concept">Diwali</span> = ljusets högtid. Smycka hem med blommor, äta god mat, fira gudinnan Lakshmi.</p>
+        <p><span class="concept">Holi</span> = färgernas fest, firas på våren med lek och färger!</p>
+        <p>Heliga platser: <span class="concept">Varanasi</span> = en av världens äldsta städer, vid floden Ganges. <span class="concept">Ganges</span> = Indiens heligaste flod, hinduer badar för att rena sig.</p>
+        <div class="funfact-box">Visste du? Under Holi kastar man färgpulver på varandra - en riktig färgfest!</div>
+      </div>
+      <div class="task-area">
+        <h3>&#9997;&#65039; Din tur</h3>
+        <p class="task-question">Para ihop varje namn med rätt beskrivning. Klicka först till vänster, sedan till höger.</p>
+        <div class="match-area" id="p7-match">
+          <div class="match-cols">
+            <div class="match-col">
+              <h4>Namn</h4>
+              <div class="match-item" data-side="left" data-key="diwali" onclick="matchClick(7,this)">Diwali</div>
+              <div class="match-item" data-side="left" data-key="holi" onclick="matchClick(7,this)">Holi</div>
+              <div class="match-item" data-side="left" data-key="varanasi" onclick="matchClick(7,this)">Varanasi</div>
+            </div>
+            <div class="match-col">
+              <h4>Beskrivning</h4>
+              <div class="match-item" data-side="right" data-key="holi" onclick="matchClick(7,this)">Färgernas fest</div>
+              <div class="match-item" data-side="right" data-key="varanasi" onclick="matchClick(7,this)">Helig stad vid Ganges</div>
+              <div class="match-item" data-side="right" data-key="diwali" onclick="matchClick(7,this)">Ljusets högtid</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-hint" id="p7-hint-btn" onclick="showHint(7)">Ledtråd</button>
+        <div class="hint-box" id="p7-hint1">Varje namn har sin beskrivning...</div>
+        <div class="hint-box" id="p7-hint2">Diwali har med ljus att göra.</div>
+        <div class="hint-box" id="p7-hint3">Holi = färger, Varanasi = stad</div>
+        <div class="feedback" id="p7-feedback"></div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <button class="btn btn-primary" onclick="goToPage(6)">&#8592; Föregående</button>
+      <button class="btn btn-primary" onclick="goToPage(8)">Nästa sida &#8594;</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 8 ==================== -->
+  <div class="page" id="page8">
+    <div class="page-header">
+      <h1>Förhör dig själv - Hinduismen</h1>
+      <div class="page-goal"><strong>Utmaning +20 poäng:</strong> Här visar du vad du kan! Skriv med egna ord.</div>
+    </div>
+
+    <div class="reasoning-box">
+      <h4>Så här kan du börja dina svar:</h4>
+      <ul>
+        <li>"Inom hinduismen finns det..."</li>
+        <li>"En viktig sak är att..."</li>
+        <li>"Hinduismen har..."</li>
+        <li>"De två länderna med flest hinduer är..."</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="task-area">
+        <h3>&#9997;&#65039; Fråga 1</h3>
+        <p class="task-question">Nämn tre saker som är viktiga inom hinduismen (t.ex. gudar, platser, ritualer).</p>
+        <textarea class="open-textarea" id="p8-q1" placeholder="Skriv ditt svar här..." oninput="updateWordCount(1)"></textarea>
+        <div class="word-count" id="p8-wc1">0 ord (minst 15)</div>
+        <button class="btn btn-primary" id="p8-show1" onclick="showModel(1)" disabled>Visa exempelsvar</button>
+        <div class="model-answer" id="p8-model1">
+          <strong>Exempelsvar:</strong> Inom hinduismen finns det tusentals gudar, de viktigaste är Brahma, Vishnu och Shiva. Heliga texter som Vedaskrifterna är över 3000 år. Viktiga ritualer är bland annat bön, heliga snöret och begravning vid Ganges. Högtider som Diwali och Holi firas av hinduer.
+        </div>
+        <div class="self-assess" id="p8-assess1" style="display:none">
+          <span style="font-size:14px;color:#6b6b6b;width:100%;margin-bottom:4px">Hur nöjd är du med ditt svar?</span>
+          <button onclick="selfAssess(1,'unsure')">Jag behöver öva mer</button>
+          <button onclick="selfAssess(1,'ok')">Det gick ganska bra</button>
+          <button onclick="selfAssess(1,'good')">Jag kan det här!</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="task-area">
+        <h3>&#9997;&#65039; Fråga 2</h3>
+        <p class="task-question">Nämn två länder där hinduismen har flest troende.</p>
+        <textarea class="open-textarea" id="p8-q2" placeholder="Skriv ditt svar här..." oninput="updateWordCount(2)"></textarea>
+        <div class="word-count" id="p8-wc2">0 ord (minst 5)</div>
+        <button class="btn btn-primary" id="p8-show2" onclick="showModel(2)" disabled>Visa exempelsvar</button>
+        <div class="model-answer" id="p8-model2">
+          <strong>Exempelsvar:</strong> Indien och Nepal är de två länder där hinduismen har allra flest troende. Bangladesh har också många hinduer.
+        </div>
+        <div class="self-assess" id="p8-assess2" style="display:none">
+          <span style="font-size:14px;color:#6b6b6b;width:100%;margin-bottom:4px">Hur nöjd är du med ditt svar?</span>
+          <button onclick="selfAssess(2,'unsure')">Jag behöver öva mer</button>
+          <button onclick="selfAssess(2,'ok')">Det gick ganska bra</button>
+          <button onclick="selfAssess(2,'good')">Jag kan det här!</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="btn btn-primary" onclick="goToPage(7)">&#8592; Föregående</button>
+      <a href="index.html" class="btn btn-success">Till startsidan</a>
+    </div>
+
+    <div style="margin-top:24px;padding-top:20px;border-top:2px solid #e8d5d0;text-align:center">
+      <a href="del6-buddhismen.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#98d4a5;color:#fff;border-radius:12px;text-decoration:none;font-family:Verdana,sans-serif;font-size:16px;font-weight:bold">Nästa del: 🪷 Buddhismen &rarr;</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="sidebar-right" aria-label="Poäng och verktyg">
+  <div class="points-box">
+    <div class="pts-num" id="sidebarPoints">0</div>
+    <div class="pts-label">Poäng</div>
+  </div>
+  <div class="tips-box">
+    <strong>💡 Tips</strong>
+    Läs texten i lugn takt. Klicka på "Ledtråd" om du kör fast. Det finns ingen tidsgräns!
+  </div>
+  <button class="pause-btn" onclick="openPause()">🧘 Ta en paus</button>
+  <div class="tips-box">
+    <strong>Textstorlek</strong>
+    <div class="font-controls" style="margin-top:8px">
+      <button class="font-btn" onclick="changeFontSize(-2)" aria-label="Minska text">A-</button>
+      <button class="font-btn" onclick="changeFontSize(2)" aria-label="Öka text">A+</button>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<script>
+/* ===========================
+   STATE & CONSTANTS
+   =========================== */
+const PREFIX = 'esther-so-religion-';
+const TOTAL_PAGES = 8;
+let currentPage = 1;
+let currentFontSize = 18;
+
+// Match state for page 4 and 7
+const matchState = {4:{selected:null,matches:0,total:3}, 7:{selected:null,matches:0,total:3}};
+
+/* ===========================
+   LOCALSTORAGE HELPERS
+   =========================== */
+function lsGet(key){ return localStorage.getItem(PREFIX + key); }
+function lsSet(key, val){ localStorage.setItem(PREFIX + key, val); }
+function getPoints(){ return parseInt(lsGet('points')) || 0; }
+function addPoints(n){
+  const cur = getPoints();
+  lsSet('points', cur + n);
+  updatePointsDisplay();
+}
+function updatePointsDisplay(){
+  const p = getPoints();
+  const el1 = document.getElementById('sidebarPoints');
+  const el2 = document.getElementById('mobilePts');
+  if(el1) el1.textContent = p;
+  if(el2) el2.textContent = p + ' p';
+}
+
+/* ===========================
+   PAGE NAVIGATION
+   =========================== */
+function goToPage(n){
+  if(n < 1 || n > TOTAL_PAGES) return;
+  // Hide all
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  currentPage = n;
+  lsSet('del5-currentPage', n);
+  document.getElementById('pageIndicator').textContent = 'Sida ' + n + ' av ' + TOTAL_PAGES;
+  updateSidebarNav();
+  updateProgressBar();
+  window.scrollTo({top:0, behavior:'smooth'});
+  closeMobileNav();
+}
+
+function updateSidebarNav(){
+  document.querySelectorAll('#sidebarNav button, #mobileNavList button').forEach(btn => {
+    const pg = parseInt(btn.getAttribute('data-page'));
+    btn.classList.remove('active','completed');
+    if(pg === currentPage) btn.classList.add('active');
+    if(lsGet('del5-page'+pg+'-status') === 'completed') btn.classList.add('completed');
+  });
+}
+
+function updateProgressBar(){
+  let done = 0;
+  for(let i = 1; i <= TOTAL_PAGES; i++){
+    if(lsGet('del5-page'+i+'-status') === 'completed') done++;
+  }
+  const pct = (done / TOTAL_PAGES) * 100;
+  document.getElementById('progressBarFill').style.width = pct + '%';
+}
+
+function markPageCompleted(n){
+  if(lsGet('del5-page'+n+'-status') === 'completed') return;
+  lsSet('del5-page'+n+'-status', 'completed');
+  updateSidebarNav();
+  updateProgressBar();
+  // Check if all done
+  let allDone = true;
+  for(let i=1;i<=TOTAL_PAGES;i++){
+    if(lsGet('del5-page'+i+'-status') !== 'completed'){allDone=false;break;}
+  }
+  if(allDone){
+    setTimeout(()=>{
+      document.getElementById('celebPoints').textContent = 'Du har samlat ' + getPoints() + ' poäng totalt!';
+      document.getElementById('celebrationOverlay').classList.add('show');
+    }, 600);
+  }
+}
+
+/* ===========================
+   HINTS
+   =========================== */
+const hintCounts = {};
+function showHint(page){
+  if(!hintCounts[page]) hintCounts[page] = 0;
+  hintCounts[page]++;
+  const hintNum = Math.min(hintCounts[page], 3);
+  const el = document.getElementById('p'+page+'-hint'+hintNum);
+  if(el) el.style.display = 'block';
+  // Store hints used
+  lsSet('del5-page'+page+'-hints', hintCounts[page]);
+}
+
+/* ===========================
+   PAGE 1: FILL IN
+   =========================== */
+function checkPage1(){
+  const input = document.getElementById('p1-input');
+  const fb = document.getElementById('p1-feedback');
+  const val = input.value.trim().toLowerCase();
+  const attempts = (parseInt(lsGet('del5-page1-attempts')) || 0) + 1;
+  lsSet('del5-page1-attempts', attempts);
+
+  if(val === 'indien'){
+    input.classList.remove('wrong');
+    input.classList.add('correct');
+    input.disabled = true;
+    document.getElementById('p1-check').disabled = true;
+    fb.className = 'feedback success';
+    fb.textContent = 'Helt rätt! Indien är det land med allra flest hinduer. Bra jobbat, Esther!';
+    fb.style.display = 'block';
+    lsSet('del5-page1-answer', val);
+    if(attempts === 1) addPoints(10); else addPoints(5);
+    markPageCompleted(1);
+  } else {
+    input.classList.remove('correct');
+    input.classList.add('wrong');
+    fb.className = 'feedback error';
+    fb.textContent = 'Inte riktigt. Läs texten igen och prova en gång till! Du kan använda ledtrådar om du behöver.';
+    fb.style.display = 'block';
+    setTimeout(()=>{ input.classList.remove('wrong'); }, 800);
+  }
+}
+
+/* ===========================
+   PAGE 2: MULTIPLE CHOICE
+   =========================== */
+function checkPage2(btn, val){
+  const opts = document.querySelectorAll('#p2-options .mc-btn');
+  const fb = document.getElementById('p2-feedback');
+  const attempts = (parseInt(lsGet('del5-page2-attempts')) || 0) + 1;
+  lsSet('del5-page2-attempts', attempts);
+
+  opts.forEach(b => {b.classList.add('disabled');b.style.pointerEvents='none';});
+  btn.classList.add('chosen');
+
+  if(val === 'B'){
+    btn.classList.add('correct-choice');
+    fb.className = 'feedback success';
+    fb.textContent = 'Precis! Brahma skapade världen enligt hinduismen. Du har koll!';
+    fb.style.display = 'block';
+    lsSet('del5-page2-answer', val);
+    if(attempts === 1) addPoints(10); else addPoints(5);
+    markPageCompleted(2);
+  } else {
+    btn.classList.add('wrong-choice');
+    // Reveal correct
+    opts.forEach(b => { if(b.getAttribute('data-val')==='B') b.classList.add('reveal-correct'); });
+    fb.className = 'feedback error';
+    fb.textContent = 'Nära! Rätt svar är Brahma. Han skapade världen, medan Vishnu håller ordning och Shiva härskar över liv och död.';
+    fb.style.display = 'block';
+    lsSet('del5-page2-answer', val);
+    addPoints(2);
+    markPageCompleted(2);
+  }
+}
+
+/* ===========================
+   PAGE 3: TRUE/FALSE
+   =========================== */
+function checkPage3(btn, val){
+  const btns = document.querySelectorAll('#p3-options .tf-btn');
+  const fb = document.getElementById('p3-feedback');
+  const attempts = (parseInt(lsGet('del5-page3-attempts')) || 0) + 1;
+  lsSet('del5-page3-attempts', attempts);
+
+  btns.forEach(b => {b.classList.add('disabled');b.style.pointerEvents='none';});
+  btn.classList.add('chosen');
+
+  if(val === 'falskt'){
+    btn.classList.add('correct-choice');
+    fb.className = 'feedback success';
+    fb.textContent = 'Rätt! De äldsta texterna är över 3000 år gamla! Hinduismen är en av de äldsta religionerna i världen. Snyggt, Esther!';
+    fb.style.display = 'block';
+    lsSet('del5-page3-answer', val);
+    if(attempts === 1) addPoints(10); else addPoints(5);
+    markPageCompleted(3);
+  } else {
+    btn.classList.add('wrong-choice');
+    btns.forEach(b => { if(b.textContent==='FALSKT') b.classList.add('reveal-correct'); });
+    fb.className = 'feedback error';
+    fb.textContent = 'Det stämmer inte. De äldsta texterna är över 3000 år gamla! Hinduismen är en av de äldsta religionerna i världen.';
+    fb.style.display = 'block';
+    lsSet('del5-page3-answer', val);
+    addPoints(2);
+    markPageCompleted(3);
+  }
+}
+
+/* ===========================
+   PAGE 4 & 7: MATCH
+   =========================== */
+function matchClick(page, el){
+  if(el.classList.contains('matched')) return;
+  const state = matchState[page];
+  const side = el.getAttribute('data-side');
+
+  if(!state.selected){
+    // First click must be left
+    if(side !== 'left') return;
+    state.selected = el;
+    el.classList.add('selected');
+  } else {
+    // Second click must be right
+    if(side !== 'right'){
+      // Deselect old, select new left
+      state.selected.classList.remove('selected');
+      state.selected = el;
+      el.classList.add('selected');
+      return;
+    }
+    const leftKey = state.selected.getAttribute('data-key');
+    const rightKey = el.getAttribute('data-key');
+    state.selected.classList.remove('selected');
+
+    if(leftKey === rightKey){
+      state.selected.classList.add('matched');
+      el.classList.add('matched');
+      state.matches++;
+      const attempts = (parseInt(lsGet('del5-page'+page+'-attempts')) || 0) + 1;
+      lsSet('del5-page'+page+'-attempts', attempts);
+
+      if(state.matches === state.total){
+        const fb = document.getElementById('p'+page+'-feedback');
+        fb.className = 'feedback success';
+        fb.textContent = 'Alla rätt! Du parade ihop allt korrekt. Fantastiskt, Esther!';
+        fb.style.display = 'block';
+        addPoints(10);
+        lsSet('del5-page'+page+'-answer', 'all-matched');
+        markPageCompleted(page);
+      }
+    } else {
+      // Wrong match flash
+      el.classList.add('wrong-flash');
+      state.selected.classList.add('wrong-flash');
+      const left = state.selected;
+      setTimeout(()=>{
+        el.classList.remove('wrong-flash');
+        left.classList.remove('wrong-flash');
+      }, 600);
+      const attempts = (parseInt(lsGet('del5-page'+page+'-attempts')) || 0) + 1;
+      lsSet('del5-page'+page+'-attempts', attempts);
+    }
+    state.selected = null;
+  }
+}
+
+/* ===========================
+   PAGE 5: MULTIPLE CHOICE
+   =========================== */
+function checkPage5(btn, val){
+  const opts = document.querySelectorAll('#p5-options .mc-btn');
+  const fb = document.getElementById('p5-feedback');
+  const attempts = (parseInt(lsGet('del5-page5-attempts')) || 0) + 1;
+  lsSet('del5-page5-attempts', attempts);
+
+  opts.forEach(b => {b.classList.add('disabled');b.style.pointerEvents='none';});
+  btn.classList.add('chosen');
+
+  if(val === 'B'){
+    btn.classList.add('correct-choice');
+    fb.className = 'feedback success';
+    fb.textContent = 'Helt rätt! Det finns tre vägar till moksha: Gärningarnas väg, Kärlekens väg och Tänkandets väg. Bra minne!';
+    fb.style.display = 'block';
+    lsSet('del5-page5-answer', val);
+    if(attempts === 1) addPoints(10); else addPoints(5);
+    markPageCompleted(5);
+  } else {
+    btn.classList.add('wrong-choice');
+    opts.forEach(b => { if(b.getAttribute('data-val')==='B') b.classList.add('reveal-correct'); });
+    fb.className = 'feedback error';
+    fb.textContent = 'Inte helt rätt. Det finns tre vägar: Gärningarnas väg, Kärlekens väg och Tänkandets väg.';
+    fb.style.display = 'block';
+    lsSet('del5-page5-answer', val);
+    addPoints(2);
+    markPageCompleted(5);
+  }
+}
+
+/* ===========================
+   PAGE 6: FILL IN
+   =========================== */
+function checkPage6(){
+  const input = document.getElementById('p6-input');
+  const fb = document.getElementById('p6-feedback');
+  const val = input.value.trim().toLowerCase();
+  const attempts = (parseInt(lsGet('del5-page6-attempts')) || 0) + 1;
+  lsSet('del5-page6-attempts', attempts);
+
+  if(val === 'ganges'){
+    input.classList.remove('wrong');
+    input.classList.add('correct');
+    input.disabled = true;
+    document.getElementById('p6-check').disabled = true;
+    fb.className = 'feedback success';
+    fb.textContent = 'Rätt! Ganges är Indiens heligaste flod. Bra jobbat, Esther!';
+    fb.style.display = 'block';
+    lsSet('del5-page6-answer', val);
+    if(attempts === 1) addPoints(10); else addPoints(5);
+    markPageCompleted(6);
+  } else {
+    input.classList.remove('correct');
+    input.classList.add('wrong');
+    fb.className = 'feedback error';
+    fb.textContent = 'Inte riktigt. Läs texten igen och titta efter flodens namn. Du kan klicka på ledtråd!';
+    fb.style.display = 'block';
+    setTimeout(()=>{ input.classList.remove('wrong'); }, 800);
+  }
+}
+
+/* ===========================
+   PAGE 8: OPEN-ENDED
+   =========================== */
+const minWords = {1:15, 2:5};
+
+function updateWordCount(qNum){
+  const textarea = document.getElementById('p8-q'+qNum);
+  const wcEl = document.getElementById('p8-wc'+qNum);
+  const showBtn = document.getElementById('p8-show'+qNum);
+  const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+  const min = minWords[qNum];
+  wcEl.textContent = words + ' ord (minst ' + min + ')';
+  showBtn.disabled = words < min;
+  // Save draft
+  lsSet('del5-page8-q'+qNum+'-answer', textarea.value);
+}
+
+function showModel(qNum){
+  const model = document.getElementById('p8-model'+qNum);
+  const assess = document.getElementById('p8-assess'+qNum);
+  model.style.display = 'block';
+  assess.style.display = 'flex';
+}
+
+function selfAssess(qNum, level){
+  const btns = document.querySelectorAll('#p8-assess'+qNum+' button');
+  btns.forEach(b => b.classList.remove('selected'));
+  event.target.classList.add('selected');
+  lsSet('del5-page8-q'+qNum+'-selfassess', level);
+
+  // Check if both questions assessed
+  const a1 = lsGet('del5-page8-q1-selfassess');
+  const a2 = lsGet('del5-page8-q2-selfassess');
+  if(a1 && a2){
+    addPoints(20);
+    markPageCompleted(8);
+  }
+}
+
+/* ===========================
+   FONT SIZE
+   =========================== */
+function changeFontSize(delta){
+  currentFontSize = Math.max(14, Math.min(26, currentFontSize + delta));
+  document.getElementById('mainContent').style.fontSize = currentFontSize + 'px';
+  lsSet('del5-fontSize', currentFontSize);
+}
+
+/* ===========================
+   PAUSE
+   =========================== */
+function openPause(){
+  document.getElementById('pauseOverlay').classList.add('show');
+}
+function closePause(){
+  document.getElementById('pauseOverlay').classList.remove('show');
+}
+
+/* ===========================
+   CELEBRATION
+   =========================== */
+function closeCelebration(){
+  document.getElementById('celebrationOverlay').classList.remove('show');
+}
+
+/* ===========================
+   MOBILE NAV
+   =========================== */
+function openMobileNav(){
+  document.getElementById('mobileNav').classList.add('show');
+}
+function closeMobileNav(e){
+  if(e && e.target !== e.currentTarget) return;
+  document.getElementById('mobileNav').classList.remove('show');
+}
+
+/* ===========================
+   RESTORE STATE ON LOAD
+   =========================== */
+function restoreState(){
+  // Font size
+  const fs = lsGet('del5-fontSize');
+  if(fs){
+    currentFontSize = parseInt(fs);
+    document.getElementById('mainContent').style.fontSize = currentFontSize + 'px';
+  }
+
+  // Points
+  updatePointsDisplay();
+
+  // Restore page
+  const savedPage = parseInt(lsGet('del5-currentPage')) || 1;
+
+  // Restore hints
+  for(let p=1; p<=TOTAL_PAGES; p++){
+    const h = parseInt(lsGet('del5-page'+p+'-hints')) || 0;
+    hintCounts[p] = h;
+    for(let i=1; i<=h && i<=3; i++){
+      const el = document.getElementById('p'+p+'-hint'+i);
+      if(el) el.style.display = 'block';
+    }
+  }
+
+  // PAGE 1: fill-in
+  const p1ans = lsGet('del5-page1-answer');
+  if(p1ans){
+    const inp = document.getElementById('p1-input');
+    inp.value = p1ans;
+    inp.classList.add('correct');
+    inp.disabled = true;
+    document.getElementById('p1-check').disabled = true;
+    const fb = document.getElementById('p1-feedback');
+    fb.className = 'feedback success';
+    fb.textContent = 'Helt rätt! Indien är det land med allra flest hinduer. Bra jobbat, Esther!';
+    fb.style.display = 'block';
+  }
+
+  // PAGE 2: MC
+  const p2ans = lsGet('del5-page2-answer');
+  if(p2ans){
+    const opts = document.querySelectorAll('#p2-options .mc-btn');
+    opts.forEach(b => {
+      b.classList.add('disabled');
+      b.style.pointerEvents='none';
+      if(b.getAttribute('data-val') === p2ans) {
+        b.classList.add('chosen');
+        if(p2ans === 'B') b.classList.add('correct-choice');
+        else b.classList.add('wrong-choice');
+      }
+      if(p2ans !== 'B' && b.getAttribute('data-val') === 'B') b.classList.add('reveal-correct');
+    });
+    const fb = document.getElementById('p2-feedback');
+    if(p2ans === 'B'){
+      fb.className = 'feedback success';
+      fb.textContent = 'Precis! Brahma skapade världen enligt hinduismen. Du har koll!';
+    } else {
+      fb.className = 'feedback error';
+      fb.textContent = 'Nära! Rätt svar är Brahma. Han skapade världen, medan Vishnu håller ordning och Shiva härskar över liv och död.';
+    }
+    fb.style.display = 'block';
+  }
+
+  // PAGE 3: TF
+  const p3ans = lsGet('del5-page3-answer');
+  if(p3ans){
+    const btns = document.querySelectorAll('#p3-options .tf-btn');
+    btns.forEach(b => {
+      b.classList.add('disabled');
+      b.style.pointerEvents='none';
+      const bVal = b.textContent === 'SANT' ? 'sant' : 'falskt';
+      if(bVal === p3ans){
+        b.classList.add('chosen');
+        if(p3ans === 'falskt') b.classList.add('correct-choice');
+        else b.classList.add('wrong-choice');
+      }
+      if(p3ans !== 'falskt' && bVal === 'falskt') b.classList.add('reveal-correct');
+    });
+    const fb = document.getElementById('p3-feedback');
+    if(p3ans === 'falskt'){
+      fb.className = 'feedback success';
+      fb.textContent = 'Rätt! De äldsta texterna är över 3000 år gamla! Hinduismen är en av de äldsta religionerna i världen. Snyggt, Esther!';
+    } else {
+      fb.className = 'feedback error';
+      fb.textContent = 'Det stämmer inte. De äldsta texterna är över 3000 år gamla! Hinduismen är en av de äldsta religionerna i världen.';
+    }
+    fb.style.display = 'block';
+  }
+
+  // PAGE 4: match
+  const p4ans = lsGet('del5-page4-answer');
+  if(p4ans === 'all-matched'){
+    document.querySelectorAll('#p4-match .match-item').forEach(el => el.classList.add('matched'));
+    matchState[4].matches = 3;
+    const fb = document.getElementById('p4-feedback');
+    fb.className = 'feedback success';
+    fb.textContent = 'Alla rätt! Du parade ihop allt korrekt. Fantastiskt, Esther!';
+    fb.style.display = 'block';
+  }
+
+  // PAGE 5: MC
+  const p5ans = lsGet('del5-page5-answer');
+  if(p5ans){
+    const opts = document.querySelectorAll('#p5-options .mc-btn');
+    opts.forEach(b => {
+      b.classList.add('disabled');
+      b.style.pointerEvents='none';
+      if(b.getAttribute('data-val') === p5ans) {
+        b.classList.add('chosen');
+        if(p5ans === 'B') b.classList.add('correct-choice');
+        else b.classList.add('wrong-choice');
+      }
+      if(p5ans !== 'B' && b.getAttribute('data-val') === 'B') b.classList.add('reveal-correct');
+    });
+    const fb = document.getElementById('p5-feedback');
+    if(p5ans === 'B'){
+      fb.className = 'feedback success';
+      fb.textContent = 'Helt rätt! Det finns tre vägar till moksha: Gärningarnas väg, Kärlekens väg och Tänkandets väg. Bra minne!';
+    } else {
+      fb.className = 'feedback error';
+      fb.textContent = 'Inte helt rätt. Det finns tre vägar: Gärningarnas väg, Kärlekens väg och Tänkandets väg.';
+    }
+    fb.style.display = 'block';
+  }
+
+  // PAGE 6: fill-in
+  const p6ans = lsGet('del5-page6-answer');
+  if(p6ans){
+    const inp = document.getElementById('p6-input');
+    inp.value = p6ans;
+    inp.classList.add('correct');
+    inp.disabled = true;
+    document.getElementById('p6-check').disabled = true;
+    const fb = document.getElementById('p6-feedback');
+    fb.className = 'feedback success';
+    fb.textContent = 'Rätt! Ganges är Indiens heligaste flod. Bra jobbat, Esther!';
+    fb.style.display = 'block';
+  }
+
+  // PAGE 7: match
+  const p7ans = lsGet('del5-page7-answer');
+  if(p7ans === 'all-matched'){
+    document.querySelectorAll('#p7-match .match-item').forEach(el => el.classList.add('matched'));
+    matchState[7].matches = 3;
+    const fb = document.getElementById('p7-feedback');
+    fb.className = 'feedback success';
+    fb.textContent = 'Alla rätt! Du parade ihop allt korrekt. Fantastiskt, Esther!';
+    fb.style.display = 'block';
+  }
+
+  // PAGE 8: open-ended
+  const q1 = lsGet('del5-page8-q1-answer');
+  if(q1){
+    document.getElementById('p8-q1').value = q1;
+    updateWordCount(1);
+  }
+  const q2 = lsGet('del5-page8-q2-answer');
+  if(q2){
+    document.getElementById('p8-q2').value = q2;
+    updateWordCount(2);
+  }
+  const sa1 = lsGet('del5-page8-q1-selfassess');
+  if(sa1){
+    document.getElementById('p8-model1').style.display = 'block';
+    document.getElementById('p8-assess1').style.display = 'flex';
+    document.querySelectorAll('#p8-assess1 button').forEach(b => {
+      if((sa1==='unsure' && b.textContent.includes('öva')) ||
+         (sa1==='ok' && b.textContent.includes('ganska')) ||
+         (sa1==='good' && b.textContent.includes('kan det'))) b.classList.add('selected');
+    });
+  }
+  const sa2 = lsGet('del5-page8-q2-selfassess');
+  if(sa2){
+    document.getElementById('p8-model2').style.display = 'block';
+    document.getElementById('p8-assess2').style.display = 'flex';
+    document.querySelectorAll('#p8-assess2 button').forEach(b => {
+      if((sa2==='unsure' && b.textContent.includes('öva')) ||
+         (sa2==='ok' && b.textContent.includes('ganska')) ||
+         (sa2==='good' && b.textContent.includes('kan det'))) b.classList.add('selected');
+    });
+  }
+
+  // Navigate to saved page
+  goToPage(savedPage);
+
+  // Build mobile nav
+  buildMobileNav();
+}
+
+function buildMobileNav(){
+  const list = document.getElementById('mobileNavList');
+  const names = ['Introduktion','Gudar','Texter & tempel','Kastsystemet','Levnadsregler','Ritualer','Högtider','Förhör dig själv'];
+  list.innerHTML = '';
+  for(let i=0;i<names.length;i++){
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.setAttribute('data-page', i+1);
+    btn.innerHTML = '<span class="nav-num">'+(i+1)+'</span>'+names[i];
+    btn.onclick = function(){ goToPage(i+1); };
+    li.appendChild(btn);
+    list.appendChild(li);
+  }
+}
+
+// Keyboard: Enter to submit for fill-in inputs
+document.addEventListener('DOMContentLoaded', function(){
+  const p1input = document.getElementById('p1-input');
+  if(p1input) p1input.addEventListener('keydown', function(e){ if(e.key==='Enter') checkPage1(); });
+  const p6input = document.getElementById('p6-input');
+  if(p6input) p6input.addEventListener('keydown', function(e){ if(e.key==='Enter') checkPage6(); });
+
+  restoreState();
+});
+</script>
+</body>
+</html>

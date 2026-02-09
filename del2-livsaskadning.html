@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del 2: Livsåskådning – Esthers religionskunskap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fdf6f9;--sidebar-bg:#f8f0f4;--card:#fff;--border:#e8d5d0;--text:#4a4a4a;--text-light:#6a6a6a;
+  --primary:#d4a5b5;--primary-dark:#c08a9e;--concept:#7ba5c4;--concept-bg:#e1ecf8;
+  --fact:#7db89a;--fact-bg:#e1f8e8;--person:#d4a0a0;--person-bg:#f8e1e8;
+  --funfact:#c4a55a;--funfact-bg:#f8f4e1;--success:#98d4a5;--success-bg:#e1f8e8;
+  --warning:#e8a94e;--error:#d4a0a0;--pause-bg:#efe1f8;--hint-bg:#f8f4e1;
+  --task-border:#e8d5d0;
+}
+
+/* Progress bar fixed top */
+#progressBar{position:fixed;top:0;left:0;width:100%;height:6px;background:#e0e0e0;z-index:1000}
+#progressFill{height:100%;width:0%;background:linear-gradient(90deg, var(--primary), #e8b5c5);transition:width 0.5s ease;border-radius:0 3px 3px 0}
+
+body{font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.7;color:var(--text);background:linear-gradient(135deg, #fdf6f9 0%, #f0f4f8 100%);margin:0;padding-top:6px}
+
+/* 3-column layout */
+.layout{display:flex;min-height:100vh}
+
+/* Left sidebar */
+.left-sidebar{width:220px;min-width:220px;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:24px 16px;position:fixed;top:6px;left:0;height:calc(100vh - 6px);overflow-y:auto;z-index:10}
+.left-sidebar h2{font-size:17px;color:var(--primary-dark);margin-bottom:20px;line-height:1.4}
+.nav-list{list-style:none;padding:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.4;margin-bottom:4px;transition:background 0.2s;color:var(--text)}
+.nav-item:hover{background:rgba(212,165,181,0.15)}
+.nav-item.active{background:rgba(212,165,181,0.25);font-weight:bold;color:var(--primary-dark)}
+.nav-item.completed .nav-dot{background:var(--success);border-color:var(--success)}
+.nav-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all 0.3s}
+.nav-dot.active-dot{border-color:var(--primary);background:var(--primary)}
+.back-link{display:inline-flex;align-items:center;gap:6px;margin-top:30px;color:var(--primary);text-decoration:none;font-size:14px;padding:8px 0}
+.back-link:hover{color:var(--primary-dark);text-decoration:underline}
+
+/* Center content */
+.center{flex:1;max-width:650px;margin:0 auto;padding:30px 24px 60px;margin-left:220px;margin-right:200px}
+
+/* Right sidebar */
+.right-sidebar{width:200px;min-width:200px;background:var(--sidebar-bg);border-left:1px solid var(--border);padding:20px 14px;position:fixed;top:6px;right:0;height:calc(100vh - 6px);overflow-y:auto;z-index:10}
+.points-box{background:var(--funfact-bg);border:1px solid #e8d4a5;border-radius:10px;padding:16px;text-align:center;margin-bottom:16px}
+.points-box .pts-num{font-size:32px;font-weight:bold;color:var(--funfact)}
+.points-box .pts-label{font-size:12px;color:#8a7430;text-transform:uppercase;letter-spacing:0.5px}
+.tips-box{background:var(--hint-bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px;font-size:14px;line-height:1.5;color:var(--text-light)}
+.tips-box strong{display:block;font-size:15px;color:var(--primary-dark);margin-bottom:6px}
+.pause-btn{width:100%;min-height:44px;background:var(--pause-bg);border:2px solid #d4c0e8;border-radius:12px;font-family:Verdana,sans-serif;font-size:15px;color:#8b6b9b;cursor:pointer;margin-bottom:12px;transition:all 0.2s}
+.pause-btn:hover{background:#e8d5f0;border-color:#c4b0d8}
+.font-controls{display:flex;gap:8px}
+.font-btn{flex:1;min-height:44px;background:var(--card);border:2px solid var(--border);border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;color:var(--text);cursor:pointer;transition:all 0.2s}
+.font-btn:hover{border-color:var(--primary)}
+
+/* Pause overlay */
+.pause-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(253,246,249,0.95);z-index:2000;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:30px}
+.pause-overlay.show{display:flex}
+.pause-msg{font-size:22px;color:var(--primary-dark);max-width:420px;line-height:1.6;margin-bottom:30px}
+.pause-dismiss{min-height:44px;padding:12px 32px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;transition:background 0.2s}
+.pause-dismiss:hover{background:var(--primary-dark)}
+
+/* Cards & content */
+.page-section{display:none}
+.page-section.active{display:block}
+h1{font-size:24px;color:var(--primary-dark);margin-bottom:4px}
+.goal-text{font-size:14px;color:var(--text-light);margin-bottom:20px;font-style:italic}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.card h3{font-size:18px;color:var(--primary-dark);margin-bottom:10px}
+.card p{margin-bottom:10px}
+.concept{color:#7ba5c4;font-weight:bold;border-bottom:2px dotted #7ba5c4}
+.fact{background:#e8f5e9;padding:2px 6px;border-radius:4px;font-weight:bold}
+.person{color:#d4a0a0;font-weight:bold}
+.funfact-box{background:#f8f4e1;border-left:3px solid #c4a55a;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+
+/* Task area */
+.task-area{border:2px solid var(--task-border);border-radius:12px;padding:20px;background:var(--card);margin-bottom:18px}
+.task-area h3{font-size:17px;color:var(--primary-dark);margin-bottom:14px}
+.task-area label{font-size:16px;display:block;margin-bottom:10px;line-height:1.5}
+
+/* Fill in blank */
+.fill-input{width:100%;max-width:350px;padding:12px 16px;border:2px solid var(--border);border-radius:10px;font-family:Verdana,sans-serif;font-size:17px;color:var(--text);background:var(--card);transition:border-color 0.2s}
+.fill-input:focus{outline:none;border-color:var(--primary)}
+
+/* Option buttons */
+.options-group{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.option-btn{width:100%;min-height:44px;padding:12px 18px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:16px;color:var(--text);cursor:pointer;text-align:left;transition:all 0.2s;line-height:1.4}
+.option-btn:hover:not(.locked){border-color:var(--primary);background:rgba(212,165,181,0.08)}
+.option-btn.selected{border-color:var(--primary);background:rgba(212,165,181,0.15)}
+.option-btn.correct{border-color:var(--success);background:var(--success-bg);color:#2e5e3e}
+.option-btn.wrong{border-color:var(--error);background:var(--person-bg);color:var(--error)}
+.option-btn.locked{cursor:default;opacity:0.8}
+
+/* True/False */
+.tf-group{display:flex;gap:12px;margin:10px 0}
+.tf-btn{flex:1;min-height:44px;padding:12px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:16px;color:var(--text);cursor:pointer;text-align:center;transition:all 0.2s}
+.tf-btn:hover:not(.locked){border-color:var(--primary);background:rgba(212,165,181,0.08)}
+.tf-btn.correct{border-color:var(--success);background:var(--success-bg);color:#2e5e3e}
+.tf-btn.wrong{border-color:var(--error);background:var(--person-bg);color:var(--error)}
+.tf-btn.locked{cursor:default;opacity:0.8}
+
+/* Textarea */
+.open-textarea{width:100%;min-height:120px;padding:14px 16px;border:2px solid var(--border);border-radius:10px;font-family:Verdana,sans-serif;font-size:16px;color:var(--text);line-height:1.6;resize:vertical;background:var(--card);transition:border-color 0.2s}
+.open-textarea:focus{outline:none;border-color:var(--primary)}
+.word-count{font-size:13px;color:var(--text-light);margin-top:4px}
+
+/* Reasoning support */
+.reasoning-box{background:var(--concept-bg);border:1px solid #c4d4e8;border-radius:10px;margin:14px 0;overflow:hidden}
+.reasoning-toggle{width:100%;padding:12px 16px;background:none;border:none;font-family:Verdana,sans-serif;font-size:15px;color:var(--primary-dark);cursor:pointer;text-align:left;display:flex;align-items:center;gap:8px;font-weight:bold}
+.reasoning-toggle .arrow{transition:transform 0.3s;font-size:12px}
+.reasoning-toggle.open .arrow{transform:rotate(90deg)}
+.reasoning-content{display:none;padding:0 16px 14px;font-size:15px;line-height:1.7}
+.reasoning-content.show{display:block}
+.reasoning-content ul{margin:8px 0 8px 18px;list-style:none}
+.reasoning-content ul li{margin-bottom:6px;font-style:italic;color:var(--text-light)}
+.reasoning-content ul li::before{content:'\201C';color:var(--primary)}
+.reasoning-content ul li::after{content:'\201D';color:var(--primary)}
+.reasoning-note{font-size:14px;color:var(--success);font-weight:bold;margin-top:8px}
+
+/* Model answer */
+.model-answer{background:var(--success-bg);border:1px solid #a3c9a8;border-radius:10px;padding:16px;margin:12px 0;display:none}
+.model-answer h4{font-size:15px;color:#2e5e3e;margin-bottom:6px}
+.model-answer p{font-size:15px;color:#3a5e42;margin:0}
+
+/* Self-assessment */
+.self-assess{background:var(--hint-bg);border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0;display:none}
+.self-assess h4{font-size:15px;color:var(--primary-dark);margin-bottom:10px}
+.self-assess-btns{display:flex;gap:8px;flex-wrap:wrap}
+.assess-btn{min-height:44px;padding:10px 16px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:14px;color:var(--text);cursor:pointer;transition:all 0.2s}
+.assess-btn:hover{border-color:var(--primary)}
+.assess-btn.chosen{border-color:var(--success);background:var(--success-bg)}
+
+/* Feedback */
+.feedback{margin-top:12px;padding:14px 16px;border-radius:10px;font-size:16px;line-height:1.5;display:none}
+.feedback.success{background:var(--success-bg);border:1px solid #a3c9a8;color:#2e5e3e}
+.feedback.error{background:var(--person-bg);border:1px solid #ddb5ad;color:#7d3a30}
+.feedback.show{display:block}
+.points-anim{display:inline-block;font-weight:bold;color:var(--funfact);animation:popPoints 0.6s ease}
+@keyframes popPoints{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+/* Hints */
+.hint-area{margin-top:14px}
+.hint-btn{min-height:44px;padding:10px 20px;background:var(--hint-bg);border:2px solid var(--border);border-radius:12px;font-family:Verdana,sans-serif;font-size:15px;color:var(--text-light);cursor:pointer;transition:all 0.2s}
+.hint-btn:hover:not(:disabled){border-color:var(--primary);color:var(--primary-dark)}
+.hint-btn:disabled{opacity:0.45;cursor:not-allowed}
+.hint-text{margin-top:8px;padding:10px 14px;background:var(--hint-bg);border-radius:8px;font-size:15px;color:var(--text-light);font-style:italic;display:none}
+.hint-text.show{display:block}
+
+/* Buttons */
+.btn-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-primary{min-height:44px;padding:12px 28px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;transition:all 0.2s}
+.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn-primary:disabled{opacity:0.45;cursor:not-allowed}
+.btn-secondary{min-height:44px;padding:12px 20px;background:var(--card);color:var(--text-light);border:2px solid var(--border);border-radius:12px;font-family:Verdana,sans-serif;font-size:15px;cursor:pointer;transition:all 0.2s}
+.btn-secondary:hover{border-color:var(--primary);color:var(--primary-dark)}
+.btn-check{min-height:44px;padding:12px 24px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;transition:all 0.2s}
+.btn-check:hover:not(:disabled){background:var(--primary-dark)}
+.btn-check:disabled{opacity:0.45;cursor:not-allowed}
+
+/* Celebration */
+.celebration{display:none;text-align:center;padding:30px 20px}
+.celebration.show{display:block}
+.celebration h2{font-size:24px;color:var(--success);margin-bottom:10px}
+.celebration p{font-size:16px;color:var(--text-light);margin-bottom:6px}
+.celebration .final-pts{font-size:28px;font-weight:bold;color:var(--funfact);margin:16px 0}
+.confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3000;overflow:hidden}
+.confetti-piece{position:absolute;width:10px;height:14px;border-radius:2px;top:-20px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateX(var(--drift)) rotate(720deg);opacity:0}}
+
+/* Responsive */
+@media(max-width:900px){
+  .left-sidebar,.right-sidebar{display:none}
+  .center{margin-left:0;margin-right:0;max-width:100%;padding:20px 16px 60px}
+  .mobile-header{display:flex !important;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--sidebar-bg);border-bottom:1px solid var(--border);position:sticky;top:6px;z-index:10}
+  .mobile-pts{font-weight:bold;color:var(--funfact);font-size:16px}
+  .mobile-pause{min-height:36px;padding:6px 14px;background:var(--pause-bg);border:1px solid #d4c0e8;border-radius:8px;font-family:Verdana,sans-serif;font-size:14px;color:#8b6b9b;cursor:pointer}
+}
+@media(min-width:901px){
+  .mobile-header{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progressBar"><div id="progressFill"></div></div>
+
+<!-- Pause overlay -->
+<div class="pause-overlay" id="pauseOverlay">
+  <div class="pause-msg" id="pauseMsg"></div>
+  <button class="pause-dismiss" onclick="closePause()">Jag vill fortsätta</button>
+</div>
+
+<!-- Mobile header -->
+<div class="mobile-header">
+  <a href="index.html" style="color:var(--primary);text-decoration:none;font-size:14px">&larr; Start</a>
+  <span class="mobile-pts" id="mobilePts">0 p</span>
+  <button class="mobile-pause" onclick="openPause()">🧘 Paus</button>
+</div>
+
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<nav class="left-sidebar">
+  <h2>💭 Del 2: Livsåskådning</h2>
+  <ul class="nav-list">
+    <li class="nav-item active" data-page="1" onclick="goToPage(1)">
+      <span class="nav-dot active-dot"></span>
+      <span>Vad är livsåskådning?</span>
+    </li>
+    <li class="nav-item" data-page="2" onclick="goToPage(2)">
+      <span class="nav-dot"></span>
+      <span>Religiös livsåskådning</span>
+    </li>
+    <li class="nav-item" data-page="3" onclick="goToPage(3)">
+      <span class="nav-dot"></span>
+      <span>Sekulär livsåskådning</span>
+    </li>
+    <li class="nav-item" data-page="4" onclick="goToPage(4)">
+      <span class="nav-dot"></span>
+      <span>Resonemang</span>
+    </li>
+    <li class="nav-item" data-page="5" onclick="goToPage(5)">
+      <span class="nav-dot"></span>
+      <span>Förhör dig själv</span>
+    </li>
+  </ul>
+  <a href="index.html" class="back-link">&larr; Tillbaka till start</a>
+</nav>
+
+<!-- CENTER CONTENT -->
+<main class="center">
+
+  <!-- ============ PAGE 1 ============ -->
+  <div class="page-section active" id="page1">
+    <h1>Vad är livsåskådning?</h1>
+    <p class="goal-text">Mål: Du ska kunna förklara vad livsåskådning betyder.</p>
+
+    <div class="card">
+      <p>En <span class="concept">livsåskådning</span> är en persons sätt att se på livet.</p>
+      <p>Den ger svar på <strong>livsfrågor</strong> som:</p>
+      <ul style="margin:8px 0 8px 20px;line-height:2">
+        <li>Vad är meningen med livet?</li>
+        <li>Hur skapades världen?</li>
+        <li>Vem är jag?</li>
+      </ul>
+      <p>Vi hittar svaren genom <span class="fact">religioner</span>, intressen, filosofier och egna tankar.</p>
+      <p>Livsåskådningar kan vara <span class="concept">religiösa</span> eller <span class="concept">sekulära</span> (icke-religiösa).</p>
+    </div>
+
+    <div class="task-area" id="task1">
+      <h3>Din uppgift</h3>
+      <label for="fill1">Fyll i det ord som saknas:</label>
+      <p style="font-size:17px;margin-bottom:12px"><em>&ldquo;En persons sätt att se på livet kallas _______.&rdquo;</em></p>
+      <input type="text" class="fill-input" id="fill1" placeholder="Skriv ditt svar här..." autocomplete="off">
+      <div class="btn-row">
+        <button class="btn-check" id="check1" onclick="checkPage1()">Kolla svar</button>
+      </div>
+      <div class="hint-area">
+        <button class="hint-btn" id="hintBtn1" onclick="showHint(1)">Visa tips</button>
+        <div class="hint-text" id="hint1-1">Du läste just om det...</div>
+        <div class="hint-text" id="hint1-2">Det är ett långt sammansatt ord.</div>
+        <div class="hint-text" id="hint1-3">Livs + åskådning = ?</div>
+      </div>
+      <div class="feedback" id="fb1"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="next1" disabled onclick="goToPage(2)">Nästa &rarr;</button>
+      <button class="btn-secondary" onclick="skipPage(1)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 2 ============ -->
+  <div class="page-section" id="page2">
+    <h1>Religiös livsåskådning</h1>
+    <p class="goal-text">Mål: Du ska kunna förklara vad en religiös livsåskådning innebär.</p>
+
+    <div class="card">
+      <p>En person som tror på en <span class="concept">högre makt</span> (t.ex. en gud) har en <span class="concept">religiös livsåskådning</span>.</p>
+      <p>Den högre makten anses ha berättat för människan vad som är rätt och orätt, till exempel via <span class="fact">heliga skrifter</span>.</p>
+      <p>Den som har en religiös livsåskådning tror att den högre makten <strong>påverkar livet</strong>.</p>
+    </div>
+
+    <div class="task-area" id="task2">
+      <h3>Sant eller falskt?</h3>
+      <p style="font-size:16px;margin-bottom:12px"><em>&ldquo;En person med religiös livsåskådning tror på en högre makt.&rdquo;</em></p>
+      <div class="tf-group" id="tfGroup2">
+        <button class="tf-btn" data-val="sant" onclick="checkPage2('sant')">Sant</button>
+        <button class="tf-btn" data-val="falskt" onclick="checkPage2('falskt')">Falskt</button>
+      </div>
+      <div class="hint-area">
+        <button class="hint-btn" id="hintBtn2" onclick="showHint(2)">Visa tips</button>
+        <div class="hint-text" id="hint2-1">Vad är det centrala i en RELIGIÖS livsåskådning?</div>
+        <div class="hint-text" id="hint2-2">Vad tror personen på?</div>
+        <div class="hint-text" id="hint2-3">Religiös = tror på högre makt</div>
+      </div>
+      <div class="feedback" id="fb2"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="next2" disabled onclick="goToPage(3)">Nästa &rarr;</button>
+      <button class="btn-secondary" onclick="skipPage(2)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 3 ============ -->
+  <div class="page-section" id="page3">
+    <h1>Sekulär livsåskådning</h1>
+    <p class="goal-text">Mål: Du ska kunna förklara vad en sekulär livsåskådning innebär.</p>
+
+    <div class="card">
+      <p>En <span class="concept">sekulär livsåskådning</span> (icke-religiös) innebär att man <strong>INTE</strong> tror på en högre makt.</p>
+      <p>Man tror att:</p>
+      <ul style="margin:8px 0 8px 20px;line-height:2">
+        <li>Det finns <span class="fact">naturliga förklaringar</span> till allt.</li>
+        <li>Det är <span class="fact">vi människor</span> som bestämmer vad som är rätt och orätt.</li>
+        <li>Natur, klimat och människors handlingar förklarar hur våra liv är.</li>
+      </ul>
+    </div>
+
+    <div class="task-area" id="task3">
+      <h3>Välj rätt alternativ</h3>
+      <p style="font-size:16px;margin-bottom:12px"><em>Vilken mening stämmer för en sekulär livsåskådning?</em></p>
+      <div class="options-group" id="optGroup3">
+        <button class="option-btn" data-val="A" onclick="checkPage3('A')">A) En högre makt styr våra liv</button>
+        <button class="option-btn" data-val="B" onclick="checkPage3('B')">B) Vi människor bestämmer vad som är rätt och orätt</button>
+        <button class="option-btn" data-val="C" onclick="checkPage3('C')">C) Heliga skrifter visar sanningen</button>
+      </div>
+      <div class="hint-area">
+        <button class="hint-btn" id="hintBtn3" onclick="showHint(3)">Visa tips</button>
+        <div class="hint-text" id="hint3-1">Sekulär = icke-religiös...</div>
+        <div class="hint-text" id="hint3-2">Om man INTE tror på högre makt, vem bestämmer då?</div>
+        <div class="hint-text" id="hint3-3">Det är VI människor som bestämmer.</div>
+      </div>
+      <div class="feedback" id="fb3"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="next3" disabled onclick="goToPage(4)">Nästa &rarr;</button>
+      <button class="btn-secondary" onclick="skipPage(3)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 4 ============ -->
+  <div class="page-section" id="page4">
+    <h1>Resonemang: Religiös eller sekulär?</h1>
+    <p class="goal-text">Mål: Du ska kunna jämföra religiös och sekulär livsåskådning.</p>
+
+    <div class="card">
+      <p>De flesta människors livsåskådningar innehåller en <strong>blandning</strong>.</p>
+      <p>Alla har rätt till sin egen livsåskådning.</p>
+    </div>
+
+    <div class="reasoning-box">
+      <button class="reasoning-toggle" id="reasonToggle4" onclick="toggleReasoning('reason4')">
+        <span class="arrow">&#9654;</span> Så här kan du tänka:
+      </button>
+      <div class="reasoning-content" id="reason4">
+        <ul>
+          <li>En likhet är att...</li>
+          <li>En skillnad är att...</li>
+          <li>Jag tror att... eftersom...</li>
+          <li>Å ena sidan... å andra sidan...</li>
+        </ul>
+        <p class="reasoning-note">Det finns inget perfekt svar – dina tankar räknas!</p>
+      </div>
+    </div>
+
+    <div class="task-area" id="task4">
+      <h3>Förklara med egna ord</h3>
+      <label for="open4">Vad är skillnaden mellan en religiös och en sekulär livsåskådning?</label>
+      <textarea class="open-textarea" id="open4" placeholder="Skriv ditt svar här..."></textarea>
+      <div class="word-count" id="wc4">0 ord (minst 15)</div>
+      <div class="btn-row">
+        <button class="btn-check" id="check4" onclick="checkPage4()">Visa modellsvar</button>
+      </div>
+      <div class="model-answer" id="model4">
+        <h4>Modellsvar</h4>
+        <p>En religiös livsåskådning innebär att man tror på en högre makt som påverkar livet. En sekulär livsåskådning innebär att man inte tror på någon högre makt, utan att vi människor själva bestämmer vad som är rätt och fel.</p>
+      </div>
+      <div class="self-assess" id="assess4">
+        <h4>Hur kändes det? Jämför ditt svar med modellsvaret.</h4>
+        <div class="self-assess-btns">
+          <button class="assess-btn" onclick="selfAssess(4,'bra')">Jag är nöjd med mitt svar</button>
+          <button class="assess-btn" onclick="selfAssess(4,'ok')">Det var okej</button>
+          <button class="assess-btn" onclick="selfAssess(4,'igen')">Jag vill försöka igen</button>
+        </div>
+      </div>
+      <div class="feedback" id="fb4"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="next4" disabled onclick="goToPage(5)">Nästa &rarr;</button>
+      <button class="btn-secondary" onclick="skipPage(4)">Hoppa över</button>
+    </div>
+  </div>
+
+  <!-- ============ PAGE 5 ============ -->
+  <div class="page-section" id="page5">
+    <h1>Förhör dig själv – Livsåskådning</h1>
+    <p class="goal-text">Utmaning! +20 poäng per fråga.</p>
+
+    <div class="reasoning-box">
+      <button class="reasoning-toggle" id="reasonToggle5" onclick="toggleReasoning('reason5')">
+        <span class="arrow">&#9654;</span> Så här kan du tänka:
+      </button>
+      <div class="reasoning-content" id="reason5">
+        <ul>
+          <li>En likhet är att...</li>
+          <li>En skillnad är att...</li>
+          <li>Jag tror att... eftersom...</li>
+          <li>Å ena sidan... å andra sidan...</li>
+        </ul>
+        <p class="reasoning-note">Det finns inget perfekt svar – dina tankar räknas!</p>
+      </div>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="task-area" id="task5q1" style="margin-top:16px">
+      <h3>Fråga 1</h3>
+      <label for="open5q1">Vad är en livsåskådning? Förklara med egna ord.</label>
+      <textarea class="open-textarea" id="open5q1" placeholder="Skriv ditt svar här..."></textarea>
+      <div class="word-count" id="wc5q1">0 ord (minst 8)</div>
+      <div class="btn-row">
+        <button class="btn-check" id="check5q1" onclick="checkPage5Q(1)">Visa modellsvar</button>
+      </div>
+      <div class="model-answer" id="model5q1">
+        <h4>Modellsvar</h4>
+        <p>En livsåskådning är en persons sätt att se på livet. Den ger svar på stora frågor som vad meningen med livet är.</p>
+      </div>
+      <div class="self-assess" id="assess5q1">
+        <h4>Hur kändes det? Jämför ditt svar med modellsvaret.</h4>
+        <div class="self-assess-btns">
+          <button class="assess-btn" onclick="selfAssess5(1,'bra')">Jag är nöjd med mitt svar</button>
+          <button class="assess-btn" onclick="selfAssess5(1,'ok')">Det var okej</button>
+          <button class="assess-btn" onclick="selfAssess5(1,'igen')">Jag vill försöka igen</button>
+        </div>
+      </div>
+      <div class="feedback" id="fb5q1"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="task-area" id="task5q2">
+      <h3>Fråga 2</h3>
+      <label for="open5q2">Nämn en sak som skiljer religiös livsåskådning från sekulär.</label>
+      <textarea class="open-textarea" id="open5q2" placeholder="Skriv ditt svar här..."></textarea>
+      <div class="word-count" id="wc5q2">0 ord (minst 8)</div>
+      <div class="btn-row">
+        <button class="btn-check" id="check5q2" onclick="checkPage5Q(2)">Visa modellsvar</button>
+      </div>
+      <div class="model-answer" id="model5q2">
+        <h4>Modellsvar</h4>
+        <p>En religiös livsåskådning innebär att man tror på en högre makt, medan en sekulär inte gör det. Den som har en sekulär livsåskådning tror att vi människor bestämmer vad som är rätt och fel.</p>
+      </div>
+      <div class="self-assess" id="assess5q2">
+        <h4>Hur kändes det? Jämför ditt svar med modellsvaret.</h4>
+        <div class="self-assess-btns">
+          <button class="assess-btn" onclick="selfAssess5(2,'bra')">Jag är nöjd med mitt svar</button>
+          <button class="assess-btn" onclick="selfAssess5(2,'ok')">Det var okej</button>
+          <button class="assess-btn" onclick="selfAssess5(2,'igen')">Jag vill försöka igen</button>
+        </div>
+      </div>
+      <div class="feedback" id="fb5q2"></div>
+    </div>
+
+    <div class="btn-row" id="finishRow5" style="display:none">
+      <button class="btn-primary" onclick="finishSection()">Avsluta del 2</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="skipPage(5)">Hoppa över</button>
+    </div>
+
+    <div style="margin-top:24px;padding-top:20px;border-top:2px solid #e8d5d0;text-align:center">
+      <a href="del3-kristendomen.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#98d4a5;color:#fff;border-radius:12px;text-decoration:none;font-family:Verdana,sans-serif;font-size:16px;font-weight:bold">Nästa del: ⛪ Kristendomen &rarr;</a>
+    </div>
+  </div>
+
+  <!-- ============ CELEBRATION ============ -->
+  <div class="celebration" id="celebration">
+    <h2>🎉 Fantastiskt, Esther!</h2>
+    <p>Du har gått igenom hela Del 2: Livsåskådning.</p>
+    <div class="final-pts" id="finalPts"></div>
+    <p>Alla dina svar är sparade.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:20px;gap:12px">
+      <a href="del3-kristendomen.html" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--success)">Nästa avsnitt: ⛪ Kristendomen &rarr;</a>
+      <a href="index.html" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center">Tillbaka till start</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="right-sidebar">
+  <div class="points-box">
+    <div class="pts-num" id="sidebarPts">0</div>
+    <div class="pts-label">Poäng</div>
+  </div>
+  <div class="tips-box">
+    <strong>💡 Tips</strong>
+    Läs texten i lugn takt. Du kan alltid gå tillbaka och läsa igen. Använd tipsen om du känner dig osäker.
+  </div>
+  <button class="pause-btn" onclick="openPause()">🧘 Ta en paus</button>
+  <div class="font-controls">
+    <button class="font-btn" onclick="changeFontSize(-2)" aria-label="Minska textstorlek">A-</button>
+    <button class="font-btn" onclick="changeFontSize(2)" aria-label="Öka textstorlek">A+</button>
+  </div>
+</aside>
+
+</div>
+
+<script>
+/* ==========================================
+   ESTHER SO RELIGION – DEL 2: LIVSÅSKÅDNING
+   ========================================== */
+
+const PREFIX = 'esther-so-religion-';
+const TOTAL_PAGES = 5;
+let currentPage = 1;
+
+// Pause messages
+const pauseMessages = [
+  'Andas in\u2026 och ut. Du gör det jättebra, Esther!',
+  'En liten paus är bra för hjärnan. Vila ögonen ett tag.',
+  'Tänk på något som gör dig glad. Redo snart igen!',
+  'Ställ dig upp och sträcka på dig. Det känner kroppen!',
+  'Du är duktig som jobbar på. Vila lite nu.',
+  'Titta ut genom fönstret en stund. Vilken färg ser du mest av?',
+  'Rulla på axlarna, framåt och bakåt. Skön paus!',
+  'Tänk på det roligaste du gjort den här veckan.'
+];
+
+// ---- POINTS ----
+function getPoints() {
+  return parseInt(localStorage.getItem(PREFIX + 'points')) || 0;
+}
+function addPoints(n) {
+  const p = getPoints() + n;
+  localStorage.setItem(PREFIX + 'points', p);
+  updatePointsDisplay();
+  return p;
+}
+function updatePointsDisplay() {
+  const p = getPoints();
+  const el1 = document.getElementById('sidebarPts');
+  const el2 = document.getElementById('mobilePts');
+  if (el1) el1.textContent = p;
+  if (el2) el2.textContent = p + ' p';
+}
+
+// ---- PROGRESS BAR ----
+function updateProgress() {
+  let done = 0;
+  for (let i = 1; i <= TOTAL_PAGES; i++) {
+    if (localStorage.getItem(PREFIX + 'del2-page' + i + '-status') === 'completed') done++;
+  }
+  const pct = (done / TOTAL_PAGES) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  // Update nav dots
+  document.querySelectorAll('.nav-item').forEach(function(item) {
+    const pg = parseInt(item.dataset.page);
+    if (localStorage.getItem(PREFIX + 'del2-page' + pg + '-status') === 'completed') {
+      item.classList.add('completed');
+    }
+  });
+}
+
+// ---- NAV ----
+function goToPage(n) {
+  if (n < 1 || n > TOTAL_PAGES) return;
+  currentPage = n;
+  document.querySelectorAll('.page-section').forEach(function(s) { s.classList.remove('active'); });
+  var pg = document.getElementById('page' + n);
+  if (pg) pg.classList.add('active');
+  // Hide celebration if visible
+  var cel = document.getElementById('celebration');
+  cel.classList.remove('show');
+  cel.style.display = 'none';
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(function(item) {
+    item.classList.remove('active');
+    item.querySelector('.nav-dot').classList.remove('active-dot');
+    if (parseInt(item.dataset.page) === n) {
+      item.classList.add('active');
+      item.querySelector('.nav-dot').classList.add('active-dot');
+    }
+  });
+  window.scrollTo(0, 0);
+  restorePageState(n);
+}
+
+// ---- SKIP ----
+function skipPage(n) {
+  var nextP = n + 1;
+  if (nextP <= TOTAL_PAGES) {
+    enableNext(n);
+    goToPage(nextP);
+  } else {
+    enableNext(n);
+    checkAllDone();
+  }
+}
+
+function enableNext(n) {
+  var btn = document.getElementById('next' + n);
+  if (btn) btn.disabled = false;
+}
+
+function markComplete(n) {
+  localStorage.setItem(PREFIX + 'del2-page' + n + '-status', 'completed');
+  enableNext(n);
+  updateProgress();
+}
+
+// ---- HINTS ----
+function showHint(page) {
+  var hintCount = parseInt(localStorage.getItem(PREFIX + 'del2-page' + page + '-hints')) || 0;
+  var next = hintCount + 1;
+  if (next > 3) return;
+  var el = document.getElementById('hint' + page + '-' + next);
+  if (el) el.classList.add('show');
+  localStorage.setItem(PREFIX + 'del2-page' + page + '-hints', next);
+  if (next >= 3) {
+    var btn = document.getElementById('hintBtn' + page);
+    if (btn) btn.disabled = true;
+  }
+}
+
+// ---- FEEDBACK ----
+function showFeedback(id, msg, type) {
+  var el = document.getElementById(id);
+  el.className = 'feedback ' + type + ' show';
+  el.innerHTML = msg;
+}
+
+// ---- PAGE 1: FILL IN BLANK ----
+function checkPage1() {
+  var raw = document.getElementById('fill1').value.trim().toLowerCase();
+  // Normalize: remove leading "en " if present
+  var input = raw.replace(/^en\s+/, '');
+  var attempts = (parseInt(localStorage.getItem(PREFIX + 'del2-page1-attempts')) || 0) + 1;
+  localStorage.setItem(PREFIX + 'del2-page1-attempts', attempts);
+
+  // Accept with or without Swedish chars
+  var valid = [
+    'livsåskådning', 'livsaskadning', 'livs\u00e5sk\u00e5dning'
+  ];
+  if (valid.indexOf(input) !== -1) {
+    localStorage.setItem(PREFIX + 'del2-page1-answer', raw);
+    addPoints(10);
+    showFeedback('fb1', 'Helt rätt, Esther! <span class="points-anim">+10 poäng</span>', 'success');
+    document.getElementById('fill1').disabled = true;
+    document.getElementById('check1').disabled = true;
+    markComplete(1);
+  } else {
+    if (attempts >= 3) {
+      showFeedback('fb1', 'Rätt svar är: <strong>livsåskådning</strong>. Bra försök, Esther!', 'error');
+      document.getElementById('fill1').disabled = true;
+      document.getElementById('check1').disabled = true;
+      markComplete(1);
+    } else {
+      showFeedback('fb1', 'Inte riktigt, Esther. Försök igen! Använd tipsen om du vill.', 'error');
+    }
+  }
+}
+
+// Allow Enter key to submit page 1
+document.getElementById('fill1').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!document.getElementById('check1').disabled) checkPage1();
+  }
+});
+
+// ---- PAGE 2: TRUE/FALSE ----
+function checkPage2(val) {
+  var btns = document.querySelectorAll('#tfGroup2 .tf-btn');
+  var attempts = (parseInt(localStorage.getItem(PREFIX + 'del2-page2-attempts')) || 0) + 1;
+  localStorage.setItem(PREFIX + 'del2-page2-attempts', attempts);
+
+  btns.forEach(function(b) { b.classList.add('locked'); });
+
+  if (val === 'sant') {
+    localStorage.setItem(PREFIX + 'del2-page2-answer', val);
+    btns.forEach(function(b) {
+      if (b.dataset.val === 'sant') b.classList.add('correct');
+    });
+    addPoints(10);
+    showFeedback('fb2', 'Precis! Det är just det som gör en livsåskådning religiös \u2013 tron på en högre makt som påverkar livet. <span class="points-anim">+10 poäng</span>', 'success');
+    markComplete(2);
+  } else {
+    btns.forEach(function(b) {
+      if (b.dataset.val === 'falskt') b.classList.add('wrong');
+      if (b.dataset.val === 'sant') b.classList.add('correct');
+    });
+    showFeedback('fb2', 'Det är faktiskt sant, Esther. En religiös livsåskådning innebär att man tror på en högre makt.', 'error');
+    markComplete(2);
+  }
+}
+
+// ---- PAGE 3: MULTIPLE CHOICE ----
+function checkPage3(val) {
+  var btns = document.querySelectorAll('#optGroup3 .option-btn');
+  var attempts = (parseInt(localStorage.getItem(PREFIX + 'del2-page3-attempts')) || 0) + 1;
+  localStorage.setItem(PREFIX + 'del2-page3-attempts', attempts);
+
+  btns.forEach(function(b) { b.classList.add('locked'); });
+
+  if (val === 'B') {
+    localStorage.setItem(PREFIX + 'del2-page3-answer', val);
+    btns.forEach(function(b) {
+      if (b.dataset.val === 'B') b.classList.add('correct');
+    });
+    addPoints(10);
+    showFeedback('fb3', 'Rätt, Esther! I en sekulär livsåskådning är det vi människor som bestämmer. <span class="points-anim">+10 poäng</span>', 'success');
+    markComplete(3);
+  } else {
+    btns.forEach(function(b) {
+      if (b.dataset.val === val) b.classList.add('wrong');
+      if (b.dataset.val === 'B') b.classList.add('correct');
+    });
+    showFeedback('fb3', 'Inte riktigt. Rätt svar är B. I en sekulär livsåskådning tror man inte på högre makt \u2013 vi människor bestämmer själva.', 'error');
+    markComplete(3);
+  }
+}
+
+// ---- PAGE 4: OPEN QUESTION ----
+document.getElementById('open4').addEventListener('input', function() {
+  var words = this.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+  document.getElementById('wc4').textContent = words + ' ord (minst 15)';
+  document.getElementById('check4').disabled = words < 15;
+});
+document.getElementById('check4').disabled = true;
+
+function checkPage4() {
+  var answer = document.getElementById('open4').value.trim();
+  localStorage.setItem(PREFIX + 'del2-page4-answer', answer);
+  document.getElementById('model4').style.display = 'block';
+  document.getElementById('assess4').style.display = 'block';
+  document.getElementById('check4').disabled = true;
+}
+
+function selfAssess(page, level) {
+  var assessEl = document.getElementById('assess' + page);
+  assessEl.querySelectorAll('.assess-btn').forEach(function(b) { b.classList.remove('chosen'); });
+  event.target.classList.add('chosen');
+
+  if (level === 'igen') {
+    document.getElementById('open' + page).value = '';
+    document.getElementById('open' + page).disabled = false;
+    document.getElementById('model' + page).style.display = 'none';
+    document.getElementById('assess' + page).style.display = 'none';
+    document.getElementById('check' + page).disabled = false;
+    document.getElementById('wc' + page).textContent = '0 ord (minst 15)';
+    return;
+  }
+
+  addPoints(10);
+  showFeedback('fb' + page, 'Bra jobbat, Esther! Du tar dig an det här riktigt bra. <span class="points-anim">+10 poäng</span>', 'success');
+  document.getElementById('open' + page).disabled = true;
+  markComplete(page);
+}
+
+// ---- PAGE 5: FÖRHÖR ----
+var forhorState = { q1: false, q2: false };
+
+document.getElementById('open5q1').addEventListener('input', function() {
+  var words = this.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+  document.getElementById('wc5q1').textContent = words + ' ord (minst 8)';
+  document.getElementById('check5q1').disabled = words < 8;
+});
+document.getElementById('check5q1').disabled = true;
+
+document.getElementById('open5q2').addEventListener('input', function() {
+  var words = this.value.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+  document.getElementById('wc5q2').textContent = words + ' ord (minst 8)';
+  document.getElementById('check5q2').disabled = words < 8;
+});
+document.getElementById('check5q2').disabled = true;
+
+function checkPage5Q(qNum) {
+  var answer = document.getElementById('open5q' + qNum).value.trim();
+  localStorage.setItem(PREFIX + 'del2-forhor-fraga' + qNum, answer);
+  document.getElementById('model5q' + qNum).style.display = 'block';
+  document.getElementById('assess5q' + qNum).style.display = 'block';
+  document.getElementById('check5q' + qNum).disabled = true;
+}
+
+function selfAssess5(qNum, level) {
+  var assessEl = document.getElementById('assess5q' + qNum);
+  assessEl.querySelectorAll('.assess-btn').forEach(function(b) { b.classList.remove('chosen'); });
+  event.target.classList.add('chosen');
+
+  if (level === 'igen') {
+    document.getElementById('open5q' + qNum).value = '';
+    document.getElementById('open5q' + qNum).disabled = false;
+    document.getElementById('model5q' + qNum).style.display = 'none';
+    document.getElementById('assess5q' + qNum).style.display = 'none';
+    document.getElementById('check5q' + qNum).disabled = false;
+    document.getElementById('wc5q' + qNum).textContent = '0 ord (minst 8)';
+    return;
+  }
+
+  forhorState['q' + qNum] = true;
+  addPoints(20);
+  showFeedback('fb5q' + qNum, 'Toppen, Esther! <span class="points-anim">+20 poäng</span>', 'success');
+  document.getElementById('open5q' + qNum).disabled = true;
+
+  // Save individual question status
+  localStorage.setItem(PREFIX + 'del2-forhor-fraga' + qNum + '-status', 'completed');
+
+  // Check if both done
+  if (forhorState.q1 && forhorState.q2) {
+    markComplete(5);
+    document.getElementById('finishRow5').style.display = 'flex';
+  }
+}
+
+// ---- REASONING TOGGLE ----
+function toggleReasoning(id) {
+  var content = document.getElementById(id);
+  var toggle = content.previousElementSibling;
+  content.classList.toggle('show');
+  toggle.classList.toggle('open');
+}
+
+// ---- FINISH / CELEBRATION ----
+function checkAllDone() {
+  var allDone = true;
+  for (var i = 1; i <= TOTAL_PAGES; i++) {
+    if (localStorage.getItem(PREFIX + 'del2-page' + i + '-status') !== 'completed') {
+      allDone = false;
+      break;
+    }
+  }
+  if (allDone) showCelebration();
+}
+
+function finishSection() {
+  showCelebration();
+}
+
+function showCelebration() {
+  document.querySelectorAll('.page-section').forEach(function(s) { s.classList.remove('active'); });
+  var cel = document.getElementById('celebration');
+  cel.classList.add('show');
+  cel.style.display = 'block';
+  document.getElementById('finalPts').textContent = getPoints() + ' poäng totalt';
+  launchConfetti();
+  window.scrollTo(0, 0);
+}
+
+function launchConfetti() {
+  var container = document.createElement('div');
+  container.className = 'confetti';
+  document.body.appendChild(container);
+  var colors = ['#d4a5b5','#98d4a5','#e8a94e','#d4a0a0','#c4a55a','#7ba5c4','#b5a5d4'];
+  for (var i = 0; i < 60; i++) {
+    var piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.animationDelay = Math.random() * 1.5 + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(function() { container.remove(); }, 5000);
+}
+
+// ---- PAUSE ----
+function openPause() {
+  var msg = pauseMessages[Math.floor(Math.random() * pauseMessages.length)];
+  document.getElementById('pauseMsg').textContent = msg;
+  document.getElementById('pauseOverlay').classList.add('show');
+}
+function closePause() {
+  document.getElementById('pauseOverlay').classList.remove('show');
+}
+
+// ---- FONT SIZE ----
+function changeFontSize(delta) {
+  var current = parseFloat(getComputedStyle(document.body).fontSize);
+  var newSize = Math.max(14, Math.min(28, current + delta));
+  document.body.style.fontSize = newSize + 'px';
+  localStorage.setItem(PREFIX + 'fontSize', newSize);
+}
+
+// ---- RESTORE STATE ----
+function restorePageState(n) {
+  if (n === 1) {
+    var answer1 = localStorage.getItem(PREFIX + 'del2-page1-answer');
+    var status1 = localStorage.getItem(PREFIX + 'del2-page1-status');
+    if (answer1) {
+      document.getElementById('fill1').value = answer1;
+    }
+    if (status1 === 'completed') {
+      document.getElementById('fill1').disabled = true;
+      document.getElementById('check1').disabled = true;
+      enableNext(1);
+      showFeedback('fb1', 'Du har redan svarat på den här frågan!', 'success');
+    }
+    var hints1 = parseInt(localStorage.getItem(PREFIX + 'del2-page1-hints')) || 0;
+    for (var h = 1; h <= hints1; h++) {
+      var hel = document.getElementById('hint1-' + h);
+      if (hel) hel.classList.add('show');
+    }
+    if (hints1 >= 3) { var hb = document.getElementById('hintBtn1'); if (hb) hb.disabled = true; }
+  }
+
+  if (n === 2) {
+    var status2 = localStorage.getItem(PREFIX + 'del2-page2-status');
+    if (status2 === 'completed') {
+      document.querySelectorAll('#tfGroup2 .tf-btn').forEach(function(b) {
+        b.classList.add('locked');
+        if (b.dataset.val === 'sant') b.classList.add('correct');
+      });
+      enableNext(2);
+      showFeedback('fb2', 'Du har redan svarat på den här frågan!', 'success');
+    }
+    var hints2 = parseInt(localStorage.getItem(PREFIX + 'del2-page2-hints')) || 0;
+    for (var h2 = 1; h2 <= hints2; h2++) {
+      var hel2 = document.getElementById('hint2-' + h2);
+      if (hel2) hel2.classList.add('show');
+    }
+    if (hints2 >= 3) { var hb2 = document.getElementById('hintBtn2'); if (hb2) hb2.disabled = true; }
+  }
+
+  if (n === 3) {
+    var status3 = localStorage.getItem(PREFIX + 'del2-page3-status');
+    if (status3 === 'completed') {
+      document.querySelectorAll('#optGroup3 .option-btn').forEach(function(b) {
+        b.classList.add('locked');
+        if (b.dataset.val === 'B') b.classList.add('correct');
+      });
+      enableNext(3);
+      showFeedback('fb3', 'Du har redan svarat på den här frågan!', 'success');
+    }
+    var hints3 = parseInt(localStorage.getItem(PREFIX + 'del2-page3-hints')) || 0;
+    for (var h3 = 1; h3 <= hints3; h3++) {
+      var hel3 = document.getElementById('hint3-' + h3);
+      if (hel3) hel3.classList.add('show');
+    }
+    if (hints3 >= 3) { var hb3 = document.getElementById('hintBtn3'); if (hb3) hb3.disabled = true; }
+  }
+
+  if (n === 4) {
+    var answer4 = localStorage.getItem(PREFIX + 'del2-page4-answer');
+    var status4 = localStorage.getItem(PREFIX + 'del2-page4-status');
+    if (answer4) {
+      document.getElementById('open4').value = answer4;
+      var w4 = answer4.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+      document.getElementById('wc4').textContent = w4 + ' ord (minst 15)';
+    }
+    if (status4 === 'completed') {
+      document.getElementById('open4').disabled = true;
+      document.getElementById('check4').disabled = true;
+      enableNext(4);
+      showFeedback('fb4', 'Du har redan svarat på den här frågan!', 'success');
+    }
+  }
+
+  if (n === 5) {
+    // Restore Q1
+    var a51 = localStorage.getItem(PREFIX + 'del2-forhor-fraga1');
+    var s51 = localStorage.getItem(PREFIX + 'del2-forhor-fraga1-status');
+    if (a51) {
+      document.getElementById('open5q1').value = a51;
+      var w51 = a51.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+      document.getElementById('wc5q1').textContent = w51 + ' ord (minst 8)';
+    }
+    if (s51 === 'completed') {
+      document.getElementById('open5q1').disabled = true;
+      document.getElementById('check5q1').disabled = true;
+      forhorState.q1 = true;
+      showFeedback('fb5q1', 'Du har redan svarat på den här frågan!', 'success');
+    }
+
+    // Restore Q2
+    var a52 = localStorage.getItem(PREFIX + 'del2-forhor-fraga2');
+    var s52 = localStorage.getItem(PREFIX + 'del2-forhor-fraga2-status');
+    if (a52) {
+      document.getElementById('open5q2').value = a52;
+      var w52 = a52.trim().split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+      document.getElementById('wc5q2').textContent = w52 + ' ord (minst 8)';
+    }
+    if (s52 === 'completed') {
+      document.getElementById('open5q2').disabled = true;
+      document.getElementById('check5q2').disabled = true;
+      forhorState.q2 = true;
+      showFeedback('fb5q2', 'Du har redan svarat på den här frågan!', 'success');
+    }
+
+    if (forhorState.q1 && forhorState.q2) {
+      document.getElementById('finishRow5').style.display = 'flex';
+      markComplete(5);
+    }
+  }
+}
+
+// ---- INIT ----
+function init() {
+  // Restore font size
+  var savedSize = localStorage.getItem(PREFIX + 'fontSize');
+  if (savedSize) document.body.style.fontSize = savedSize + 'px';
+
+  updatePointsDisplay();
+  updateProgress();
+  restorePageState(1);
+
+  // Enable next buttons for already completed pages
+  for (var i = 1; i <= TOTAL_PAGES; i++) {
+    if (localStorage.getItem(PREFIX + 'del2-page' + i + '-status') === 'completed') {
+      enableNext(i);
+    }
+  }
+}
+
+init();
+</script>
+</body>
+</html>

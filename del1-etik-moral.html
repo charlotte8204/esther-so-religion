@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del 1: Etik och moral - Esther</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fdf6f9;--sidebar:#f8f0f4;--card:#fff;--border:#e8d5d0;--text:#4a4a4a;--primary:#d4a5b5;--primary-dark:#c08a9e;--success:#98d4a5;--concept:#7ba5c4;--person:#d4a0a0;--font-size:18px}
+body{font-family:Verdana,sans-serif;font-size:var(--font-size);line-height:1.7;color:var(--text);background:linear-gradient(135deg, #fdf6f9 0%, #f0f4f8 100%)}
+#progress-bar{position:fixed;top:0;left:0;height:6px;background:linear-gradient(90deg, var(--primary), #e8b5c5);z-index:1000;transition:width .4s}
+.layout{display:flex;min-height:100vh;padding-top:10px}
+.left-sidebar{width:220px;min-width:220px;background:var(--sidebar);padding:20px 16px;border-right:1px solid var(--border)}
+.center{flex:1;max-width:650px;margin:0 auto;padding:20px 24px 60px}
+.right-sidebar{width:200px;min-width:200px;background:var(--sidebar);padding:20px 14px;border-left:1px solid var(--border)}
+.left-sidebar h2{font-size:17px;color:var(--primary-dark);margin-bottom:16px;line-height:1.4}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:3px 0;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.4;transition:background .2s}
+.nav-item:hover{background:rgba(212,165,181,.15)}
+.nav-item.active{background:rgba(212,165,181,.25);font-weight:bold}
+.status-dot{width:10px;height:10px;min-width:10px;border-radius:50%;border:2px solid var(--border)}
+.status-dot.done{background:var(--success);border-color:var(--success)}
+.status-dot.skipped{background:#e8a84c;border-color:#e8a84c}
+.back-link{display:block;margin-top:24px;color:var(--primary-dark);text-decoration:none;font-size:14px}
+.back-link:hover{text-decoration:underline}
+.points-box{background:#f8f4e1;border:1px solid #e8d4a5;border-radius:12px;padding:14px;text-align:center;margin-bottom:16px}
+.points-box .pts{font-size:28px;font-weight:bold;color:#c4a55a}
+.tips-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;font-size:14px;line-height:1.5}
+.tips-box h3{font-size:15px;color:var(--primary-dark);margin-bottom:6px}
+.pause-btn{width:100%;min-height:44px;background:#efe1f8;border:none;border-radius:12px;cursor:pointer;font-size:15px;font-family:inherit;color:#8b6b9b;font-weight:bold;margin-bottom:10px;transition:opacity .2s}
+.pause-btn:hover{opacity:.85}
+.size-btns{display:flex;gap:6px}
+.size-btns button{flex:1;min-height:44px;background:var(--card);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-size:16px;font-family:inherit}
+.size-btns button:hover{background:#eee}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card h2{color:var(--primary-dark);font-size:22px;margin-bottom:4px}
+.goal{font-size:14px;color:#777;margin-bottom:16px;font-style:italic}
+.concept{color:var(--concept);font-weight:bold;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.fact{background:#e8f5e9;padding:2px 6px;border-radius:4px}
+.person{color:var(--person);font-weight:bold}
+.funfact-box{background:#f8f4e1;border-left:4px solid #c4a55a;padding:14px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+.task-area{border:2px solid #e8d5d0;border-radius:12px;padding:20px;margin-top:16px;background:#fef9f7}
+.task-area h3{font-size:17px;color:var(--primary-dark);margin-bottom:12px}
+.btn{min-height:44px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-size:16px;padding:10px 24px;transition:all .2s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#5a8e6e}
+.btn-skip{background:transparent;color:#999;border:1px solid var(--border);font-size:14px}
+.btn-skip:hover{background:#f5f5f5}
+.option-btn{display:block;width:100%;min-height:44px;padding:12px 16px;margin:6px 0;border:2px solid var(--border);border-radius:12px;background:var(--card);cursor:pointer;font-family:inherit;font-size:16px;text-align:left;transition:all .2s}
+.option-btn:hover:not(.correct):not(.incorrect):not(:disabled){border-color:var(--primary);background:#fdf0f4}
+.option-btn.selected{border-color:var(--primary);background:#f8e1e8}
+.option-btn.correct{border-color:var(--success);background:#e8f5e9;cursor:default}
+.option-btn.incorrect{border-color:#d46a6a;background:#fdeaea;cursor:default}
+.option-btn:disabled{cursor:default}
+.match-item{display:inline-block;padding:10px 18px;margin:4px;border:2px solid var(--border);border-radius:12px;cursor:pointer;font-size:16px;background:var(--card);transition:all .2s;min-height:44px}
+.match-item:hover:not(.matched){border-color:var(--primary);background:#fdf0f4}
+.match-item.selected{border-color:var(--primary);background:#f8e1e8;font-weight:bold}
+.match-item.matched{border-color:var(--success);background:#e8f5e9;cursor:default}
+.match-item.wrong{border-color:#d46a6a;background:#fdeaea;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+input[type="text"]{width:100%;min-height:44px;padding:10px 14px;border:2px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;background:var(--card)}
+input[type="text"]:focus{outline:none;border-color:var(--primary)}
+textarea{width:100%;min-height:100px;padding:12px 14px;border:2px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;resize:vertical;background:var(--card)}
+textarea:focus{outline:none;border-color:var(--primary)}
+.hint-btn{background:none;border:none;color:var(--primary);cursor:pointer;font-size:14px;font-family:inherit;padding:4px 0;margin-top:8px}
+.hint-btn:hover{text-decoration:underline}
+.hint-text{background:#fdf0f4;padding:10px 14px;border-radius:8px;margin:6px 0;font-size:15px;color:#556;border-left:3px solid var(--primary);animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.feedback{padding:14px 16px;border-radius:10px;margin-top:12px;font-size:15px;animation:fadeIn .3s}
+.feedback.good{background:#e8f5e9;border:1px solid #b5d8b5;color:#2e6e3e}
+.feedback.bad{background:#fdeaea;border:1px solid #e0b5b5;color:#8e3a3a}
+.feedback.info{background:#fdf0f4;border:1px solid #e8d5d0;color:#6a4a5a}
+.nav-buttons{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:999;animation:fadeIn .3s}
+.overlay-box{background:var(--card);border-radius:16px;padding:40px 36px;max-width:420px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.overlay-box p{margin:16px 0;font-size:17px;line-height:1.6}
+.celebration{font-size:20px;line-height:1.6}
+.collapsible-header{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--primary-dark);font-weight:bold;padding:8px 0}
+.collapsible-header:hover{text-decoration:underline}
+.collapsible-body{display:none;padding:10px 0 6px 8px;font-size:15px;line-height:1.7}
+.collapsible-body.open{display:block;animation:fadeIn .3s}
+.forhor-q{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.forhor-q:last-of-type{border-bottom:none}
+.model-answer{background:#fdf0f4;border:1px solid #e8d5d0;border-radius:10px;padding:14px;margin-top:10px;font-size:15px}
+.self-assess{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.self-assess .btn{font-size:14px;padding:8px 16px}
+.starters{font-size:14px;color:#666;line-height:1.6}
+.starters em{display:block;margin:4px 0;color:var(--concept)}
+.page{display:none}
+.page.active{display:block}
+.match-cols{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.match-col{display:flex;flex-direction:column;gap:6px;align-items:center}
+.match-col-label{font-size:13px;color:#999;margin-bottom:2px;font-weight:bold}
+@media(max-width:900px){
+.left-sidebar,.right-sidebar{display:none}
+.center{max-width:100%;padding:16px}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar" style="width:0%"></div>
+
+<div class="layout">
+<!-- LEFT SIDEBAR -->
+<aside class="left-sidebar">
+<h2>⚖️ Del 1: Etik och moral</h2>
+<div id="nav-list"></div>
+<a href="index.html" class="back-link">&larr; Tillbaka till start</a>
+</aside>
+
+<!-- CENTER -->
+<main class="center" id="main-content"></main>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="right-sidebar">
+<div class="points-box">
+<div style="font-size:13px;color:#8a7a4a">Poäng</div>
+<div class="pts" id="points-display">0</div>
+</div>
+<div class="tips-box">
+<h3>💡 Tips till Esther</h3>
+<p id="tip-text">Läs texten i lugn och ro innan du svarar. Du har gott om tid!</p>
+</div>
+<button class="pause-btn" onclick="showPause()">🧘 Jag behöver en paus</button>
+<div class="size-btns">
+<button onclick="changeSize(-2)" aria-label="Minska textstorlek">A&minus;</button>
+<button onclick="changeSize(2)" aria-label="Öka textstorlek">A+</button>
+</div>
+</aside>
+</div>
+
+<!-- PAUSE OVERLAY -->
+<div id="pause-overlay" class="overlay" style="display:none">
+<div class="overlay-box">
+<p style="font-size:28px">&#x1f331;</p>
+<p id="pause-msg"></p>
+<button class="btn btn-primary" onclick="hidePause()">Jag är redo igen</button>
+</div>
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<div id="celebration-overlay" class="overlay" style="display:none">
+<div class="overlay-box celebration" id="celebration-content"></div>
+</div>
+
+<script>
+const LS='esther-so-religion-';
+const pauseMsgs=[
+"Andas in... och andas ut. Du gör det jättebra, Esther!",
+"Sträck på dig, ta ett glas vatten. Du är duktig som tar en paus!",
+"Blunda i tio sekunder och tänk på något som gör dig glad.",
+"Rulla axlarna bakåt tre gånger. Skönt, va?",
+"Titta ut genom fönstret en stund. Naturen laddar hjärnan!",
+"Du har redan lärt dig massor idag, Esther. Snart kör vi igen!",
+"Vicka på tårna, stretcha fingrarna. Ibland behöver kroppen röra sig!",
+"Tänk på tre saker du är bra på. Du har fler styrkor än du tror!"
+];
+const encourageCorrect=[
+"Snyggt, Esther! Du har koll!",
+"Rätt! Du fattar det här, Esther!",
+"Bra jobbat! Det där kunde du!",
+"Helt rätt! Du är på gång, Esther!",
+"Yes! Starkt jobbat!",
+"Perfekt! Du har järnkoll, Esther!",
+"Rätt svar! Vad bra du är!",
+"Toppen, Esther! Du äger det här!"
+];
+const encourageHint=[
+"Bra att du använde ledtråden, Esther! Det är smart att ta hjälp!",
+"Du kom fram till rätt svar - det är det som räknas!",
+"Snyggt! Ledtrådar finns till för att användas!",
+"Bra kämpat, Esther! Du hittade rätt!"
+];
+const encourageWrong=[
+"Nästan! Försök en gång till, Esther.",
+"Inte riktigt, men du är nära! Prova igen.",
+"Det där var inte rätt, men du lär dig. Testa igen!",
+"Försök igen, Esther. Du klarar det!"
+];
+const tipTexts=[
+"Läs texten i lugn och ro innan du svarar. Du har gott om tid!",
+"Markerade ord är begrepp du ska kunna. Titta extra på dem!",
+"Använd ledtrådar om du kör fast - det är helt okej!",
+"Du behöver inte vara perfekt. Att försöka är det som räknas!",
+"Ta en paus om det känns mycket. Det hjälper hjärnan!",
+"Tänk efter först, klicka sen. Du har gott om tid!",
+"Varje fråga du gör gör dig lite smartare, Esther!",
+"Prova att förklara högt för dig själv - det hjälper!"
+];
+
+let currentPage=0, points=0, hintCounts=[0,0,0,0,0,0,0,0];
+const pageStatuses=Array(8).fill('pending');
+const navTitles=["Etik och moral","Värderingar","Egoism och solidaritet","Lojalitet och tillit","Jämlikhet och jämställdhet","Empati och respekt","Kränkning","Förhör dig själv"];
+
+function ls(k,v){if(v===undefined)return localStorage.getItem(LS+k);localStorage.setItem(LS+k,v)}
+function randFrom(a){return a[Math.floor(Math.random()*a.length)]}
+
+function loadState(){
+points=parseInt(ls('points'))||0;
+for(let i=0;i<8;i++){
+const s=ls('del1-page'+(i+1)+'-status');
+if(s)pageStatuses[i]=s;
+const h=ls('del1-page'+(i+1)+'-hints');
+if(h)hintCounts[i]=parseInt(h);
+}
+updatePoints(0);
+}
+
+function savePageStatus(pg,status){
+pageStatuses[pg]=status;
+ls('del1-page'+(pg+1)+'-status',status);
+renderNav();
+updateProgress();
+}
+
+function updatePoints(add){
+points+=add;
+ls('points',points);
+document.getElementById('points-display').textContent=points;
+}
+
+function updateProgress(){
+const done=pageStatuses.filter(s=>s==='done'||s==='skipped').length;
+document.getElementById('progress-bar').style.width=(done/8*100)+'%';
+}
+
+function renderNav(){
+const c=document.getElementById('nav-list');
+c.innerHTML='';
+navTitles.forEach((t,i)=>{
+const d=document.createElement('div');
+d.className='nav-item'+(i===currentPage?' active':'');
+const dot=document.createElement('span');
+dot.className='status-dot'+(pageStatuses[i]==='done'?' done':pageStatuses[i]==='skipped'?' skipped':'');
+d.appendChild(dot);
+const span=document.createElement('span');
+span.textContent=(i+1)+'. '+t;
+span.style.fontSize='13px';
+d.appendChild(span);
+d.onclick=()=>goToPage(i);
+c.appendChild(d);
+});
+}
+
+function goToPage(n){
+currentPage=n;
+renderNav();
+renderPage();
+document.getElementById('tip-text').textContent=tipTexts[n%tipTexts.length];
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showPause(){
+document.getElementById('pause-msg').textContent=randFrom(pauseMsgs);
+document.getElementById('pause-overlay').style.display='flex';
+}
+function hidePause(){document.getElementById('pause-overlay').style.display='none'}
+
+function changeSize(d){
+let s=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--font-size'));
+s=Math.max(14,Math.min(26,s+d));
+document.documentElement.style.setProperty('--font-size',s+'px');
+}
+
+function showHint(pg){
+if(hintCounts[pg]>=3)return;
+hintCounts[pg]++;
+ls('del1-page'+(pg+1)+'-hints',hintCounts[pg]);
+renderPage();
+}
+
+function getHints(pg){
+const allH=[
+["Tänk: ett ord handlar om att TÄNKA, ett om att GÖRA","Etik handlar om att fundera...","Moral handlar om vad vi faktiskt GÖR"],
+["Tänk på vad du just läste...","Det beskriver vad som är viktigt för dig","Ordet börjar på V"],
+["Vem tänker du mest på i exemplet?","Tänker du på dig själv eller andra?","Solidaritet = hjälpa andra"],
+["Vad betyder tillit egentligen?","Bygger eller bryter skvaller förtroende?","Tillit = att man LITAR på varandra"],
+["Titta på orden: jäm-LIKHET och jäm-STÄLLDHET...","Det ena handlar om ALLA, det andra om kön","Jämlikhet = ALLA lika. Jämställdhet = mellan könen."],
+["Du försöker förstå din kompis...","Det handlar om att känna in andras känslor","Empati = att KÄNNA vad andra känner"],
+["Tänk på vad du läste om hur kränkning kan ske...","Kan man bli ledsen av ord?","Det står att det kan ske med våld ELLER förolämpning"],
+[]
+];
+return allH[pg];
+}
+
+function hintsHTML(pg){
+const hints=getHints(pg);
+let h='';
+for(let i=0;i<hintCounts[pg]&&i<hints.length;i++){
+h+='<div class="hint-text">'+hints[i]+'</div>';
+}
+if(hintCounts[pg]<hints.length){
+h+='<button class="hint-btn" onclick="showHint('+pg+')">&#128161; Visa ledtråd '+(hintCounts[pg]+1)+' av '+hints.length+'</button>';
+}
+return h;
+}
+
+// ========== PAGE RENDERERS ==========
+
+function renderPage(){
+const m=document.getElementById('main-content');
+const renderers=[renderP1,renderP2,renderP3,renderP4,renderP5,renderP6,renderP7,renderP8];
+renderers[currentPage](m);
+}
+
+// PAGE 1 - Match pairs
+function renderP1(m){
+const pg=0, saved=ls('del1-page1-status')==='done';
+const pairs=[["Etik","Läran om rätt och fel"],["Moral","Handlingar utifrån värderingar"]];
+m.innerHTML=`
+<div class="card">
+<h2>1. Etik och moral</h2>
+<p class="goal">Mål: ...förklara vad etik och moral betyder</p>
+<p><span class="concept">Etik</span> är läran om vad som är rätt och fel. <span class="concept">Moral</span> är de handlingar vi gör utifrån vad vi tycker är rätt och fel.</p>
+<div class="funfact-box">Enkelt sagt: <strong>Etik = tänka.</strong> <strong>Moral = göra.</strong></div>
+</div>
+<div class="card task-area" id="task1">
+<h3>Para ihop begreppen</h3>
+<p style="font-size:14px;color:#888;margin-bottom:10px">Klicka först på ett begrepp, sedan på rätt förklaring.</p>
+<div class="match-cols">
+<div class="match-col"><div class="match-col-label">Begrepp</div><div id="m1-left"></div></div>
+<div class="match-col"><div class="match-col-label">Förklaring</div><div id="m1-right"></div></div>
+</div>
+<div id="m1-feedback"></div>
+${saved?'':'<div id="m1-hints">'+hintsHTML(pg)+'</div>'}
+</div>
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-primary" id="next1" ${saved?'':'disabled'} onclick="goToPage(${pg+1})">Nästa &rarr;</button>
+</div>`;
+initMatch1(saved);
+}
+
+function initMatch1(saved){
+const left=["Etik","Moral"], right=["Handlingar utifrån värderingar","Läran om rätt och fel"];
+const correct={"Etik":"Läran om rätt och fel","Moral":"Handlingar utifrån värderingar"};
+const lc=document.getElementById('m1-left'), rc=document.getElementById('m1-right');
+let sel=null, matched=0;
+if(saved){
+left.forEach(l=>{const b=document.createElement('div');b.className='match-item matched';b.textContent=l;lc.appendChild(b)});
+right.forEach(r=>{const b=document.createElement('div');b.className='match-item matched';b.textContent=r;rc.appendChild(b)});
+document.getElementById('m1-feedback').innerHTML='<div class="feedback good">'+randFrom(encourageCorrect)+'</div>';
+return;
+}
+left.forEach(l=>{
+const b=document.createElement('div');b.className='match-item';b.textContent=l;
+b.dataset.val=l;b.dataset.side='left';
+b.onclick=function(){
+if(this.classList.contains('matched'))return;
+document.querySelectorAll('#m1-left .match-item').forEach(x=>x.classList.remove('selected'));
+this.classList.add('selected');sel=l;
+};
+lc.appendChild(b);
+});
+right.forEach(r=>{
+const b=document.createElement('div');b.className='match-item';b.textContent=r;
+b.dataset.val=r;b.dataset.side='right';
+b.onclick=function(){
+if(!sel||this.classList.contains('matched'))return;
+if(correct[sel]===r){
+this.classList.add('matched');
+document.querySelector('#m1-left .match-item.selected').classList.add('matched');
+document.querySelector('#m1-left .match-item.selected').classList.remove('selected');
+matched++;sel=null;
+if(matched===2){
+const pts=hintCounts[0]>0?5:10;
+updatePoints(pts);savePageStatus(0,'done');
+document.getElementById('next1').disabled=false;
+document.getElementById('m1-feedback').innerHTML='<div class="feedback good">'+(hintCounts[0]>0?randFrom(encourageHint):randFrom(encourageCorrect))+'</div>';
+}
+}else{
+this.classList.add('wrong');
+setTimeout(()=>this.classList.remove('wrong'),500);
+document.getElementById('m1-feedback').innerHTML='<div class="feedback bad">'+randFrom(encourageWrong)+'</div>';
+}
+};
+rc.appendChild(b);
+});
+}
+
+// PAGE 2 - Fill in blank
+function renderP2(m){
+const pg=1, saved=ls('del1-page2-status')==='done', savedAns=ls('del1-page2-answer')||'';
+m.innerHTML=`
+<div class="card">
+<h2>2. Värderingar</h2>
+<p class="goal">Mål: ...förklara vad värderingar är</p>
+<p><span class="concept">Värderingar</span> är det som är viktigt för oss. De påverkar vad vi gör och tycker.</p>
+<div class="funfact-box">Exempel: Om Esther tycker att det är viktigt att vara en bra kompis, så försöker hon ställa upp för sina vänner. Det är en värdering!</div>
+</div>
+<div class="card task-area">
+<h3>Fyll i det saknade ordet</h3>
+<p style="margin-bottom:10px">_______ är det som är viktigt för oss och påverkar vad vi gör och tycker.</p>
+<input type="text" id="fill2" placeholder="Skriv ditt svar här..." value="${savedAns}" ${saved?'disabled':''}>
+<button class="btn btn-primary" style="margin-top:10px" id="check2" onclick="checkP2()" ${saved?'disabled':''}>Kontrollera</button>
+<div id="fb2">${saved?'<div class="feedback good">'+randFrom(encourageCorrect)+'</div>':''}</div>
+${saved?'':'<div id="h2">'+hintsHTML(pg)+'</div>'}
+</div>
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-primary" id="next2" ${saved?'':'disabled'} onclick="goToPage(${pg+1})">Nästa &rarr;</button>
+</div>`;
+}
+function checkP2(){
+const v=document.getElementById('fill2').value.trim().toLowerCase();
+if(v==='värderingar'||v==='varderingar'){
+const pts=hintCounts[1]>0?5:10;
+updatePoints(pts);savePageStatus(1,'done');
+document.getElementById('fill2').disabled=true;
+document.getElementById('check2').disabled=true;
+document.getElementById('next2').disabled=false;
+document.getElementById('fb2').innerHTML='<div class="feedback good">'+(hintCounts[1]>0?randFrom(encourageHint):randFrom(encourageCorrect))+'</div>';
+ls('del1-page2-answer',document.getElementById('fill2').value);
+}else{
+document.getElementById('fb2').innerHTML='<div class="feedback bad">'+randFrom(encourageWrong)+'</div>';
+}
+}
+
+// PAGE 3 - Scenario
+function renderP3(m){
+const pg=2, saved=ls('del1-page3-status')==='done';
+m.innerHTML=`
+<div class="card">
+<h2>3. Egoism och solidaritet</h2>
+<p class="goal">Mål: ...förklara egoism och solidaritet</p>
+<p><span class="concept">Egoism</span> = en människa som tänker på sig själv i första hand.</p>
+<p><span class="concept">Solidaritet</span> = sammanhållning och gemenskap. Att man hjälper andra människor på olika sätt.</p>
+</div>
+<div class="card task-area">
+<h3>Vad tycker du?</h3>
+<p style="margin-bottom:12px">Dina kompisar samlar pengar till en klasskamrat som har det tufft. Du bestämmer dig för att ge dina fickpengar istället för att köpa smink. Visar du egoism eller solidaritet?</p>
+<button class="option-btn ${saved?'incorrect disabled':''}" id="p3a" onclick="answerP3('Egoism')" ${saved?'disabled':''}>Egoism</button>
+<button class="option-btn ${saved?'correct disabled':''}" id="p3b" onclick="answerP3('Solidaritet')" ${saved?'disabled':''}>Solidaritet</button>
+<div id="fb3">${saved?'<div class="feedback good">'+randFrom(encourageCorrect)+' Du ger dina pengar till någon annan - det är solidaritet!</div>':''}</div>
+${saved?'':'<div id="h3">'+hintsHTML(pg)+'</div>'}
+</div>
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-primary" id="next3" ${saved?'':'disabled'} onclick="goToPage(${pg+1})">Nästa &rarr;</button>
+</div>`;
+}
+function answerP3(a){
+if(a==='Solidaritet'){
+document.getElementById('p3b').classList.add('correct');
+document.getElementById('p3a').disabled=true;document.getElementById('p3b').disabled=true;
+const pts=hintCounts[2]>0?5:10;updatePoints(pts);savePageStatus(2,'done');
+document.getElementById('next3').disabled=false;
+document.getElementById('fb3').innerHTML='<div class="feedback good">'+(hintCounts[2]>0?randFrom(encourageHint):randFrom(encourageCorrect))+' Du ger dina pengar till någon annan - det är solidaritet!</div>';
+ls('del1-page3-answer','Solidaritet');
+}else{
+document.getElementById('p3a').classList.add('incorrect');
+setTimeout(()=>document.getElementById('p3a').classList.remove('incorrect'),800);
+document.getElementById('fb3').innerHTML='<div class="feedback bad">'+randFrom(encourageWrong)+'</div>';
+}
+}
+
+// PAGE 4 - True/False
+function renderP4(m){
+const pg=3, saved=ls('del1-page4-status')==='done';
+m.innerHTML=`
+<div class="card">
+<h2>4. Lojalitet och tillit</h2>
+<p class="goal">Mål: ...förklara lojalitet och tillit</p>
+<p><span class="concept">Lojalitet</span> = den som är lojal är schysst, ställer upp och sviker inte.</p>
+<p><span class="concept">Tillit</span> = att ha förtroende för någon, att du litar på personen.</p>
+</div>
+<div class="card task-area">
+<h3>Sant eller falskt?</h3>
+<p style="margin-bottom:12px">"En person som skvallrar om sin bästa kompis bakom ryggen visar tillit."</p>
+<button class="option-btn ${saved?'incorrect disabled':''}" id="p4a" onclick="answerP4('sant')" ${saved?'disabled':''}>Sant</button>
+<button class="option-btn ${saved?'correct disabled':''}" id="p4b" onclick="answerP4('falskt')" ${saved?'disabled':''}>Falskt</button>
+<div id="fb4">${saved?'<div class="feedback good">Rätt! Tillit handlar om förtroende. Att skvallra bryter förtroendet - det är motsatsen till tillit.</div>':''}</div>
+${saved?'':'<div id="h4">'+hintsHTML(pg)+'</div>'}
+</div>
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-primary" id="next4" ${saved?'':'disabled'} onclick="goToPage(${pg+1})">Nästa &rarr;</button>
+</div>`;
+}
+function answerP4(a){
+if(a==='falskt'){
+document.getElementById('p4b').classList.add('correct');
+document.getElementById('p4a').disabled=true;document.getElementById('p4b').disabled=true;
+const pts=hintCounts[3]>0?5:10;updatePoints(pts);savePageStatus(3,'done');
+document.getElementById('next4').disabled=false;
+document.getElementById('fb4').innerHTML='<div class="feedback good">'+(hintCounts[3]>0?randFrom(encourageHint):'Rätt!')+' Tillit handlar om förtroende. Att skvallra bryter förtroendet - det är motsatsen till tillit.</div>';
+ls('del1-page4-answer','falskt');
+}else{
+document.getElementById('p4a').classList.add('incorrect');
+setTimeout(()=>document.getElementById('p4a').classList.remove('incorrect'),800);
+document.getElementById('fb4').innerHTML='<div class="feedback bad">'+randFrom(encourageWrong)+'</div>';
+}
+}
+
+// PAGE 5 - Match pairs
+function renderP5(m){
+const pg=4, saved=ls('del1-page5-status')==='done';
+m.innerHTML=`
+<div class="card">
+<h2>5. Jämlikhet och jämställdhet</h2>
+<p class="goal">Mål: ...förklara skillnaden mellan jämlikhet och jämställdhet</p>
+<p><span class="concept">Jämlikhet</span> = alla människor har samma värde, oavsett ålder, hudfärg, kön eller rikedom.</p>
+<p><span class="concept">Jämställdhet</span> = att tjejer och killar har samma rättigheter, möjligheter och skyldigheter.</p>
+</div>
+<div class="card task-area" id="task5">
+<h3>Para ihop begreppen</h3>
+<p style="font-size:14px;color:#888;margin-bottom:10px">Klicka först på ett begrepp, sedan på rätt förklaring.</p>
+<div class="match-cols">
+<div class="match-col"><div class="match-col-label">Begrepp</div><div id="m5-left"></div></div>
+<div class="match-col"><div class="match-col-label">Förklaring</div><div id="m5-right"></div></div>
+</div>
+<div id="m5-feedback"></div>
+${saved?'':'<div id="m5-hints">'+hintsHTML(pg)+'</div>'}
+</div>
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-primary" id="next5" ${saved?'':'disabled'} onclick="goToPage(${pg+1})">Nästa &rarr;</button>
+</div>`;
+initMatch5(saved);
+}
+
+function initMatch5(saved){
+const left=["Jämlikhet","Jämställdhet"], right=["Tjejer och killar har samma rättigheter","Alla människors lika värde"];
+const correct={"Jämlikhet":"Alla människors lika värde","Jämställdhet":"Tjejer och killar har samma rättigheter"};
+const lc=document.getElementById('m5-left'), rc=document.getElementById('m5-right');
+let sel=null, matched=0;
+if(saved){
+left.forEach(l=>{const b=document.createElement('div');b.className='match-item matched';b.textContent=l;lc.appendChild(b)});
+right.forEach(r=>{const b=document.createElement('div');b.className='match-item matched';b.textContent=r;rc.appendChild(b)});
+document.getElementById('m5-feedback').innerHTML='<div class="feedback good">'+randFrom(encourageCorrect)+'</div>';
+return;
+}
+left.forEach(l=>{
+const b=document.createElement('div');b.className='match-item';b.textContent=l;
+b.onclick=function(){
+if(this.classList.contains('matched'))return;
+document.querySelectorAll('#m5-left .match-item').forEach(x=>x.classList.remove('selected'));
+this.classList.add('selected');sel=l;
+};
+lc.appendChild(b);
+});
+right.forEach(r=>{
+const b=document.createElement('div');b.className='match-item';b.textContent=r;
+b.onclick=function(){
+if(!sel||this.classList.contains('matched'))return;
+if(correct[sel]===r){
+this.classList.add('matched');
+document.querySelector('#m5-left .match-item.selected').classList.add('matched');
+document.querySelector('#m5-left .match-item.selected').classList.remove('selected');
+matched++;sel=null;
+if(matched===2){
+const pts=hintCounts[4]>0?5:10;
+updatePoints(pts);savePageStatus(4,'done');
+document.getElementById('next5').disabled=false;
+document.getElementById('m5-feedback').innerHTML='<div class="feedback good">'+(hintCounts[4]>0?randFrom(encourageHint):randFrom(encourageCorrect))+'</div>';
+}
+}else{
+this.classList.add('wrong');
+setTimeout(()=>this.classList.remove('wrong'),500);
+document.getElementById('m5-feedback').innerHTML='<div class="feedback bad">'+randFrom(encourageWrong)+'</div>';
+}
+};
+rc.appendChild(b);
+});
+}
+
+// PAGE 6 - Scenario 3 options
+function renderP6(m){
+const pg=5, saved=ls('del1-page6-status')==='done';
+m.innerHTML=`
+<div class="card">
+<h2>6. Empati och respekt</h2>
+<p class="goal">Mål: ...förklara empati och respekt</p>
+<p><span class="concept">Empati</span> = förmågan att känna in andra människors känslor. En empatisk person förstår när en kompis mår dåligt och kan trösta.</p>
+<p><span class="concept">Respekt</span> = att ta hänsyn till vad en annan person vill och tycker.</p>
+</div>
+<div class="card task-area">
+<h3>Vilket begrepp passar bäst?</h3>
+<p style="margin-bottom:12px">Din kompis ser ledsen ut. Du sätter dig bredvid hen och frågar hur det är. Vilket begrepp passar bäst?</p>
+<button class="option-btn ${saved?'incorrect disabled':''}" id="p6a" onclick="answerP6('A')" ${saved?'disabled':''}>A) Egoism</button>
+<button class="option-btn ${saved?'correct disabled':''}" id="p6b" onclick="answerP6('B')" ${saved?'disabled':''}>B) Empati</button>
+<button class="option-btn ${saved?'incorrect disabled':''}" id="p6c" onclick="answerP6('C')" ${saved?'disabled':''}>C) Kränkning</button>
+<div id="fb6">${saved?'<div class="feedback good">'+randFrom(encourageCorrect)+' Du känner in din kompis känslor - det är empati!</div>':''}</div>
+${saved?'':'<div id="h6">'+hintsHTML(pg)+'</div>'}
+</div>
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-primary" id="next6" ${saved?'':'disabled'} onclick="goToPage(${pg+1})">Nästa &rarr;</button>
+</div>`;
+}
+function answerP6(a){
+if(a==='B'){
+document.getElementById('p6b').classList.add('correct');
+['p6a','p6b','p6c'].forEach(x=>document.getElementById(x).disabled=true);
+const pts=hintCounts[5]>0?5:10;updatePoints(pts);savePageStatus(5,'done');
+document.getElementById('next6').disabled=false;
+document.getElementById('fb6').innerHTML='<div class="feedback good">'+(hintCounts[5]>0?randFrom(encourageHint):randFrom(encourageCorrect))+' Du känner in din kompis känslor - det är empati!</div>';
+ls('del1-page6-answer','B');
+}else{
+document.getElementById('p6'+a.toLowerCase()).classList.add('incorrect');
+setTimeout(()=>document.getElementById('p6'+a.toLowerCase()).classList.remove('incorrect'),800);
+document.getElementById('fb6').innerHTML='<div class="feedback bad">'+randFrom(encourageWrong)+'</div>';
+}
+}
+
+// PAGE 7 - True/False
+function renderP7(m){
+const pg=6, saved=ls('del1-page7-status')==='done';
+m.innerHTML=`
+<div class="card">
+<h2>7. Kränkning</h2>
+<p class="goal">Mål: ...förklara vad kränkning betyder</p>
+<p><span class="concept">Kränkning</span> = när man med mening försöker göra någon upprörd eller ledsen. Det kan ske med våld eller att man förolämpar någon.</p>
+</div>
+<div class="card task-area">
+<h3>Sant eller falskt?</h3>
+<p style="margin-bottom:12px">"En kränkning kan bara ske med fysiskt våld, inte med ord."</p>
+<button class="option-btn ${saved?'incorrect disabled':''}" id="p7a" onclick="answerP7('sant')" ${saved?'disabled':''}>Sant</button>
+<button class="option-btn ${saved?'correct disabled':''}" id="p7b" onclick="answerP7('falskt')" ${saved?'disabled':''}>Falskt</button>
+<div id="fb7">${saved?'<div class="feedback good">Rätt! En kränkning kan ske både med våld OCH med ord. Att förolämpa någon med mening är också en kränkning.</div>':''}</div>
+${saved?'':'<div id="h7">'+hintsHTML(pg)+'</div>'}
+</div>
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-primary" id="next7" ${saved?'':'disabled'} onclick="goToPage(${pg+1})">Nästa &rarr;</button>
+</div>`;
+}
+function answerP7(a){
+if(a==='falskt'){
+document.getElementById('p7b').classList.add('correct');
+document.getElementById('p7a').disabled=true;document.getElementById('p7b').disabled=true;
+const pts=hintCounts[6]>0?5:10;updatePoints(pts);savePageStatus(6,'done');
+document.getElementById('next7').disabled=false;
+document.getElementById('fb7').innerHTML='<div class="feedback good">'+(hintCounts[6]>0?randFrom(encourageHint):'Rätt!')+' En kränkning kan ske både med våld OCH med ord. Att förolämpa någon med mening är också en kränkning.</div>';
+ls('del1-page7-answer','falskt');
+}else{
+document.getElementById('p7a').classList.add('incorrect');
+setTimeout(()=>document.getElementById('p7a').classList.remove('incorrect'),800);
+document.getElementById('fb7').innerHTML='<div class="feedback bad">'+randFrom(encourageWrong)+'</div>';
+}
+}
+
+// PAGE 8 - Förhör
+function renderP8(m){
+const pg=7;
+const q1saved=ls('del1-forhor-fraga1')==='done';
+const q2saved=ls('del1-forhor-fraga2')==='done';
+const q3saved=ls('del1-forhor-fraga3')==='done';
+const allDone=q1saved&&q2saved&&q3saved;
+if(allDone&&pageStatuses[7]!=='done'){savePageStatus(7,'done');}
+
+m.innerHTML=`
+<div class="card">
+<h2>8. Förhör dig själv - Etik och moral</h2>
+<p class="goal">Här får du öva på att förklara begreppen med egna ord. Det finns inga perfekta svar!</p>
+<p style="font-size:15px;color:var(--success)">+20 poäng per fråga</p>
+</div>
+
+<div class="card">
+<div class="collapsible-header" onclick="toggleCollapsible(this)">
+&#9660; Så här kan du tänka när du skriver svar
+</div>
+<div class="collapsible-body" id="reasoning-box">
+<div class="starters">
+<p>Använd gärna de här meningsstartarna:</p>
+<em>"Jag tror att... eftersom..."</em>
+<em>"Skillnaden är att..."</em>
+<em>"Ett exempel på det är..."</em>
+<p style="margin-top:8px;color:var(--success)">Det finns inget perfekt svar - dina tankar räknas!</p>
+</div>
+</div>
+</div>
+
+<div class="card task-area forhor-q" id="fq1-area">
+<h3>Fråga 1</h3>
+<p style="margin-bottom:10px"><strong>Förklara med egna ord: Vad är skillnaden mellan etik och moral?</strong></p>
+<p style="font-size:13px;color:#999;margin-bottom:6px">Skriv minst 15 ord.</p>
+<textarea id="fq1" placeholder="Skriv ditt svar här, Esther..." ${q1saved?'disabled':''}>${ls('del1-forhor-fraga1-text')||''}</textarea>
+<div style="font-size:13px;color:#999;margin:4px 0" id="fq1-wc">0 ord</div>
+<button class="btn btn-primary" id="fq1-btn" onclick="checkForhor(1)" ${q1saved?'disabled':''}>Visa modellsvar</button>
+<div id="fq1-result">${q1saved?forhorResultHTML(1):''}</div>
+</div>
+
+<div class="card task-area forhor-q" id="fq2-area">
+<h3>Fråga 2</h3>
+<p style="margin-bottom:10px"><strong>Vad betyder solidaritet? Ge gärna ett exempel.</strong></p>
+<p style="font-size:13px;color:#999;margin-bottom:6px">Skriv minst 8 ord.</p>
+<textarea id="fq2" placeholder="Skriv ditt svar här, Esther..." ${q2saved?'disabled':''}>${ls('del1-forhor-fraga2-text')||''}</textarea>
+<div style="font-size:13px;color:#999;margin:4px 0" id="fq2-wc">0 ord</div>
+<button class="btn btn-primary" id="fq2-btn" onclick="checkForhor(2)" ${q2saved?'disabled':''}>Visa modellsvar</button>
+<div id="fq2-result">${q2saved?forhorResultHTML(2):''}</div>
+</div>
+
+<div class="card task-area forhor-q" id="fq3-area">
+<h3>Fråga 3</h3>
+<p style="margin-bottom:10px"><strong>Förklara skillnaden mellan jämlikhet och jämställdhet.</strong></p>
+<p style="font-size:13px;color:#999;margin-bottom:6px">Skriv minst 15 ord.</p>
+<textarea id="fq3" placeholder="Skriv ditt svar här, Esther..." ${q3saved?'disabled':''}>${ls('del1-forhor-fraga3-text')||''}</textarea>
+<div style="font-size:13px;color:#999;margin:4px 0" id="fq3-wc">0 ord</div>
+<button class="btn btn-primary" id="fq3-btn" onclick="checkForhor(3)" ${q3saved?'disabled':''}>Visa modellsvar</button>
+<div id="fq3-result">${q3saved?forhorResultHTML(3):''}</div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-skip" onclick="skipPage(${pg})">Hoppa över</button>
+<button class="btn btn-success" onclick="finishSection()">Avsluta Del 1</button>
+</div>
+
+<div style="margin-top:24px;padding-top:20px;border-top:2px solid #e8d5d0;text-align:center">
+<a href="del2-livsaskadning.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#98d4a5;color:#fff;border-radius:12px;text-decoration:none;font-family:Verdana,sans-serif;font-size:16px;font-weight:bold">Nästa del: 💭 Livsåskådning &rarr;</a>
+</div>`;
+
+// Word counters
+['fq1','fq2','fq3'].forEach(id=>{
+const ta=document.getElementById(id);
+const wc=document.getElementById(id+'-wc');
+function upd(){const w=ta.value.trim().split(/\s+/).filter(x=>x).length;wc.textContent=w+' ord';}
+ta.addEventListener('input',upd);upd();
+});
+}
+
+const modelAnswers=[
+"","Etik är läran om vad som är rätt och fel - det handlar om att tänka och fundera. Moral handlar om de handlingar vi faktiskt gör utifrån våra värderingar.",
+"Solidaritet betyder sammanhållning och gemenskap. Det innebär att man hjälper andra, till exempel genom att ställa upp för en kompis som har det jobbigt.",
+"Jämlikhet handlar om att alla människor har samma värde oavsett ålder, hudfärg eller kön. Jämställdhet handlar specifikt om att tjejer och killar ska ha samma rättigheter och möjligheter."
+];
+const minWords=[0,15,8,15];
+
+function forhorResultHTML(n){
+const savedText=ls('del1-forhor-fraga'+n+'-text')||'';
+return `<div style="margin-top:12px">
+<p style="font-size:14px;font-weight:bold;color:var(--primary-dark)">Ditt svar:</p>
+<div style="background:#f9f9f7;padding:10px 14px;border-radius:8px;margin:6px 0;font-size:15px">${savedText}</div>
+<p style="font-size:14px;font-weight:bold;color:var(--primary-dark);margin-top:10px">Modellsvar:</p>
+<div class="model-answer">${modelAnswers[n]}</div>
+<div class="feedback good" style="margin-top:8px">Bra jobbat, Esther! +20 poäng</div>
+</div>`;
+}
+
+function checkForhor(n){
+const ta=document.getElementById('fq'+n);
+const val=ta.value.trim();
+const wc=val.split(/\s+/).filter(x=>x).length;
+if(wc<minWords[n]){
+document.getElementById('fq'+n+'-result').innerHTML='<div class="feedback info">Du behöver skriva minst '+minWords[n]+' ord, Esther. Du har '+wc+' ord just nu. Försök utveckla ditt svar lite till!</div>';
+return;
+}
+ta.disabled=true;
+document.getElementById('fq'+n+'-btn').disabled=true;
+ls('del1-forhor-fraga'+n+'-text',val);
+
+document.getElementById('fq'+n+'-result').innerHTML=`<div style="margin-top:12px">
+<p style="font-size:14px;font-weight:bold;color:var(--primary-dark)">Ditt svar:</p>
+<div style="background:#f9f9f7;padding:10px 14px;border-radius:8px;margin:6px 0;font-size:15px">${val}</div>
+<p style="font-size:14px;font-weight:bold;color:var(--primary-dark);margin-top:10px">Modellsvar:</p>
+<div class="model-answer">${modelAnswers[n]}</div>
+<div style="margin-top:10px;font-size:15px">Fick du med det viktiga?</div>
+<div class="self-assess">
+<button class="btn btn-success" onclick="selfAssess(${n},true)">Ja, det tycker jag &#10003;</button>
+<button class="btn btn-skip" onclick="selfAssess(${n},false)">Nej, jag försöker igen</button>
+</div>
+</div>`;
+}
+
+function selfAssess(n,ok){
+if(ok){
+updatePoints(20);
+ls('del1-forhor-fraga'+n,'done');
+document.getElementById('fq'+n+'-result').innerHTML=forhorResultHTML(n);
+// Check if all done
+const a1=ls('del1-forhor-fraga1')==='done';
+const a2=ls('del1-forhor-fraga2')==='done';
+const a3=ls('del1-forhor-fraga3')==='done';
+if(a1&&a2&&a3)savePageStatus(7,'done');
+renderNav();updateProgress();
+}else{
+// Reset for retry
+const ta=document.getElementById('fq'+n);
+ta.disabled=false;
+document.getElementById('fq'+n+'-btn').disabled=false;
+document.getElementById('fq'+n+'-result').innerHTML='<div class="feedback info">Bra att du vill försöka igen, Esther! Titta på modellsvaret och skriv om ditt svar.</div>';
+}
+}
+
+function toggleCollapsible(el){
+const body=el.nextElementSibling;
+body.classList.toggle('open');
+el.innerHTML=(body.classList.contains('open')?'&#9650;':'&#9660;')+' Så här kan du tänka när du skriver svar';
+}
+
+function skipPage(pg){
+if(pageStatuses[pg]!=='done'){
+savePageStatus(pg,'skipped');
+}
+if(pg<7)goToPage(pg+1);
+else finishSection();
+}
+
+function finishSection(){
+const done=pageStatuses.filter(s=>s==='done').length;
+const skipped=pageStatuses.filter(s=>s==='skipped');
+const allDone=pageStatuses.every(s=>s==='done');
+const ov=document.getElementById('celebration-overlay');
+const c=document.getElementById('celebration-content');
+
+if(allDone){
+c.innerHTML=`<p style="font-size:36px">&#127881;</p>
+<h2 style="color:var(--success);margin:10px 0">Grattis, Esther!</h2>
+<p>Du har klarat hela Del 1: Etik och moral!</p>
+<p style="margin:10px 0;font-size:22px">Totalt: <strong>${points} poäng</strong></p>
+<p style="font-size:15px;color:#777">Du har visat att du kan de här begreppen. Riktigt bra jobbat!</p>
+<div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<a href="del2-livsaskadning.html" class="btn btn-success" style="text-decoration:none;display:inline-block">Nästa avsnitt: 💭 Livsåskådning &rarr;</a>
+<a href="index.html" class="btn btn-primary" style="text-decoration:none;display:inline-block">Tillbaka till start</a>
+</div>`;
+}else{
+let skippedList='';
+pageStatuses.forEach((s,i)=>{
+if(s==='skipped'||s==='pending'){
+skippedList+=`<div style="margin:4px 0"><a href="#" onclick="document.getElementById('celebration-overlay').style.display='none';goToPage(${i});return false;" style="color:var(--primary)">${(i+1)}. ${navTitles[i]}</a> - ${s==='skipped'?'hoppad':'ej besökt'}</div>`;
+}
+});
+c.innerHTML=`<p style="font-size:30px">&#128170;</p>
+<h2 style="color:var(--primary-dark);margin:10px 0">Bra jobbat, Esther!</h2>
+<p>Du har gjort ${done} av 8 uppgifter.</p>
+<p style="margin:10px 0;font-size:22px">Poäng: <strong>${points}</strong></p>
+<p style="font-size:15px;color:#777;margin-bottom:10px">De här uppgifterna har du hoppat över eller inte gjort ännu:</p>
+${skippedList}
+<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<a href="del2-livsaskadning.html" class="btn btn-success" style="text-decoration:none;display:inline-block">Nästa avsnitt: 💭 Livsåskådning &rarr;</a>
+<a href="index.html" class="btn btn-primary" style="text-decoration:none;display:inline-block">Tillbaka till start</a>
+</div>`;
+}
+ov.style.display='flex';
+}
+
+// INIT
+loadState();
+renderNav();
+updateProgress();
+renderPage();
+</script>
+</body>
+</html>

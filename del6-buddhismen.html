@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del 6: Buddhismen - Esthers religionskunskap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === PROGRESS BAR TOP === */
+#progressBarTop{position:fixed;top:0;left:0;width:100%;height:6px;background:#e8d5d0;z-index:9999}
+#progressBarFill{height:100%;width:0%;background:linear-gradient(90deg,#d4a5b5,#e8b5c5);transition:width 0.4s ease}
+
+/* === LAYOUT === */
+body{font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.7;color:#4a4a4a;background:linear-gradient(135deg, #fdf6f9 0%, #f0f4f8 100%);margin:0;padding:0}
+.layout{display:flex;min-height:100vh}
+
+/* LEFT SIDEBAR */
+.sidebar-left{width:220px;min-width:220px;background:#f8f0f4;border-right:1px solid #e8d5d0;padding:24px 16px;position:fixed;top:6px;left:0;height:calc(100vh - 6px);overflow-y:auto;z-index:100}
+.sidebar-left h2{font-size:17px;color:#c08a9e;margin-bottom:16px;line-height:1.3}
+.sidebar-left .back-link{display:block;font-size:14px;color:#d4a5b5;text-decoration:none;margin-bottom:18px;padding:6px 0}
+.sidebar-left .back-link:hover{color:#c08a9e;text-decoration:underline}
+.nav-list{list-style:none;padding:0}
+.nav-list li{margin-bottom:4px}
+.nav-list button{width:100%;text-align:left;background:none;border:none;font-family:Verdana,sans-serif;font-size:14px;color:#4a4a4a;padding:8px 10px;border-radius:8px;cursor:pointer;line-height:1.4;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav-list button:hover{background:rgba(212,165,181,0.12)}
+.nav-list button.active{background:#d4a5b5;color:#fff;font-weight:bold}
+.nav-list button.completed{color:#98d4a5}
+.nav-list button .nav-icon{width:20px;text-align:center;flex-shrink:0;font-size:13px}
+
+/* CENTER CONTENT */
+.content-center-wrapper{display:flex;justify-content:center;margin-left:220px;margin-right:200px;padding:30px 20px 60px;margin-top:6px}
+.content-center{max-width:650px;width:100%}
+
+/* RIGHT SIDEBAR */
+.sidebar-right{width:200px;min-width:200px;position:fixed;top:6px;right:0;height:calc(100vh - 6px);overflow-y:auto;padding:24px 14px;background:#fdf6f9;border-left:1px solid #e8d5d0;z-index:100}
+.points-box{background:#f8f4e1;border:2px solid #c4a55a;border-radius:12px;padding:16px;text-align:center;margin-bottom:16px}
+.points-box .pts-num{font-size:32px;font-weight:bold;color:#c4a55a}
+.points-box .pts-label{font-size:12px;color:#8a7430;text-transform:uppercase;letter-spacing:0.5px}
+.sidebar-section{margin-bottom:16px}
+.sidebar-section h3{font-size:13px;color:#c08a9e;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
+.tips-box{background:#fff;border:1px solid #e8d5d0;border-radius:10px;padding:12px;font-size:13px;line-height:1.5;color:#6a6a6a}
+.pause-btn{width:100%;min-height:44px;border-radius:12px;border:2px solid #d4a5b5;background:none;color:#d4a5b5;font-family:Verdana,sans-serif;font-size:14px;cursor:pointer;margin-bottom:10px;font-weight:bold}
+.pause-btn:hover{background:#d4a5b5;color:#fff}
+.font-controls{display:flex;gap:8px}
+.font-btn{flex:1;min-height:44px;border-radius:12px;border:1px solid #e8d5d0;background:#fff;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;color:#4a4a4a;font-weight:bold}
+.font-btn:hover{border-color:#d4a5b5;color:#d4a5b5}
+
+/* === CARDS === */
+.card{background:#fff;border:1px solid #e8d5d0;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.goal-box{background:#e1ecf8;border-left:4px solid #d4a5b5;padding:14px 18px;border-radius:0 10px 10px 0;margin-bottom:18px;font-size:15px;color:#c08a9e}
+.goal-box strong{color:#c08a9e}
+
+/* === INLINE STYLES === */
+.concept{color:#7ba5c4;font-weight:bold;border-bottom:2px dotted #7ba5c4}
+.fact{background:#e1f8e8;padding:2px 6px;border-radius:4px;font-weight:bold}
+.person{color:#d4a0a0;font-weight:bold}
+.funfact-box{background:#f8f4e1;border-left:3px solid #c4a55a;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0;font-size:16px}
+
+/* === TASK AREA === */
+.task-area{border:2px solid #e8d5d0;border-radius:12px;padding:20px;margin-top:18px;background:#fafcfe}
+.task-area h3{color:#c08a9e;font-size:17px;margin-bottom:12px}
+
+/* Buttons */
+.btn{min-height:44px;border-radius:12px;border:none;font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;padding:10px 20px;transition:all 0.2s}
+.btn-primary{background:#d4a5b5;color:#fff}
+.btn-primary:hover{background:#c08a9e}
+.btn-success{background:#98d4a5;color:#fff}
+.btn-success:hover{background:#5a8a6c}
+.btn-outline{background:#fff;border:2px solid #d4a5b5;color:#d4a5b5}
+.btn-outline:hover{background:#d4a5b5;color:#fff}
+.btn-option{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e8d5d0;border-radius:12px;padding:12px 16px;margin-bottom:8px;font-family:Verdana,sans-serif;font-size:16px;color:#4a4a4a;cursor:pointer;min-height:44px;line-height:1.4}
+.btn-option:hover{border-color:#d4a5b5;background:#f5f8fa}
+.btn-option.selected{border-color:#d4a5b5;background:#e1ecf8;color:#c08a9e;font-weight:bold}
+.btn-option.correct{border-color:#98d4a5;background:#e1f8e8;color:#3a6b4a}
+.btn-option.wrong{border-color:#d4a0a0;background:#f8e1e8;color:#d4a0a0}
+.btn-tf{display:inline-block;min-width:120px;text-align:center;background:#fff;border:2px solid #e8d5d0;border-radius:12px;padding:10px 24px;font-family:Verdana,sans-serif;font-size:16px;color:#4a4a4a;cursor:pointer;min-height:44px;margin-right:10px}
+.btn-tf:hover{border-color:#d4a5b5;background:#f5f8fa}
+.btn-tf.selected{border-color:#d4a5b5;background:#e1ecf8;font-weight:bold}
+.btn-tf.correct{border-color:#98d4a5;background:#e1f8e8;color:#3a6b4a}
+.btn-tf.wrong{border-color:#d4a0a0;background:#f8e1e8;color:#d4a0a0}
+
+/* Fill-in */
+.fill-input{min-height:44px;border:2px solid #e8d5d0;border-radius:12px;padding:10px 14px;font-family:Verdana,sans-serif;font-size:16px;color:#4a4a4a;outline:none;transition:border-color 0.2s}
+.fill-input:focus{border-color:#d4a5b5}
+.fill-input.correct{border-color:#98d4a5;background:#e1f8e8}
+.fill-input.wrong{border-color:#d4a0a0;background:#f8e1e8}
+
+/* Free-text */
+.free-text{width:100%;min-height:120px;border:2px solid #e8d5d0;border-radius:12px;padding:14px;font-family:Verdana,sans-serif;font-size:16px;color:#4a4a4a;line-height:1.6;resize:vertical;outline:none}
+.free-text:focus{border-color:#d4a5b5}
+.word-count{font-size:13px;color:#6a6a6a;margin-top:6px}
+
+/* Sort task */
+.sort-item{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e8d5d0;border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:15px;line-height:1.4}
+.sort-item .sort-select{min-height:44px;min-width:50px;border:2px solid #e8d5d0;border-radius:8px;font-family:Verdana,sans-serif;font-size:16px;color:#4a4a4a;text-align:center;background:#fff;cursor:pointer;padding:0 4px}
+.sort-item .sort-select:focus{border-color:#d4a5b5;outline:none}
+.sort-item.correct{border-color:#98d4a5;background:#e1f8e8}
+.sort-item.wrong{border-color:#d4a0a0;background:#f8e1e8}
+
+/* Hints */
+.hints-area{margin-top:14px}
+.hint-btn{background:#f5f0e8;border:1px solid #e8d5d0;border-radius:10px;padding:8px 14px;font-family:Verdana,sans-serif;font-size:13px;color:#8a7430;cursor:pointer;min-height:38px}
+.hint-btn:hover{background:#ede5d5}
+.hint-box{background:#f5f0e8;border-radius:10px;padding:12px 16px;margin-top:8px;font-size:15px;color:#6b5a2e;line-height:1.5}
+
+/* Feedback */
+.feedback{margin-top:14px;padding:14px 18px;border-radius:10px;font-size:16px;line-height:1.5;display:none}
+.feedback.show{display:block}
+.feedback.success{background:#e1f8e8;border:1px solid #98d4a5;color:#3a6b4a}
+.feedback.error{background:#f8e1e8;border:1px solid #d4a0a0;color:#9a4a3e}
+
+/* Navigation buttons */
+.page-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:12px}
+.page-nav .btn{flex:0 0 auto}
+
+/* Pause overlay */
+.pause-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(212,165,181,0.85);z-index:10000;justify-content:center;align-items:center;flex-direction:column}
+.pause-overlay.show{display:flex}
+.pause-content{background:#fff;border-radius:16px;padding:40px;text-align:center;max-width:400px;margin:20px}
+.pause-content h2{color:#c08a9e;margin-bottom:12px}
+.pause-content p{font-size:16px;color:#6a6a6a;margin-bottom:20px;line-height:1.6}
+
+/* Celebration */
+.celebration{display:none;text-align:center;padding:30px;background:linear-gradient(135deg,#e1f8e8,#f8f4e1);border:2px solid #98d4a5;border-radius:16px;margin:20px 0}
+.celebration.show{display:block}
+.celebration h2{color:#c08a9e;font-size:24px;margin-bottom:10px}
+.celebration p{font-size:17px;color:#4a4a4a;line-height:1.6}
+
+/* Reasoning support box */
+.reasoning-box{background:#e1ecf8;border:2px solid #d4a5b5;border-radius:12px;padding:18px;margin-bottom:18px;font-size:15px;line-height:1.6;color:#c08a9e}
+.reasoning-box h3{font-size:16px;margin-bottom:8px;color:#c08a9e}
+.reasoning-box ul{margin-left:18px}
+
+/* Self-assessment */
+.self-assess{margin-top:14px}
+.assess-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.assess-btn{min-height:44px;border-radius:12px;border:2px solid #e8d5d0;background:#fff;font-family:Verdana,sans-serif;font-size:14px;color:#4a4a4a;cursor:pointer;padding:8px 16px}
+.assess-btn:hover{border-color:#d4a5b5}
+.assess-btn.selected{border-color:#98d4a5;background:#e1f8e8;color:#3a6b4a;font-weight:bold}
+
+/* Wheel visualization */
+.wheel-container{display:flex;justify-content:center;margin:20px 0}
+.wheel{position:relative;width:280px;height:280px}
+.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:#d4a5b5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;text-align:center;z-index:2;line-height:1.3}
+.wheel-spoke{position:absolute;top:50%;left:50%;width:2px;height:97px;background:#e8d5d0;transform-origin:center top;z-index:1}
+.wheel-item{position:absolute;font-size:11px;color:#c08a9e;text-align:center;width:76px;line-height:1.2;font-weight:bold}
+
+/* === RESPONSIVE === */
+@media(max-width:1100px){
+  .sidebar-right{display:none}
+  .content-center-wrapper{margin-right:0}
+}
+@media(max-width:780px){
+  .sidebar-left{display:none}
+  .content-center-wrapper{margin-left:0}
+  .mobile-header{display:flex!important}
+}
+.mobile-header{display:none;background:#f8f0f4;padding:12px 16px;align-items:center;justify-content:space-between;position:fixed;top:6px;left:0;right:0;z-index:200;border-bottom:1px solid #e8d5d0}
+.mobile-header h2{font-size:15px;color:#c08a9e;margin:0}
+.mobile-menu-btn{min-height:44px;min-width:44px;border-radius:12px;border:1px solid #e8d5d0;background:#fff;font-size:20px;cursor:pointer}
+.mobile-nav{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:300}
+.mobile-nav.show{display:block}
+.mobile-nav-inner{background:#f8f0f4;width:260px;height:100%;padding:24px 16px;overflow-y:auto}
+.mobile-nav-close{min-height:44px;min-width:44px;border-radius:12px;border:1px solid #e8d5d0;background:#fff;font-size:18px;cursor:pointer;margin-bottom:16px}
+
+@media(max-width:780px){
+  .content-center-wrapper{padding-top:70px}
+}
+
+/* Print */
+@media print{
+  .sidebar-left,.sidebar-right,.mobile-header,.page-nav,.hints-area,.task-area,.pause-overlay{display:none!important}
+  .content-center-wrapper{margin:0;padding:20px}
+  .card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progressBarTop"><div id="progressBarFill"></div></div>
+
+<!-- MOBILE HEADER -->
+<div class="mobile-header">
+  <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Meny">&#9776;</button>
+  <h2>🪷 Del 6: Buddhismen</h2>
+  <span id="mobilePoints" style="font-size:14px;color:#c4a55a;font-weight:bold"></span>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav" onclick="if(event.target===this)toggleMobileNav()">
+  <div class="mobile-nav-inner">
+    <button class="mobile-nav-close" onclick="toggleMobileNav()" aria-label="St&auml;ng meny">&times;</button>
+    <h2 style="font-size:17px;color:#c08a9e;margin-bottom:16px">🪷 Del 6: Buddhismen</h2>
+    <ul class="nav-list" id="mobileNavList"></ul>
+    <a href="index.html" style="display:block;font-size:14px;color:#d4a5b5;text-decoration:none;margin-top:18px;padding:8px 0">&#8592; Tillbaka till &ouml;versikten</a>
+  </div>
+</div>
+
+<!-- PAUSE OVERLAY -->
+<div class="pause-overlay" id="pauseOverlay">
+  <div class="pause-content">
+    <h2>🧘 Pausl&auml;ge</h2>
+    <p>Ta en paus, Esther! Str&auml;cka p&aring; dig, drick lite vatten, eller bara andas lugnt en stund. Dina svar &auml;r sparade.</p>
+    <button class="btn btn-primary" onclick="togglePause()">Tillbaka</button>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- LEFT SIDEBAR -->
+<nav class="sidebar-left" aria-label="Sidnavigering">
+  <a href="index.html" class="back-link" aria-label="Tillbaka till &ouml;versikten">&#8592; Alla delar</a>
+  <h2>🪷 Del 6: Buddhismen</h2>
+  <ul class="nav-list" id="sideNavList"></ul>
+</nav>
+
+<!-- CENTER CONTENT -->
+<div class="content-center-wrapper">
+<main class="content-center" id="mainContent" role="main" aria-live="polite">
+</main>
+</div>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="sidebar-right" aria-label="Verktyg">
+  <div class="points-box">
+    <div class="pts-num" id="rightPoints">0</div>
+    <div class="pts-label">Po&auml;ng</div>
+  </div>
+
+  <div class="sidebar-section">
+    <h3>💡 Tips</h3>
+    <div class="tips-box">
+      L&auml;s texten f&ouml;rst. Anv&auml;nd ledtr&aring;darna om du k&ouml;r fast. Du f&aring;r f&ouml;rs&ouml;ka s&aring; m&aring;nga g&aring;nger du vill!
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <button class="pause-btn" onclick="togglePause()">🧘 Ta en paus</button>
+  </div>
+
+  <div class="sidebar-section">
+    <h3>Textstorlek</h3>
+    <div class="font-controls">
+      <button class="font-btn" onclick="changeFontSize(-2)" aria-label="Minska textstorlek">A-</button>
+      <button class="font-btn" onclick="changeFontSize(2)" aria-label="&Ouml;ka textstorlek">A+</button>
+    </div>
+  </div>
+</aside>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+
+var PREFIX = 'esther-so-religion-';
+var DEL = 'del6';
+var TOTAL_PAGES = 8;
+
+var PAGES = [
+  {id:1, title:'Introduktion till buddhismen', goal:'...ber\u00e4tta grundl\u00e4ggande fakta om buddhismen'},
+  {id:2, title:'Siddharta Gautama \u2013 Buddha', goal:'...ber\u00e4tta om Buddhas liv'},
+  {id:3, title:'De fyra \u00e4dla sanningarna', goal:'...n\u00e4mna de fyra \u00e4dla sanningarna'},
+  {id:4, title:'Den \u00e5ttafaldiga v\u00e4gen', goal:'...ber\u00e4tta om den \u00e5ttafaldiga v\u00e4gen'},
+  {id:5, title:'Heliga texter och tempel', goal:'...n\u00e4mna heliga texter och beskriva tempel'},
+  {id:6, title:'Levnadsregler', goal:'...beskriva levnadsregler inom buddhismen'},
+  {id:7, title:'Ritualer och h\u00f6gtider', goal:'...beskriva ritualer och h\u00f6gtider inom buddhismen'},
+  {id:8, title:'F\u00f6rh\u00f6r dig sj\u00e4lv \u2013 Buddhismen', goal:'Utmaning: visa vad du kan om buddhismen!'}
+];
+
+var currentPage = 1;
+var fontSize = parseInt(localStorage.getItem(PREFIX+'fontSize')) || 18;
+
+/* ===== localStorage helpers ===== */
+function lsKey(p,f){ return PREFIX+DEL+'-page'+p+'-'+f; }
+function lsGet(p,f){ return localStorage.getItem(lsKey(p,f)); }
+function lsSet(p,f,v){ localStorage.setItem(lsKey(p,f),v); }
+function getPoints(){ return parseInt(localStorage.getItem(PREFIX+'points'))||0; }
+function setPoints(p){ localStorage.setItem(PREFIX+'points',p); }
+function addPoints(n){ var p=getPoints()+n; setPoints(p); updatePointsDisplay(); return p; }
+
+/* ===== UI helpers ===== */
+function updatePointsDisplay(){
+  var p=getPoints();
+  var el=document.getElementById('rightPoints'); if(el) el.textContent=p;
+  var mp=document.getElementById('mobilePoints'); if(mp) mp.textContent=p+' p';
+}
+
+function updateProgressBar(){
+  var done=0;
+  for(var i=1;i<=TOTAL_PAGES;i++){ if(lsGet(i,'status')==='completed') done++; }
+  document.getElementById('progressBarFill').style.width=Math.round((done/TOTAL_PAGES)*100)+'%';
+}
+
+function buildNav(){
+  var html='';
+  for(var i=0;i<PAGES.length;i++){
+    var pg=PAGES[i], status=lsGet(pg.id,'status');
+    var cls=(pg.id===currentPage)?'active':'';
+    if(status==='completed'&&pg.id!==currentPage) cls='completed';
+    var icon=status==='completed'?'\u2713':pg.id;
+    html+='<li><button class="'+cls+'" onclick="window._goToPage('+pg.id+')" aria-label="Sida '+pg.id+'"><span class="nav-icon">'+icon+'</span>'+pg.title+'</button></li>';
+  }
+  var sn=document.getElementById('sideNavList'); if(sn) sn.innerHTML=html;
+  var mn=document.getElementById('mobileNavList'); if(mn) mn.innerHTML=html;
+}
+
+function applyFontSize(){
+  document.getElementById('mainContent').style.fontSize=fontSize+'px';
+  localStorage.setItem(PREFIX+'fontSize',fontSize);
+}
+
+/* ===== Navigation ===== */
+window._goToPage=function(n){
+  if(n<1||n>TOTAL_PAGES) return;
+  currentPage=n; renderPage(); buildNav(); updateProgressBar();
+  window.scrollTo(0,0);
+  document.getElementById('mobileNav').classList.remove('show');
+};
+
+window.toggleMobileNav=function(){ document.getElementById('mobileNav').classList.toggle('show'); };
+window.togglePause=function(){ document.getElementById('pauseOverlay').classList.toggle('show'); };
+window.changeFontSize=function(d){ fontSize=Math.max(14,Math.min(28,fontSize+d)); applyFontSize(); };
+
+/* ===== Hints ===== */
+function renderHints(page,hints){
+  var h='<div class="hints-area">';
+  for(var i=0;i<hints.length;i++){
+    h+='<button class="hint-btn" id="hint'+page+'-'+(i+1)+'" onclick="window._showHint('+page+','+(i+1)+')" style="margin-right:6px;margin-bottom:6px">Ledtr\u00e5d '+(i+1)+'</button>';
+  }
+  for(var i=0;i<hints.length;i++){
+    h+='<div class="hint-box" id="hintbox'+page+'-'+(i+1)+'" style="display:none">'+hints[i]+'</div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+window._showHint=function(page,num){
+  var shown=parseInt(lsGet(page,'hints'))||0;
+  if(num>shown+1) return;
+  if(num>shown) lsSet(page,'hints',num);
+  var box=document.getElementById('hintbox'+page+'-'+num);
+  if(box) box.style.display=(box.style.display==='none')?'block':'none';
+  enableHintButtons(page);
+};
+
+function enableHintButtons(page){
+  var shown=parseInt(lsGet(page,'hints'))||0;
+  for(var i=1;i<=3;i++){
+    var btn=document.getElementById('hint'+page+'-'+i);
+    if(btn){ btn.style.opacity=(i<=shown+1)?'1':'0.4'; btn.style.cursor=(i<=shown+1)?'pointer':'default'; }
+  }
+}
+
+/* ===== Task completion ===== */
+function completeTask(page,points){
+  if(lsGet(page,'status')==='completed') return;
+  lsSet(page,'status','completed');
+  addPoints(points);
+  updateProgressBar();
+  buildNav();
+}
+
+/* ===== PAGE RENDERERS ===== */
+
+function renderPage(){
+  var mc=document.getElementById('mainContent');
+  var pg=PAGES[currentPage-1];
+  var h='';
+
+  // Header card
+  h+='<div class="card" style="background:linear-gradient(135deg,#e1ecf8,#f5f0e8);border:2px solid #d4a5b5;text-align:center;padding:28px">';
+  h+='<div style="font-size:13px;color:#d4a5b5;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Sida '+pg.id+' av '+TOTAL_PAGES+'</div>';
+  h+='<h1 style="font-size:24px;color:#c08a9e;margin:0">'+pg.title+'</h1>';
+  if(pg.id===8) h+='<div style="margin-top:6px;font-size:15px;color:#c4a55a;font-weight:bold">Utmaning +20 po\u00e4ng</div>';
+  h+='</div>';
+
+  // Goal box
+  h+='<div class="goal-box"><strong>M\u00e5l:</strong> Efter den h\u00e4r sidan kan du '+pg.goal+'</div>';
+
+  // Page content
+  switch(pg.id){
+    case 1: h+=renderP1(); break;
+    case 2: h+=renderP2(); break;
+    case 3: h+=renderP3(); break;
+    case 4: h+=renderP4(); break;
+    case 5: h+=renderP5(); break;
+    case 6: h+=renderP6(); break;
+    case 7: h+=renderP7(); break;
+    case 8: h+=renderP8(); break;
+  }
+
+  // Nav
+  h+='<div class="page-nav">';
+  if(currentPage>1) h+='<button class="btn btn-outline" onclick="_goToPage('+(currentPage-1)+')">\u2190 F\u00f6rra</button>'; else h+='<span></span>';
+  if(currentPage<TOTAL_PAGES) h+='<button class="btn btn-primary" onclick="_goToPage('+(currentPage+1)+')">N\u00e4sta \u2192</button>';
+  else h+='<a href="del7-jamforelse.html" class="btn btn-success" style="text-decoration:none;display:inline-block">N\u00e4sta: \ud83d\udd0d J\u00e4mf\u00f6relse \u2192</a>';
+  h+='</div>';
+
+  mc.innerHTML=h;
+  applyFontSize();
+  restoreState();
+  if(!lsGet(currentPage,'time')) lsSet(currentPage,'time',Date.now());
+}
+
+/* ===== PAGE 1 ===== */
+function renderP1(){
+  var h='';
+  h+='<div class="card">';
+  h+='<p>Buddhismen har cirka <span class="fact">500 miljoner troende</span>. De flesta bor i <span class="fact">Kambodja, Thailand, Burma/Myanmar, Sri Lanka och Japan</span>.</p>';
+  h+='<p style="margin-top:12px">Till skillnad fr\u00e5n hinduismen grundades buddhismen av en person: <span class="person">Siddharta Gautama</span>, senare kallad <span class="person">Buddha</span>.</p>';
+  h+='<p style="margin-top:12px">Inom buddhismen tror m\u00e5nga att det <span class="fact">inte finns n\u00e5gra gudar alls</span>.</p>';
+  h+='</div>';
+
+  h+='<div class="task-area">';
+  h+='<h3>Uppgift</h3>';
+  h+='<p style="margin-bottom:14px"><strong>Sant eller falskt:</strong> \u201cBuddhismen har en grundare som heter Siddharta Gautama.\u201d</p>';
+  h+='<div>';
+  h+='<button class="btn-tf" id="tf1-sant" onclick="window._checkTF1(\'sant\')">SANT</button>';
+  h+='<button class="btn-tf" id="tf1-falskt" onclick="window._checkTF1(\'falskt\')">FALSKT</button>';
+  h+='</div>';
+  h+='<div class="feedback" id="fb1"></div>';
+  h+=renderHints(1,[
+    'L\u00e4s om hur buddhismen startade \u2013 vem grundade den?',
+    'Det st\u00e5r en person n\u00e4mnd i texten som startade allt.',
+    'Siddharta Gautama = Buddha. Han grundade buddhismen!'
+  ]);
+  h+='</div>';
+  return h;
+}
+
+window._checkTF1=function(ans){
+  if(lsGet(1,'status')==='completed') return;
+  var att=(parseInt(lsGet(1,'attempts'))||0)+1; lsSet(1,'attempts',att);
+  var s=document.getElementById('tf1-sant'), f=document.getElementById('tf1-falskt'), fb=document.getElementById('fb1');
+  lsSet(1,'answer',ans);
+  if(ans==='sant'){
+    s.className='btn-tf correct selected';
+    fb.className='feedback show success';
+    fb.innerHTML='Precis, Esther! Siddharta Gautama grundade buddhismen ungef\u00e4r 500 \u00e5r f\u00f6re Kristus. Han kallas ocks\u00e5 Buddha.';
+    completeTask(1,10);
+  } else {
+    f.className='btn-tf wrong selected';
+    fb.className='feedback show error';
+    fb.innerHTML='Inte riktigt, Esther. L\u00e4s texten en g\u00e5ng till \u2013 vem grundade buddhismen? F\u00f6rs\u00f6k igen!';
+    setTimeout(function(){ f.className='btn-tf'; fb.className='feedback'; },2000);
+  }
+};
+
+/* ===== PAGE 2 ===== */
+function renderP2(){
+  var h='';
+  h+='<div class="card">';
+  h+='<p><span class="person">Siddharta Gautama</span> f\u00f6ddes som prins i <span class="person">Lumbini (dagens Nepal)</span> ungef\u00e4r <span class="person">500 f.Kr.</span></p>';
+  h+='<p style="margin-top:12px">Han levde lyxigt men s\u00e5g lidande utanf\u00f6r palatset. Han l\u00e4mnade allt f\u00f6r att hitta svar p\u00e5 livets fr\u00e5gor.</p>';
+  h+='<p style="margin-top:12px">Efter l\u00e5ng meditation under ett tr\u00e4d i <span class="person">Bodh Gaya</span> n\u00e5dde han upplysning och blev <span class="concept">Buddha</span> = \u201cden uppv\u00e4ckte\u201d eller \u201cden upplyste\u201d.</p>';
+  h+='<div class="funfact-box">Visste du? Siddharta var prins och hade allt man kunde \u00f6nska sig \u2013 men valde att ge upp allt f\u00f6r att hj\u00e4lpa andra!</div>';
+  h+='</div>';
+
+  h+='<div class="task-area">';
+  h+='<h3>Uppgift</h3>';
+  h+='<p style="margin-bottom:14px"><strong>Vad betyder ordet Buddha?</strong></p>';
+  h+='<button class="btn-option" id="mc2-a" onclick="window._checkMC2(\'a\')">A) Den rike prinsen</button>';
+  h+='<button class="btn-option" id="mc2-b" onclick="window._checkMC2(\'b\')">B) Den uppv\u00e4ckte/upplyste</button>';
+  h+='<button class="btn-option" id="mc2-c" onclick="window._checkMC2(\'c\')">C) Den helige mannen</button>';
+  h+='<div class="feedback" id="fb2"></div>';
+  h+=renderHints(2,[
+    'Det handlar om vad som h\u00e4nde efter hans meditation\u2026',
+    'Han n\u00e5dde upplysning \u2013 vad kallas n\u00e5gon som \u00e4r upplyst?',
+    'Buddha = den uppv\u00e4ckte/upplyste'
+  ]);
+  h+='</div>';
+  return h;
+}
+
+window._checkMC2=function(ans){
+  if(lsGet(2,'status')==='completed') return;
+  var att=(parseInt(lsGet(2,'attempts'))||0)+1; lsSet(2,'attempts',att);
+  var fb=document.getElementById('fb2');
+  ['a','b','c'].forEach(function(x){ document.getElementById('mc2-'+x).className='btn-option'; });
+  lsSet(2,'answer',ans);
+  if(ans==='b'){
+    document.getElementById('mc2-b').className='btn-option correct selected';
+    fb.className='feedback show success';
+    fb.innerHTML='R\u00e4tt, Esther! Buddha betyder \u201cden uppv\u00e4ckte\u201d eller \u201cden upplyste\u201d. Bra jobbat!';
+    completeTask(2,10);
+  } else {
+    document.getElementById('mc2-'+ans).className='btn-option wrong selected';
+    fb.className='feedback show error';
+    fb.innerHTML='Inte riktigt. L\u00e4s texten igen \u2013 vad h\u00e4nde n\u00e4r Siddharta mediterade? F\u00f6rs\u00f6k igen!';
+    setTimeout(function(){ document.getElementById('mc2-'+ans).className='btn-option'; fb.className='feedback'; },2000);
+  }
+};
+
+/* ===== PAGE 3 ===== */
+function renderP3(){
+  var h='';
+  h+='<div class="card">';
+  h+='<p>Buddhas l\u00e4ra bygger p\u00e5 <span class="concept">de fyra \u00e4dla sanningarna</span>:</p>';
+  h+='<ol style="margin:12px 0 0 24px;line-height:2">';
+  h+='<li><span class="fact">Livet inneb\u00e4r lidande</span> (sjukdom, sorg, sm\u00e4rta).</li>';
+  h+='<li><span class="fact">Lidande orsakas av beg\u00e4r</span> (att vi vill ha saker).</li>';
+  h+='<li><span class="fact">Det g\u00e5r att slippa lidande</span>.</li>';
+  h+='<li><span class="fact">V\u00e4gen dit \u00e4r den \u00e5ttafaldiga v\u00e4gen</span>.</li>';
+  h+='</ol>';
+  h+='</div>';
+
+  h+='<div class="task-area">';
+  h+='<h3>Uppgift</h3>';
+  h+='<p style="margin-bottom:14px"><strong>S\u00e4tt de fyra sanningarna i r\u00e4tt ordning.</strong> V\u00e4lj r\u00e4tt nummer (1\u20134) f\u00f6r varje sanning:</p>';
+
+  var items=[
+    {key:'d',text:'V\u00e4gen dit \u00e4r den \u00e5ttafaldiga v\u00e4gen',correct:4},
+    {key:'a',text:'Livet inneb\u00e4r lidande',correct:1},
+    {key:'c',text:'Det g\u00e5r att slippa lidande',correct:3},
+    {key:'b',text:'Lidande orsakas av beg\u00e4r',correct:2}
+  ];
+
+  items.forEach(function(item){
+    h+='<div class="sort-item" id="sort3-'+item.key+'">';
+    h+='<select class="sort-select" id="sel3-'+item.key+'" aria-label="Ordning">';
+    h+='<option value="">-</option>';
+    h+='<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>';
+    h+='</select>';
+    h+='<span>'+item.text+'</span>';
+    h+='</div>';
+  });
+
+  h+='<button class="btn btn-primary" style="margin-top:12px" onclick="window._checkSort3()">Kontrollera</button>';
+  h+='<div class="feedback" id="fb3"></div>';
+  h+=renderHints(3,[
+    'B\u00f6rja med problemet \u2013 vad \u00e4r det f\u00f6rsta man m\u00e5ste f\u00f6rst\u00e5?',
+    'F\u00f6rst: vad \u00c4R problemet? Sen: vad ORSAKAR det? Sen: kan man g\u00f6ra n\u00e5got?',
+    'Lidande \u2192 Orsak \u2192 M\u00f6jlighet \u2192 V\u00e4gen'
+  ]);
+  h+='</div>';
+  return h;
+}
+
+window._checkSort3=function(){
+  if(lsGet(3,'status')==='completed') return;
+  var att=(parseInt(lsGet(3,'attempts'))||0)+1; lsSet(3,'attempts',att);
+  var correct={a:'1',b:'2',c:'3',d:'4'};
+  var allOk=true, answered={};
+  ['a','b','c','d'].forEach(function(k){
+    var sel=document.getElementById('sel3-'+k), item=document.getElementById('sort3-'+k);
+    answered[k]=sel.value;
+    item.classList.remove('correct','wrong');
+    if(sel.value===correct[k]) item.classList.add('correct');
+    else { item.classList.add('wrong'); allOk=false; }
+  });
+  lsSet(3,'answer',JSON.stringify(answered));
+  var fb=document.getElementById('fb3');
+  if(allOk){
+    fb.className='feedback show success';
+    fb.innerHTML='Fantastiskt, Esther! Du satte alla fyra sanningarna i r\u00e4tt ordning!';
+    ['a','b','c','d'].forEach(function(k){ document.getElementById('sel3-'+k).disabled=true; });
+    completeTask(3,10);
+  } else {
+    fb.className='feedback show error';
+    fb.innerHTML='Inte helt r\u00e4tt \u00e4nnu, Esther. T\u00e4nk p\u00e5 ordningen: f\u00f6rst problemet, sen orsaken, sen l\u00f6sningen, sen v\u00e4gen. F\u00f6rs\u00f6k igen!';
+  }
+};
+
+/* ===== PAGE 4 ===== */
+function renderP4(){
+  var h='';
+  h+='<div class="card">';
+  h+='<p><span class="concept">Den \u00e5ttafaldiga v\u00e4gen</span> visar hur man lever f\u00f6r att slippa lidande. Symbolen \u00e4r ett <span class="concept">hjul med 8 ekrar</span>.</p>';
+  h+='<p style="margin-top:12px">De 8 stegen:</p>';
+
+  // Wheel
+  h+='<div class="wheel-container"><div class="wheel">';
+  h+='<div class="wheel-center">\u00c5ttafaldiga<br>v\u00e4gen</div>';
+  var steps=['R\u00e4tt insikt','R\u00e4tt beslut','R\u00e4tt tal','R\u00e4tt handling','R\u00e4tt levnadss\u00e4tt','R\u00e4tt str\u00e4van','R\u00e4tt medvetenhet','R\u00e4tt meditation'];
+  var R=115;
+  for(var i=0;i<8;i++){
+    var a=(i*45-90)*Math.PI/180;
+    var x=140+R*Math.cos(a)-38;
+    var y=140+R*Math.sin(a)-10;
+    h+='<div class="wheel-item" style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px">'+(i+1)+'. '+steps[i]+'</div>';
+  }
+  // Spokes
+  for(var i=0;i<8;i++){
+    h+='<div class="wheel-spoke" style="transform:translate(-50%,0) rotate('+(i*45)+'deg);transform-origin:bottom center;left:50%;top:calc(50% - 97px)"></div>';
+  }
+  h+='</div></div>';
+  h+='</div>';
+
+  h+='<div class="task-area">';
+  h+='<h3>Uppgift</h3>';
+  h+='<p style="margin-bottom:14px"><strong>Fyll i:</strong></p>';
+  h+='<p style="margin-bottom:12px">\u201cSymbolen f\u00f6r den \u00e5ttafaldiga v\u00e4gen \u00e4r ett ';
+  h+='<input type="text" class="fill-input" id="fill4" placeholder="skriv h\u00e4r\u2026" style="width:150px;display:inline-block;vertical-align:middle" autocomplete="off">';
+  h+=' med 8 ekrar.\u201d</p>';
+  h+='<button class="btn btn-primary" style="margin-top:8px" onclick="window._checkFill4()">Kontrollera</button>';
+  h+='<div class="feedback" id="fb4"></div>';
+  h+=renderHints(4,[
+    'T\u00e4nk p\u00e5 formen \u2013 vad har ekrar?',
+    'Det \u00e4r runt och har ekrar\u2026',
+    'Ett h___'
+  ]);
+  h+='</div>';
+  return h;
+}
+
+window._checkFill4=function(){
+  if(lsGet(4,'status')==='completed') return;
+  var att=(parseInt(lsGet(4,'attempts'))||0)+1; lsSet(4,'attempts',att);
+  var inp=document.getElementById('fill4'), val=inp.value.trim().toLowerCase(), fb=document.getElementById('fb4');
+  lsSet(4,'answer',val);
+  if(val==='hjul'){
+    inp.className='fill-input correct'; inp.readOnly=true;
+    fb.className='feedback show success';
+    fb.innerHTML='R\u00e4tt, Esther! Symbolen \u00e4r ett hjul med 8 ekrar \u2013 en eker f\u00f6r varje steg p\u00e5 v\u00e4gen.';
+    completeTask(4,10);
+  } else {
+    inp.className='fill-input wrong';
+    fb.className='feedback show error';
+    fb.innerHTML='Inte riktigt. T\u00e4nk p\u00e5 vad som \u00e4r runt och har ekrar. F\u00f6rs\u00f6k igen!';
+    setTimeout(function(){ inp.className='fill-input'; fb.className='feedback'; },2500);
+  }
+};
+
+/* ===== PAGE 5 ===== */
+function renderP5(){
+  var h='';
+  h+='<div class="card">';
+  h+='<p>Den viktigaste heliga texten kallas <span class="concept">Tripitaka</span> (tre korgar). Andra texter: <span class="concept">Dhammapada</span> och Mahayana-sutror.</p>';
+  h+='<p style="margin-top:12px"><span class="concept">Buddhistiska tempel</span> har ofta stora buddhastatyer. Man t\u00e4nder ljus och l\u00e4gger blommor framf\u00f6r statyn.</p>';
+  h+='<p style="margin-top:12px">M\u00e5nga tempel har en <span class="concept">stupa</span> \u2013 en klockformad byggnad som \u00e4r helig.</p>';
+  h+='</div>';
+
+  h+='<div class="task-area">';
+  h+='<h3>Uppgift</h3>';
+  h+='<p style="margin-bottom:14px"><strong>Vad heter buddhismens viktigaste heliga text?</strong></p>';
+  h+='<button class="btn-option" id="mc5-a" onclick="window._checkMC5(\'a\')">A) Vedaskrifterna</button>';
+  h+='<button class="btn-option" id="mc5-b" onclick="window._checkMC5(\'b\')">B) Bibeln</button>';
+  h+='<button class="btn-option" id="mc5-c" onclick="window._checkMC5(\'c\')">C) Tripitaka</button>';
+  h+='<div class="feedback" id="fb5"></div>';
+  h+=renderHints(5,[
+    'Det \u00e4r INTE en hinduisk eller kristen text\u2026',
+    'Den kallas \u201ctre korgar\u201d p\u00e5 ett annat spr\u00e5k.',
+    'Tri = tre, pitaka = korgar = Tripitaka'
+  ]);
+  h+='</div>';
+  return h;
+}
+
+window._checkMC5=function(ans){
+  if(lsGet(5,'status')==='completed') return;
+  var att=(parseInt(lsGet(5,'attempts'))||0)+1; lsSet(5,'attempts',att);
+  var fb=document.getElementById('fb5');
+  ['a','b','c'].forEach(function(x){ document.getElementById('mc5-'+x).className='btn-option'; });
+  lsSet(5,'answer',ans);
+  if(ans==='c'){
+    document.getElementById('mc5-c').className='btn-option correct selected';
+    fb.className='feedback show success';
+    fb.innerHTML='Precis, Esther! Tripitaka (tre korgar) \u00e4r buddhismens viktigaste heliga text. Bra jobbat!';
+    completeTask(5,10);
+  } else {
+    document.getElementById('mc5-'+ans).className='btn-option wrong selected';
+    fb.className='feedback show error';
+    if(ans==='a') fb.innerHTML='Vedaskrifterna h\u00f6r till hinduismen. T\u00e4nk p\u00e5 vilken text som n\u00e4mns f\u00f6rst i texten ovan!';
+    else fb.innerHTML='Bibeln h\u00f6r till kristendomen. T\u00e4nk p\u00e5 vilken text som n\u00e4mns f\u00f6rst i texten ovan!';
+    setTimeout(function(){ document.getElementById('mc5-'+ans).className='btn-option'; fb.className='feedback'; },2500);
+  }
+};
+
+/* ===== PAGE 6 ===== */
+function renderP6(){
+  var h='';
+  h+='<div class="card">';
+  h+='<p>Buddhister ska f\u00f6lja <span class="fact">fem levnadsregler</span>:</p>';
+  h+='<ol style="margin:10px 0 0 24px;line-height:2">';
+  h+='<li>Inte d\u00f6da</li>';
+  h+='<li>Inte stj\u00e4la</li>';
+  h+='<li>Inte ljuga</li>';
+  h+='<li>Inte vara onyktrig</li>';
+  h+='<li>Inte ha ol\u00e4mpligt sexuellt beteende</li>';
+  h+='</ol>';
+  h+='<p style="margin-top:14px"><span class="concept">Meditation</span> \u00e4r mycket viktigt \u2013 att sitta stilla och fokusera. Munkar och nunnor lever enkelt och \u00e4gnar sig \u00e5t meditation och studier.</p>';
+  h+='<p style="margin-top:12px">M\u00e5let \u00e4r att n\u00e5 <span class="concept">nirvana</span>.</p>';
+  h+='</div>';
+
+  h+='<div class="task-area">';
+  h+='<h3>Uppgift</h3>';
+  h+='<p style="margin-bottom:14px"><strong>Sant eller falskt:</strong> \u201cBuddhismens levnadsregler s\u00e4ger att man inte f\u00e5r ljuga.\u201d</p>';
+  h+='<div>';
+  h+='<button class="btn-tf" id="tf6-sant" onclick="window._checkTF6(\'sant\')">SANT</button>';
+  h+='<button class="btn-tf" id="tf6-falskt" onclick="window._checkTF6(\'falskt\')">FALSKT</button>';
+  h+='</div>';
+  h+='<div class="feedback" id="fb6"></div>';
+  h+=renderHints(6,[
+    'R\u00e4kna upp reglerna i texten\u2026',
+    'Vilka fem saker ska man INTE g\u00f6ra?',
+    'Inte d\u00f6da, stj\u00e4la, LJUGA, vara onyktrig\u2026'
+  ]);
+  h+='</div>';
+  return h;
+}
+
+window._checkTF6=function(ans){
+  if(lsGet(6,'status')==='completed') return;
+  var att=(parseInt(lsGet(6,'attempts'))||0)+1; lsSet(6,'attempts',att);
+  var s=document.getElementById('tf6-sant'), f=document.getElementById('tf6-falskt'), fb=document.getElementById('fb6');
+  lsSet(6,'answer',ans);
+  if(ans==='sant'){
+    s.className='btn-tf correct selected';
+    fb.className='feedback show success';
+    fb.innerHTML='R\u00e4tt, Esther! \u201cInte ljuga\u201d \u00e4r en av buddhismens fem levnadsregler. Bra minne!';
+    completeTask(6,10);
+  } else {
+    f.className='btn-tf wrong selected';
+    fb.className='feedback show error';
+    fb.innerHTML='Hmm, l\u00e4s reglerna en g\u00e5ng till, Esther. St\u00e5r det n\u00e5got om att ljuga? F\u00f6rs\u00f6k igen!';
+    setTimeout(function(){ f.className='btn-tf'; fb.className='feedback'; },2000);
+  }
+};
+
+/* ===== PAGE 7 ===== */
+function renderP7(){
+  var h='';
+  h+='<div class="card">';
+  h+='<p><strong>Ritualer:</strong> <span class="concept">Meditation</span> och b\u00f6n varje dag. Tempelbes\u00f6k med ljus och blommor.</p>';
+  h+='<p style="margin-top:12px"><strong>Begravning:</strong> Kroppen kremeras eller begravs, munkar l\u00e4ser ur heliga texter.</p>';
+  h+='<p style="margin-top:12px"><strong>H\u00f6gtider:</strong> <span class="concept">Vesak</span> = den viktigaste h\u00f6gtiden, firar Buddhas f\u00f6delse, upplysning och d\u00f6d. Man smyckar tempel och ger g\u00e5vor.</p>';
+  h+='<div class="funfact-box">Visste du? Under Vesak dekorerar buddhister sina tempel med massor av ljus och blommor!</div>';
+  h+='</div>';
+
+  h+='<div class="task-area">';
+  h+='<h3>Uppgift</h3>';
+  h+='<p style="margin-bottom:14px"><strong>Fyll i:</strong></p>';
+  h+='<p style="margin-bottom:12px">\u201cDen viktigaste h\u00f6gtiden inom buddhismen heter ';
+  h+='<input type="text" class="fill-input" id="fill7" placeholder="skriv h\u00e4r\u2026" style="width:170px;display:inline-block;vertical-align:middle" autocomplete="off">';
+  h+='.\u201d</p>';
+  h+='<button class="btn btn-primary" style="margin-top:8px" onclick="window._checkFill7()">Kontrollera</button>';
+  h+='<div class="feedback" id="fb7"></div>';
+  h+=renderHints(7,[
+    'Det \u00e4r en h\u00f6gtid som firar Buddha\u2026',
+    'Den n\u00e4mns i texten ovan \u2013 titta under \u201cH\u00f6gtider\u201d.',
+    'Den b\u00f6rjar p\u00e5 V\u2026'
+  ]);
+  h+='</div>';
+  return h;
+}
+
+window._checkFill7=function(){
+  if(lsGet(7,'status')==='completed') return;
+  var att=(parseInt(lsGet(7,'attempts'))||0)+1; lsSet(7,'attempts',att);
+  var inp=document.getElementById('fill7'), val=inp.value.trim().toLowerCase(), fb=document.getElementById('fb7');
+  lsSet(7,'answer',val);
+  if(val==='vesak'){
+    inp.className='fill-input correct'; inp.readOnly=true;
+    fb.className='feedback show success';
+    fb.innerHTML='Helt r\u00e4tt, Esther! Vesak \u00e4r buddhismens viktigaste h\u00f6gtid. Den firar Buddhas f\u00f6delse, upplysning och d\u00f6d.';
+    completeTask(7,10);
+  } else {
+    inp.className='fill-input wrong';
+    fb.className='feedback show error';
+    fb.innerHTML='Inte riktigt. Titta i texten under \u201cH\u00f6gtider\u201d \u2013 vad heter den viktigaste? F\u00f6rs\u00f6k igen!';
+    setTimeout(function(){ inp.className='fill-input'; fb.className='feedback'; },2500);
+  }
+};
+
+/* ===== PAGE 8 ===== */
+function renderP8(){
+  var h='';
+
+  h+='<div class="reasoning-box">';
+  h+='<h3>Tips f\u00f6r att svara</h3>';
+  h+='<ul>';
+  h+='<li>Anv\u00e4nd egna ord \u2013 skriv s\u00e5 som du skulle f\u00f6rklara f\u00f6r en kompis</li>';
+  h+='<li>T\u00e4nk tillbaka p\u00e5 vad du l\u00e4st p\u00e5 de f\u00f6rra sidorna</li>';
+  h+='<li>Det finns inga \u201cfel\u201d svar \u2013 det viktiga \u00e4r att du f\u00f6rs\u00f6ker!</li>';
+  h+='<li>Skriv minst det antal ord som st\u00e5r vid varje fr\u00e5ga</li>';
+  h+='</ul>';
+  h+='</div>';
+
+  // Q1
+  h+='<div class="card">';
+  h+='<h3 style="color:#c08a9e">Fr\u00e5ga 1</h3>';
+  h+='<p><strong>Ber\u00e4tta om Buddhas liv med egna ord. Vem var han och vad h\u00e4nde?</strong></p>';
+  h+='<p style="font-size:13px;color:#6a6a6a;margin:6px 0">(Skriv minst 15 ord)</p>';
+  h+='<textarea class="free-text" id="q8-1" placeholder="Skriv ditt svar h\u00e4r, Esther\u2026" oninput="window._countWords(\'q8-1\',\'wc8-1\',15)"></textarea>';
+  h+='<div class="word-count" id="wc8-1">0 ord (minst 15)</div>';
+  h+='<details style="margin-top:10px"><summary style="cursor:pointer;color:#d4a5b5;font-size:14px">Visa exempelsvar</summary>';
+  h+='<div style="background:#e1ecf8;padding:12px;border-radius:8px;margin-top:8px;font-size:14px;line-height:1.6;color:#c08a9e">';
+  h+='Siddharta Gautama var en prins som levde i Lumbini, Nepal, ungef\u00e4r 500 f.Kr. Han s\u00e5g lidande utanf\u00f6r sitt palats och best\u00e4mde sig f\u00f6r att hitta svar. Efter l\u00e5ng meditation under ett tr\u00e4d i Bodh Gaya n\u00e5dde han upplysning och blev Buddha \u2013 den uppv\u00e4ckte.';
+  h+='</div></details>';
+  h+='</div>';
+
+  // Q2
+  h+='<div class="card">';
+  h+='<h3 style="color:#c08a9e">Fr\u00e5ga 2</h3>';
+  h+='<p><strong>N\u00e4mna de fyra \u00e4dla sanningarna.</strong></p>';
+  h+='<p style="font-size:13px;color:#6a6a6a;margin:6px 0">(Skriv minst 10 ord)</p>';
+  h+='<textarea class="free-text" id="q8-2" placeholder="Skriv ditt svar h\u00e4r, Esther\u2026" oninput="window._countWords(\'q8-2\',\'wc8-2\',10)"></textarea>';
+  h+='<div class="word-count" id="wc8-2">0 ord (minst 10)</div>';
+  h+='<details style="margin-top:10px"><summary style="cursor:pointer;color:#d4a5b5;font-size:14px">Visa exempelsvar</summary>';
+  h+='<div style="background:#e1ecf8;padding:12px;border-radius:8px;margin-top:8px;font-size:14px;line-height:1.6;color:#c08a9e">';
+  h+='1. Livet inneb\u00e4r lidande. 2. Lidande orsakas av beg\u00e4r. 3. Det g\u00e5r att slippa lidande. 4. V\u00e4gen dit \u00e4r den \u00e5ttafaldiga v\u00e4gen.';
+  h+='</div></details>';
+  h+='</div>';
+
+  // Q3
+  h+='<div class="card">';
+  h+='<h3 style="color:#c08a9e">Fr\u00e5ga 3</h3>';
+  h+='<p><strong>N\u00e4mna tv\u00e5 l\u00e4nder d\u00e4r buddhismen har m\u00e5nga troende.</strong></p>';
+  h+='<p style="font-size:13px;color:#6a6a6a;margin:6px 0">(Skriv minst 5 ord)</p>';
+  h+='<textarea class="free-text" id="q8-3" placeholder="Skriv ditt svar h\u00e4r, Esther\u2026" oninput="window._countWords(\'q8-3\',\'wc8-3\',5)"></textarea>';
+  h+='<div class="word-count" id="wc8-3">0 ord (minst 5)</div>';
+  h+='<details style="margin-top:10px"><summary style="cursor:pointer;color:#d4a5b5;font-size:14px">Visa exempelsvar</summary>';
+  h+='<div style="background:#e1ecf8;padding:12px;border-radius:8px;margin-top:8px;font-size:14px;line-height:1.6;color:#c08a9e">';
+  h+='Thailand och Kambodja \u00e4r tv\u00e5 l\u00e4nder med m\u00e5nga buddhister. Andra exempel \u00e4r Sri Lanka, Burma/Myanmar och Japan.';
+  h+='</div></details>';
+  h+='</div>';
+
+  // Self-assessment
+  h+='<div class="card">';
+  h+='<h3 style="color:#c08a9e">Hur k\u00e4ndes det?</h3>';
+  h+='<p>V\u00e4lj hur du k\u00e4nde dig n\u00e4r du svarade, Esther:</p>';
+  h+='<div class="assess-btns">';
+  h+='<button class="assess-btn" id="assess-easy" onclick="window._selfAssess(\'easy\')">Gick bra!</button>';
+  h+='<button class="assess-btn" id="assess-ok" onclick="window._selfAssess(\'ok\')">Det gick okej</button>';
+  h+='<button class="assess-btn" id="assess-hard" onclick="window._selfAssess(\'hard\')">Beh\u00f6ver \u00f6va mer</button>';
+  h+='</div>';
+  h+='</div>';
+
+  // Save button
+  h+='<div style="text-align:center;margin-top:16px">';
+  h+='<button class="btn btn-primary" id="saveChallenge" onclick="window._saveChallenge()" style="font-size:18px;padding:14px 32px">Spara mina svar</button>';
+  h+='</div>';
+
+  // Celebration
+  h+='<div class="celebration" id="celebration8">';
+  h+='<h2>Grattis, Esther!</h2>';
+  h+='<p>Du har g\u00e5tt igenom hela Del 6: Buddhismen! Du har l\u00e4rt dig massor om Buddha, de fyra sanningarna, den \u00e5ttafaldiga v\u00e4gen, heliga texter, levnadsregler och h\u00f6gtider. Fantastiskt jobbat!</p>';
+  h+='<div style="margin-top:20px">';
+  h+='<a href="del7-jamforelse.html" style="display:inline-block;padding:12px 28px;background:#d4a5b5;color:#fff;border-radius:12px;text-decoration:none;font-size:16px;font-weight:bold">N\u00e4sta avsnitt: \ud83d\udd0d J\u00e4mf\u00f6relse \u2192</a>';
+  h+='</div>';
+  h+='<div style="margin-top:10px"><a href="index.html" style="color:#d4a5b5;font-size:14px">Tillbaka till startsidan</a></div>';
+  h+='</div>';
+
+  return h;
+}
+
+window._countWords=function(tid,wcid,min){
+  var ta=document.getElementById(tid), wc=document.getElementById(wcid);
+  if(!ta||!wc) return;
+  var words=ta.value.trim().split(/\s+/).filter(function(w){return w.length>0}).length;
+  wc.textContent=words+' ord (minst '+min+')';
+  wc.style.color=words>=min?'#98d4a5':'#6a6a6a';
+  wc.style.fontWeight=words>=min?'bold':'normal';
+};
+
+var selfAssessVal='';
+window._selfAssess=function(val){
+  selfAssessVal=val;
+  lsSet(8,'assess',val);
+  ['easy','ok','hard'].forEach(function(v){
+    var el=document.getElementById('assess-'+v);
+    if(el) el.classList.toggle('selected',v===val);
+  });
+};
+
+window._saveChallenge=function(){
+  if(lsGet(8,'status')==='completed'){
+    var c=document.getElementById('celebration8'); if(c) c.classList.add('show');
+    return;
+  }
+  var q1=document.getElementById('q8-1').value.trim();
+  var q2=document.getElementById('q8-2').value.trim();
+  var q3=document.getElementById('q8-3').value.trim();
+  var w1=q1.split(/\s+/).filter(function(w){return w.length>0}).length;
+  var w2=q2.split(/\s+/).filter(function(w){return w.length>0}).length;
+  var w3=q3.split(/\s+/).filter(function(w){return w.length>0}).length;
+
+  if(w1<15||w2<10||w3<5){
+    alert('Skriv lite till, Esther! Kontrollera att du har tillr\u00e4ckligt m\u00e5nga ord i varje svar.');
+    return;
+  }
+
+  lsSet(8,'answer',JSON.stringify({q1:q1,q2:q2,q3:q3,assess:selfAssessVal}));
+  completeTask(8,20);
+  var c=document.getElementById('celebration8'); if(c) c.classList.add('show');
+  var btn=document.getElementById('saveChallenge');
+  if(btn){ btn.textContent='Redan sparat!'; btn.style.background='#98d4a5'; }
+};
+
+/* ===== STATE RESTORATION ===== */
+function restoreState(){
+  var pg=currentPage;
+  // Hints
+  var shown=parseInt(lsGet(pg,'hints'))||0;
+  for(var i=1;i<=shown;i++){
+    var box=document.getElementById('hintbox'+pg+'-'+i);
+    if(box) box.style.display='block';
+  }
+  enableHintButtons(pg);
+
+  if(lsGet(pg,'status')==='completed') restoreCompleted(pg);
+  else restoreInProgress(pg);
+}
+
+function restoreCompleted(pg){
+  switch(pg){
+    case 1:
+      var s=document.getElementById('tf1-sant');
+      if(s) s.className='btn-tf correct selected';
+      var fb=document.getElementById('fb1');
+      if(fb){ fb.className='feedback show success'; fb.innerHTML='Precis, Esther! Siddharta Gautama grundade buddhismen ungef\u00e4r 500 \u00e5r f\u00f6re Kristus. Han kallas ocks\u00e5 Buddha.'; }
+      break;
+    case 2:
+      var b=document.getElementById('mc2-b');
+      if(b) b.className='btn-option correct selected';
+      var fb=document.getElementById('fb2');
+      if(fb){ fb.className='feedback show success'; fb.innerHTML='R\u00e4tt, Esther! Buddha betyder \u201cden uppv\u00e4ckte\u201d eller \u201cden upplyste\u201d. Bra jobbat!'; }
+      break;
+    case 3:
+      var co={a:'1',b:'2',c:'3',d:'4'};
+      ['a','b','c','d'].forEach(function(k){
+        var sel=document.getElementById('sel3-'+k), item=document.getElementById('sort3-'+k);
+        if(sel){ sel.value=co[k]; sel.disabled=true; }
+        if(item) item.classList.add('correct');
+      });
+      var fb=document.getElementById('fb3');
+      if(fb){ fb.className='feedback show success'; fb.innerHTML='Fantastiskt, Esther! Du satte alla fyra sanningarna i r\u00e4tt ordning!'; }
+      break;
+    case 4:
+      var inp=document.getElementById('fill4');
+      if(inp){ inp.value='hjul'; inp.className='fill-input correct'; inp.readOnly=true; }
+      var fb=document.getElementById('fb4');
+      if(fb){ fb.className='feedback show success'; fb.innerHTML='R\u00e4tt, Esther! Symbolen \u00e4r ett hjul med 8 ekrar \u2013 en eker f\u00f6r varje steg p\u00e5 v\u00e4gen.'; }
+      break;
+    case 5:
+      var c=document.getElementById('mc5-c');
+      if(c) c.className='btn-option correct selected';
+      var fb=document.getElementById('fb5');
+      if(fb){ fb.className='feedback show success'; fb.innerHTML='Precis, Esther! Tripitaka (tre korgar) \u00e4r buddhismens viktigaste heliga text. Bra jobbat!'; }
+      break;
+    case 6:
+      var s=document.getElementById('tf6-sant');
+      if(s) s.className='btn-tf correct selected';
+      var fb=document.getElementById('fb6');
+      if(fb){ fb.className='feedback show success'; fb.innerHTML='R\u00e4tt, Esther! \u201cInte ljuga\u201d \u00e4r en av buddhismens fem levnadsregler. Bra minne!'; }
+      break;
+    case 7:
+      var inp=document.getElementById('fill7');
+      if(inp){ inp.value='Vesak'; inp.className='fill-input correct'; inp.readOnly=true; }
+      var fb=document.getElementById('fb7');
+      if(fb){ fb.className='feedback show success'; fb.innerHTML='Helt r\u00e4tt, Esther! Vesak \u00e4r buddhismens viktigaste h\u00f6gtid. Den firar Buddhas f\u00f6delse, upplysning och d\u00f6d.'; }
+      break;
+    case 8:
+      var saved=lsGet(8,'answer');
+      if(saved){
+        try{
+          var data=JSON.parse(saved);
+          var q1=document.getElementById('q8-1'),q2=document.getElementById('q8-2'),q3=document.getElementById('q8-3');
+          if(q1) q1.value=data.q1||'';
+          if(q2) q2.value=data.q2||'';
+          if(q3) q3.value=data.q3||'';
+          window._countWords('q8-1','wc8-1',15);
+          window._countWords('q8-2','wc8-2',10);
+          window._countWords('q8-3','wc8-3',5);
+        }catch(e){}
+      }
+      var assess=lsGet(8,'assess');
+      if(assess){ selfAssessVal=assess; window._selfAssess(assess); }
+      var c=document.getElementById('celebration8'); if(c) c.classList.add('show');
+      var btn=document.getElementById('saveChallenge');
+      if(btn){ btn.textContent='Redan sparat!'; btn.style.background='#98d4a5'; }
+      break;
+  }
+}
+
+function restoreInProgress(pg){
+  var ans=lsGet(pg,'answer');
+  if(!ans) return;
+  switch(pg){
+    case 3:
+      try{
+        var data=JSON.parse(ans);
+        ['a','b','c','d'].forEach(function(k){
+          var sel=document.getElementById('sel3-'+k);
+          if(sel&&data[k]) sel.value=data[k];
+        });
+      }catch(e){}
+      break;
+    case 4:
+      var inp=document.getElementById('fill4');
+      if(inp) inp.value=ans;
+      break;
+    case 7:
+      var inp=document.getElementById('fill7');
+      if(inp) inp.value=ans;
+      break;
+    case 8:
+      try{
+        var data=JSON.parse(ans);
+        var q1=document.getElementById('q8-1'),q2=document.getElementById('q8-2'),q3=document.getElementById('q8-3');
+        if(q1) q1.value=data.q1||'';
+        if(q2) q2.value=data.q2||'';
+        if(q3) q3.value=data.q3||'';
+        window._countWords('q8-1','wc8-1',15);
+        window._countWords('q8-2','wc8-2',10);
+        window._countWords('q8-3','wc8-3',5);
+      }catch(e){}
+      var assess=lsGet(8,'assess');
+      if(assess){ selfAssessVal=assess; window._selfAssess(assess); }
+      break;
+  }
+}
+
+/* ===== INIT ===== */
+function init(){
+  currentPage=1;
+  for(var i=1;i<=TOTAL_PAGES;i++){
+    if(lsGet(i,'status')!=='completed'){ currentPage=i; break; }
+    if(i===TOTAL_PAGES) currentPage=TOTAL_PAGES;
+  }
+  updatePointsDisplay();
+  updateProgressBar();
+  buildNav();
+  renderPage();
+  applyFontSize();
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>

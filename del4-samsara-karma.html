@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Del 4: Samsara och karma - Esthers religionskunskap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fdf6f9;--sidebar:#f8f0f4;--card:#fff;--border:#e8d5d0;--text:#4a4a4a;--text-light:#6a6a6a;
+  --primary:#d4a5b5;--primary-dark:#c08a9e;--success:#98d4a5;--success-bg:#e1f8e8;
+  --warning:#e8a94e;--error:#d4a0a0;
+  --concept:#7ba5c4;--fact-bg:#e1f8e8;--person:#d4a0a0;
+  --funfact:#c4a55a;--funfact-bg:#f8f4e1;--hint-bg:#f8f4e1;
+  --pause-bg:#efe1f8;
+}
+body{font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.7;color:var(--text);background:linear-gradient(135deg, #fdf6f9 0%, #f0f4f8 100%);min-height:100vh;display:flex}
+
+/* PROGRESS BAR */
+.progress-bar-top{position:fixed;top:0;left:0;width:100%;height:6px;background:var(--border);z-index:1000}
+.progress-bar-fill{height:100%;background:var(--success);transition:width 0.5s ease;border-radius:0 3px 3px 0}
+
+/* LEFT SIDEBAR */
+.sidebar-left{position:fixed;left:0;top:6px;width:220px;height:calc(100vh - 6px);background:var(--sidebar);border-right:1px solid var(--border);padding:24px 16px;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.sidebar-left h2{font-size:16px;color:var(--primary-dark);margin-bottom:16px;line-height:1.4}
+.nav-list{list-style:none;flex:1}
+.nav-item{display:block;padding:10px 12px;margin-bottom:4px;border-radius:8px;font-size:14px;color:var(--text);cursor:pointer;transition:all 0.2s;border:none;background:none;width:100%;text-align:left;font-family:Verdana,sans-serif;line-height:1.4}
+.nav-item:hover{background:rgba(212,165,181,0.15)}
+.nav-item.active{background:var(--primary);color:#fff;font-weight:bold}
+.nav-item.completed{color:var(--success)}
+.nav-item.completed::before{content:"✓ ";font-weight:bold}
+.nav-item.active.completed{color:#fff}
+.nav-item.active.completed::before{content:"✓ "}
+.back-link{display:block;margin-top:auto;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--primary);text-decoration:none}
+.back-link:hover{color:var(--primary-dark);text-decoration:underline}
+
+/* RIGHT SIDEBAR */
+.sidebar-right{position:fixed;right:0;top:6px;width:200px;height:calc(100vh - 6px);background:var(--sidebar);border-left:1px solid var(--border);padding:24px 14px;overflow-y:auto;z-index:100;display:flex;flex-direction:column;gap:16px}
+.points-box{background:var(--funfact-bg);border:2px solid var(--funfact);border-radius:12px;padding:16px;text-align:center}
+.points-box .number{font-size:32px;font-weight:bold;color:var(--funfact)}
+.points-box .label{font-size:12px;color:#8a7430;text-transform:uppercase;letter-spacing:0.5px}
+.tips-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13px;line-height:1.5;color:var(--text-light)}
+.tips-box strong{display:block;font-size:14px;color:var(--primary-dark);margin-bottom:6px}
+.pause-btn{display:block;width:100%;padding:12px;border:none;border-radius:12px;background:var(--pause-bg);color:#8b6b9b;font-family:Verdana,sans-serif;font-size:14px;font-weight:bold;cursor:pointer;min-height:44px;text-align:center;transition:opacity 0.2s}
+.pause-btn:hover{opacity:0.85}
+.font-controls{display:flex;gap:8px;justify-content:center}
+.font-btn{width:44px;height:44px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:16px;font-weight:bold;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.font-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* CENTER */
+.main-center{margin-left:220px;margin-right:200px;padding:30px 40px;max-width:calc(650px + 80px);min-height:100vh}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.page-header{margin-bottom:8px}
+.page-header h1{font-size:24px;color:var(--primary-dark);margin-bottom:4px}
+.page-goal{font-size:14px;color:var(--text-light);background:var(--sidebar);padding:8px 14px;border-radius:8px;margin-bottom:16px;line-height:1.5}
+.page-goal strong{color:var(--primary-dark)}
+
+/* INLINE STYLES */
+.concept{color:#7ba5c4;font-weight:bold;border-bottom:2px dotted #7ba5c4}
+.fact{background:#e8f5e9;padding:2px 6px;border-radius:4px;font-weight:bold}
+.person{color:#d4a0a0;font-weight:bold}
+.funfact-box{background:#f8f4e1;border-left:3px solid #c4a55a;padding:12px 16px;margin:14px 0;border-radius:0 8px 8px 0;font-size:16px;line-height:1.6}
+
+/* TASK AREA */
+.task-area{margin-top:20px;padding-top:18px;border-top:2px solid var(--border)}
+.task-label{font-size:14px;font-weight:bold;color:var(--primary-dark);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+.task-question{font-size:17px;margin-bottom:14px;line-height:1.6}
+
+/* FILL-IN */
+.fill-input{display:inline-block;border:2px solid var(--border);border-radius:8px;padding:6px 14px;font-family:Verdana,sans-serif;font-size:18px;width:200px;background:#fff;transition:border-color 0.2s}
+.fill-input:focus{outline:none;border-color:var(--primary)}
+.fill-input.correct{border-color:var(--success);background:var(--success-bg)}
+.fill-input.incorrect{border-color:var(--error);background:#fce8e5}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;border:none;border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;font-weight:bold;cursor:pointer;transition:all 0.2s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-primary:disabled{background:#c0c8d0;cursor:not-allowed}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#5a8e6e}
+.btn-outline{background:none;border:2px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-full{width:100%;justify-content:center}
+
+/* OPTIONS */
+.option-btn{display:block;width:100%;min-height:44px;padding:14px 18px;margin-bottom:8px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:16px;color:var(--text);cursor:pointer;text-align:left;transition:all 0.2s;line-height:1.5}
+.option-btn:hover:not(.selected):not(.correct):not(.incorrect){border-color:var(--primary);background:rgba(123,143,161,0.06)}
+.option-btn.selected{border-color:var(--primary);background:rgba(123,143,161,0.1)}
+.option-btn.correct{border-color:var(--success);background:var(--success-bg);color:#3a6b4a}
+.option-btn.incorrect{border-color:var(--error);background:#fce8e5;color:var(--error)}
+
+/* MATCH PAIRS */
+.match-container{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.match-column{display:flex;flex-direction:column;gap:10px;min-width:140px}
+.match-column-label{font-size:13px;font-weight:bold;color:var(--text-light);text-transform:uppercase;text-align:center;margin-bottom:4px}
+.match-item{min-height:44px;padding:10px 16px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:16px;cursor:pointer;text-align:center;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.match-item:hover:not(.matched){border-color:var(--primary)}
+.match-item.selected-match{border-color:var(--primary);background:rgba(123,143,161,0.12);box-shadow:0 0 0 2px rgba(123,143,161,0.3)}
+.match-item.matched{border-color:var(--success);background:var(--success-bg);color:#3a6b4a;cursor:default}
+.match-item.wrong-flash{border-color:var(--error);background:#fce8e5;animation:shake 0.4s}
+
+/* TEXTAREA */
+.text-answer{width:100%;min-height:100px;padding:14px;border:2px solid var(--border);border-radius:12px;font-family:Verdana,sans-serif;font-size:16px;line-height:1.6;color:var(--text);resize:vertical;transition:border-color 0.2s}
+.text-answer:focus{outline:none;border-color:var(--primary)}
+.word-count{font-size:13px;color:var(--text-light);margin-top:6px;text-align:right}
+
+/* REASONING BOX */
+.reasoning-box{background:var(--hint-bg);border:2px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;font-size:15px}
+.reasoning-box strong{display:block;margin-bottom:8px;color:var(--primary-dark)}
+.reasoning-box ul{margin-left:18px;font-size:14px;line-height:1.8;color:var(--text-light)}
+
+/* SELF ASSESSMENT */
+.self-assess{margin-top:14px;padding:14px;background:var(--sidebar);border-radius:12px}
+.self-assess p{font-size:14px;margin-bottom:8px;color:var(--primary-dark);font-weight:bold}
+.assess-btns{display:flex;gap:8px}
+.assess-btn{flex:1;min-height:44px;padding:8px;border:2px solid var(--border);border-radius:12px;background:var(--card);font-family:Verdana,sans-serif;font-size:14px;cursor:pointer;transition:all 0.2s;text-align:center}
+.assess-btn:hover{border-color:var(--primary)}
+.assess-btn.chosen{border-color:var(--success);background:var(--success-bg);font-weight:bold}
+
+/* HINTS */
+.hint-area{margin-top:14px}
+.hint-btn{background:var(--hint-bg);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-family:Verdana,sans-serif;font-size:14px;color:var(--text-light);cursor:pointer;transition:all 0.2s}
+.hint-btn:hover{border-color:var(--primary);color:var(--primary)}
+.hint-text{margin-top:8px;padding:10px 14px;background:var(--hint-bg);border-radius:8px;font-size:15px;color:var(--text);line-height:1.5;animation:fadeIn 0.3s}
+
+/* MODEL ANSWER */
+.model-answer{margin-top:14px;padding:16px;background:var(--success-bg);border:2px solid var(--success);border-radius:12px;font-size:15px;line-height:1.6;animation:fadeIn 0.4s}
+.model-answer strong{color:#3a6b4a;display:block;margin-bottom:6px}
+
+/* FEEDBACK */
+.feedback{margin-top:12px;padding:14px 16px;border-radius:12px;font-size:16px;line-height:1.5;animation:fadeIn 0.3s}
+.feedback.correct-fb{background:var(--success-bg);border:2px solid var(--success);color:#3a6b4a}
+.feedback.incorrect-fb{background:#fce8e5;border:2px solid var(--error);color:#8b4a40}
+.feedback.neutral-fb{background:var(--hint-bg);border:2px solid var(--border);color:var(--text)}
+
+/* NAVIGATION BOTTOM */
+.nav-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--border)}
+
+/* CELEBRATION */
+.celebration{text-align:center;padding:30px;animation:fadeIn 0.6s}
+.celebration h2{color:var(--success);font-size:24px;margin-bottom:10px}
+.celebration p{font-size:17px;color:var(--text-light);margin-bottom:20px}
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.confetti{position:absolute;width:10px;height:10px;border-radius:2px;animation:confettiFall linear forwards}
+
+/* SAMSARA CIRCLE */
+.samsara-circle{display:flex;justify-content:center;margin:20px 0}
+.samsara-svg{max-width:300px;width:100%}
+
+/* PAUSE OVERLAY */
+.pause-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(250,248,245,0.97);z-index:2000;justify-content:center;align-items:center;flex-direction:column;gap:20px}
+.pause-overlay.show{display:flex}
+.pause-content{text-align:center;max-width:400px;padding:40px}
+.pause-content h2{color:var(--primary-dark);margin-bottom:14px}
+.pause-content p{font-size:16px;color:var(--text-light);margin-bottom:24px;line-height:1.6}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes pop{0%{transform:scale(0.8);opacity:0}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+.pop-in{animation:pop 0.4s ease}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .sidebar-right{display:none}
+  .main-center{margin-right:0}
+}
+@media(max-width:800px){
+  .sidebar-left{display:none}
+  .main-center{margin-left:0;padding:20px 16px}
+  .mobile-nav{display:flex !important}
+}
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;width:100%;background:var(--sidebar);border-top:1px solid var(--border);padding:8px;z-index:200;justify-content:space-around;gap:6px}
+.mobile-nav button{flex:1;min-height:44px;border:none;border-radius:8px;background:var(--card);font-family:Verdana,sans-serif;font-size:13px;color:var(--text);cursor:pointer}
+.mobile-nav button.active{background:var(--primary);color:#fff;font-weight:bold}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-top"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+
+<!-- LEFT SIDEBAR -->
+<nav class="sidebar-left">
+  <h2>☸️ Del 4: Samsara och karma</h2>
+  <ul class="nav-list">
+    <li><button class="nav-item active" onclick="goToPage(1)" id="nav1">1. Samsara</button></li>
+    <li><button class="nav-item" onclick="goToPage(2)" id="nav2">2. Återfödelse</button></li>
+    <li><button class="nav-item" onclick="goToPage(3)" id="nav3">3. Karma</button></li>
+    <li><button class="nav-item" onclick="goToPage(4)" id="nav4">4. Moksha och Nirvana</button></li>
+    <li><button class="nav-item" onclick="goToPage(5)" id="nav5">5. Förhör dig själv</button></li>
+  </ul>
+  <a href="index.html" class="back-link">&#8592; Tillbaka till startsidan</a>
+</nav>
+
+<!-- RIGHT SIDEBAR -->
+<aside class="sidebar-right">
+  <div class="points-box">
+    <div class="number" id="pointsDisplay">0</div>
+    <div class="label">Poäng</div>
+  </div>
+  <div class="tips-box">
+    <strong>💡 Tips</strong>
+    Läs texten i lugn och ro. Använd ledtrådarna om du kör fast. Det finns inga dumma svar!
+  </div>
+  <button class="pause-btn" onclick="togglePause()">🧘 Ta en paus</button>
+  <div class="font-controls">
+    <button class="font-btn" onclick="changeFontSize(-2)" title="Mindre text" aria-label="Minska textstorlek">A-</button>
+    <button class="font-btn" onclick="changeFontSize(2)" title="Större text" aria-label="Öka textstorlek">A+</button>
+  </div>
+</aside>
+
+<!-- PAUSE OVERLAY -->
+<div class="pause-overlay" id="pauseOverlay">
+  <div class="pause-content">
+    <h2>Pausdags!</h2>
+    <p>Bra att du tar en paus. Prova att: sträcka på dig, dricka lite vatten, titta ut genom fönstret en stund, eller bara andas djupt tre gånger.</p>
+    <button class="btn btn-primary" onclick="togglePause()">Jag är redo igen</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main-center" id="mainContent">
+
+  <!-- ===== PAGE 1 ===== -->
+  <section class="page" id="page1" style="display:none">
+    <div class="card">
+      <div class="page-header"><h1>Samsara - det eviga kretsloppet</h1></div>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du förklara vad samsara betyder.</div>
+
+      <p><span class="concept">Samsara</span> betyder det eviga kretsloppet. Hinduism och buddhism tror att allt levande är del av en cirkel: födelse, liv, död och återfödelse. Det finns ingen början och inget slut - allt går runt.</p>
+
+      <p style="margin-top:10px">Tänk på naturen: höst, vinter, vår, sommar - och sedan höst igen!</p>
+
+      <!-- SAMSARA CIRCLE SVG -->
+      <div class="samsara-circle">
+        <svg class="samsara-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Samsara-cirkeln: födelse, liv, död, återfödelse">
+          <!-- Circle path -->
+          <circle cx="150" cy="150" r="110" fill="none" stroke="#e8d5d0" stroke-width="3"/>
+          <!-- Arrows along the circle -->
+          <path d="M150 40 A110 110 0 0 1 260 150" fill="none" stroke="#d4a5b5" stroke-width="3" marker-end="url(#arrowhead)"/>
+          <path d="M260 150 A110 110 0 0 1 150 260" fill="none" stroke="#d4a5b5" stroke-width="3" marker-end="url(#arrowhead)"/>
+          <path d="M150 260 A110 110 0 0 1 40 150" fill="none" stroke="#d4a5b5" stroke-width="3" marker-end="url(#arrowhead)"/>
+          <path d="M40 150 A110 110 0 0 1 150 40" fill="none" stroke="#d4a5b5" stroke-width="3" marker-end="url(#arrowhead)"/>
+          <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#d4a5b5"/>
+            </marker>
+          </defs>
+          <!-- Labels -->
+          <rect x="105" y="14" width="90" height="30" rx="8" fill="#eaf1f6" stroke="#5a7d9a" stroke-width="1.5"/>
+          <text x="150" y="34" text-anchor="middle" font-family="Verdana" font-size="13" fill="#5a7d9a" font-weight="bold">Födelse</text>
+
+          <rect x="228" y="135" width="60" height="30" rx="8" fill="#eaf1f6" stroke="#5a7d9a" stroke-width="1.5"/>
+          <text x="258" y="155" text-anchor="middle" font-family="Verdana" font-size="13" fill="#5a7d9a" font-weight="bold">Liv</text>
+
+          <rect x="115" y="252" width="70" height="30" rx="8" fill="#eaf1f6" stroke="#5a7d9a" stroke-width="1.5"/>
+          <text x="150" y="272" text-anchor="middle" font-family="Verdana" font-size="13" fill="#5a7d9a" font-weight="bold">Död</text>
+
+          <rect x="2" y="135" width="96" height="30" rx="8" fill="#eaf1f6" stroke="#5a7d9a" stroke-width="1.5"/>
+          <text x="50" y="155" text-anchor="middle" font-family="Verdana" font-size="13" fill="#5a7d9a" font-weight="bold">Återfödelse</text>
+        </svg>
+      </div>
+
+      <div class="task-area">
+        <div class="task-label">Uppgift</div>
+        <p class="task-question">Fyll i det ord som saknas:</p>
+        <p style="font-size:17px;line-height:2">Ordet <input type="text" class="fill-input" id="p1-input" placeholder="..." autocomplete="off" aria-label="Fyll i ordet"> betyder det eviga kretsloppet av födelse, död och återfödelse.</p>
+        <div style="margin-top:12px">
+          <button class="btn btn-primary" id="p1-check" onclick="checkPage1()">Kolla svar</button>
+        </div>
+        <div id="p1-feedback"></div>
+        <div class="hint-area">
+          <button class="hint-btn" id="p1-hint-btn" onclick="showHint(1)">Visa ledtråd</button>
+          <div id="p1-hints"></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <span></span>
+      <button class="btn btn-outline" onclick="goToPage(2)">Nästa &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 2 ===== -->
+  <section class="page" id="page2" style="display:none">
+    <div class="card">
+      <div class="page-header"><h1>Återfödelse</h1></div>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du förklara vad återfödelse innebär.</div>
+
+      <p>Inom hinduism och buddhism tror man på <span class="concept">återfödelse</span>. När något dör föds det på nytt. En människa behöver inte återfödas som människa - den kan födas som en blomma eller ett djur i nästa liv!</p>
+
+      <div class="funfact-box">
+        <strong>Visste du?</strong> Tanken om kretsloppet är som naturens eget kretslopp i Sverige - löven faller på hösten, allt verkar dö, men på våren kommer nya löv!
+      </div>
+
+      <div class="task-area">
+        <div class="task-label">Uppgift - sant eller falskt?</div>
+        <p class="task-question">"Enligt hinduism och buddhism kan en människa bara återfödas som en annan människa."</p>
+        <div>
+          <button class="option-btn" id="p2-true" onclick="checkPage2('sant')">Sant</button>
+          <button class="option-btn" id="p2-false" onclick="checkPage2('falskt')">Falskt</button>
+        </div>
+        <div id="p2-feedback"></div>
+        <div class="hint-area">
+          <button class="hint-btn" id="p2-hint-btn" onclick="showHint(2)">Visa ledtråd</button>
+          <div id="p2-hints"></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <button class="btn btn-outline" onclick="goToPage(1)">&#8592; Föregående</button>
+      <button class="btn btn-outline" onclick="goToPage(3)">Nästa &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 3 ===== -->
+  <section class="page" id="page3" style="display:none">
+    <div class="card">
+      <div class="page-header"><h1>Karma</h1></div>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du förklara vad karma är och hur det fungerar.</div>
+
+      <p><span class="concept">Karma</span> styr kretsloppet. Karma är en samling av dina handlingar - en moralisk lag.</p>
+
+      <p style="margin-top:12px"><span class="fact">Goda handlingar och tankar ger goda konsekvenser.</span></p>
+      <p style="margin-top:8px"><span class="fact">Dåliga handlingar och tankar ger dåliga konsekvenser.</span></p>
+
+      <p style="margin-top:12px">Den som samlar bra karma genom goda handlingar kan slippa återfödas!</p>
+
+      <div class="task-area">
+        <div class="task-label">Uppgift - vad tror du?</div>
+        <p class="task-question">Tänk dig att Amir alltid hjälper sina klasskompisar och är snäll mot alla. Enligt tron på karma, vad får Amir?</p>
+        <div>
+          <button class="option-btn" id="p3-a" onclick="checkPage3('a')">A) Dålig karma - dåliga konsekvenser</button>
+          <button class="option-btn" id="p3-b" onclick="checkPage3('b')">B) Bra karma - goda konsekvenser</button>
+        </div>
+        <div id="p3-feedback"></div>
+        <div class="hint-area">
+          <button class="hint-btn" id="p3-hint-btn" onclick="showHint(3)">Visa ledtråd</button>
+          <div id="p3-hints"></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <button class="btn btn-outline" onclick="goToPage(2)">&#8592; Föregående</button>
+      <button class="btn btn-outline" onclick="goToPage(4)">Nästa &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 4 ===== -->
+  <section class="page" id="page4" style="display:none">
+    <div class="card">
+      <div class="page-header"><h1>Moksha och Nirvana</h1></div>
+      <div class="page-goal"><strong>Mål:</strong> Efter den här sidan kan du förklara moksha och nirvana.</div>
+
+      <p>Målet för både hinduer och buddhister är att <span class="fact">bryta sig ur kretsloppet och slippa återfödas</span>. Men de har olika namn:</p>
+
+      <p style="margin-top:12px">Inom hinduism: <span class="concept">Moksha</span></p>
+      <p>Inom buddhism: <span class="concept">Nirvana</span></p>
+
+      <p style="margin-top:12px">För att nå dit behöver man samla bra karma och följa sin religions regler och kunskaper.</p>
+
+      <div class="task-area">
+        <div class="task-label">Uppgift - para ihop</div>
+        <p class="task-question">Klicka på ett begrepp och sedan på den religion det hör till:</p>
+        <div class="match-container" id="p4-match">
+          <div class="match-column">
+            <div class="match-column-label">Begrepp</div>
+            <div class="match-item" data-match-type="concept" data-match-id="moksha" onclick="matchClick(this)" id="m-moksha">Moksha</div>
+            <div class="match-item" data-match-type="concept" data-match-id="nirvana" onclick="matchClick(this)" id="m-nirvana">Nirvana</div>
+          </div>
+          <div class="match-column">
+            <div class="match-column-label">Religion</div>
+            <div class="match-item" data-match-type="religion" data-match-id="hinduism" onclick="matchClick(this)" id="m-hinduism">Hinduism</div>
+            <div class="match-item" data-match-type="religion" data-match-id="buddhism" onclick="matchClick(this)" id="m-buddhism">Buddhism</div>
+          </div>
+        </div>
+        <div id="p4-feedback"></div>
+        <div class="hint-area">
+          <button class="hint-btn" id="p4-hint-btn" onclick="showHint(4)">Visa ledtråd</button>
+          <div id="p4-hints"></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <button class="btn btn-outline" onclick="goToPage(3)">&#8592; Föregående</button>
+      <button class="btn btn-outline" onclick="goToPage(5)">Nästa &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 5 ===== -->
+  <section class="page" id="page5" style="display:none">
+    <div class="card">
+      <div class="page-header"><h1>Förhör dig själv - Samsara och karma</h1></div>
+      <div class="page-goal"><strong>Utmaning!</strong> Här visar du vad du kan. +20 poäng om du klarar allt!</div>
+
+      <div class="reasoning-box">
+        <strong>Hjälp att komma igång med ditt svar:</strong>
+        <ul>
+          <li>"Samsara betyder att..."</li>
+          <li>"Karma handlar om..."</li>
+          <li>"De hänger ihop för att..."</li>
+          <li>"Skillnaden är att..."</li>
+        </ul>
+      </div>
+
+      <!-- Q1 -->
+      <div id="p5-q1-area">
+        <div class="task-label">Fråga 1</div>
+        <p class="task-question">Förklara med egna ord vad samsara och karma betyder och hur de hänger ihop.</p>
+        <textarea class="text-answer" id="p5-q1-text" placeholder="Skriv ditt svar här..." oninput="updateWordCount(1)" aria-label="Ditt svar på fråga 1"></textarea>
+        <div class="word-count" id="p5-q1-wc">0 ord (minst 15)</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="p5-q1-submit" onclick="submitQ1()">Skicka svar</button>
+          <button class="btn btn-outline" id="p5-q1-model-btn" onclick="showModel(1)" style="display:none">Visa exempelsvar</button>
+        </div>
+        <div id="p5-q1-feedback"></div>
+        <div id="p5-q1-model" style="display:none">
+          <div class="model-answer">
+            <strong>Exempelsvar:</strong>
+            Samsara är det eviga kretsloppet av födelse, död och återfödelse. Karma är summan av dina handlingar. De hänger ihop för att karma styr vad som händer i kretsloppet - bra karma ger ett bättre nästa liv, och tillräckligt bra karma kan bryta kretsloppet helt.
+          </div>
+        </div>
+        <!-- Self assessment Q1 -->
+        <div class="self-assess" id="p5-q1-assess" style="display:none">
+          <p>Hur nöjd är du med ditt svar?</p>
+          <div class="assess-btns">
+            <button class="assess-btn" onclick="selfAssess(1,'unsure')">Osäker</button>
+            <button class="assess-btn" onclick="selfAssess(1,'ok')">Ganska bra</button>
+            <button class="assess-btn" onclick="selfAssess(1,'good')">Nöjd!</button>
+          </div>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+
+      <!-- Q2 -->
+      <div id="p5-q2-area">
+        <div class="task-label">Fråga 2</div>
+        <p class="task-question">Vad är skillnaden mellan moksha och nirvana?</p>
+        <textarea class="text-answer" id="p5-q2-text" placeholder="Skriv ditt svar här..." oninput="updateWordCount(2)" aria-label="Ditt svar på fråga 2"></textarea>
+        <div class="word-count" id="p5-q2-wc">0 ord (minst 8)</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="p5-q2-submit" onclick="submitQ2()">Skicka svar</button>
+          <button class="btn btn-outline" id="p5-q2-model-btn" onclick="showModel(2)" style="display:none">Visa exempelsvar</button>
+        </div>
+        <div id="p5-q2-feedback"></div>
+        <div id="p5-q2-model" style="display:none">
+          <div class="model-answer">
+            <strong>Exempelsvar:</strong>
+            Moksha och nirvana betyder båda att man bryter sig ur kretsloppet och slipper återfödas. Moksha är hinduismens namn och nirvana är buddhismens.
+          </div>
+        </div>
+        <!-- Self assessment Q2 -->
+        <div class="self-assess" id="p5-q2-assess" style="display:none">
+          <p>Hur nöjd är du med ditt svar?</p>
+          <div class="assess-btns">
+            <button class="assess-btn" onclick="selfAssess(2,'unsure')">Osäker</button>
+            <button class="assess-btn" onclick="selfAssess(2,'ok')">Ganska bra</button>
+            <button class="assess-btn" onclick="selfAssess(2,'good')">Nöjd!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CELEBRATION (hidden until all done) -->
+    <div id="celebration" style="display:none">
+      <div class="card celebration pop-in">
+        <h2>🎉 Fantastiskt, Esther!</h2>
+        <p>Du har klarat hela Del 4: Samsara och karma. Du kan vara riktigt stolt över dig själv!</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+          <a href="del5-hinduismen.html" class="btn btn-success" style="text-decoration:none">Nästa avsnitt: 🙏 Hinduismen &rarr;</a>
+          <a href="index.html" class="btn btn-outline" style="text-decoration:none">Tillbaka till startsidan</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bottom">
+      <button class="btn btn-outline" onclick="goToPage(4)">&#8592; Föregående</button>
+      <a href="index.html" class="btn btn-outline">Till startsidan</a>
+    </div>
+
+    <div style="margin-top:24px;padding-top:20px;border-top:2px solid #e8d5d0;text-align:center">
+      <a href="del5-hinduismen.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#98d4a5;color:#fff;border-radius:12px;text-decoration:none;font-family:Verdana,sans-serif;font-size:16px;font-weight:bold">Nästa del: 🙏 Hinduismen &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <button onclick="goToPage(1)" id="mob1">1</button>
+  <button onclick="goToPage(2)" id="mob2">2</button>
+  <button onclick="goToPage(3)" id="mob3">3</button>
+  <button onclick="goToPage(4)" id="mob4">4</button>
+  <button onclick="goToPage(5)" id="mob5">5</button>
+</div>
+
+<script>
+/* ========================================
+   STATE MANAGEMENT
+   ======================================== */
+const PREFIX = 'esther-so-religion-';
+const TOTAL_PAGES = 5;
+let currentPage = 1;
+let points = parseInt(localStorage.getItem(PREFIX + 'points')) || 0;
+
+// Hint data
+const HINTS = {
+  1: [
+    'Det är ett ord du just läste om...',
+    'Det beskriver cirkeln av liv.',
+    'Börjar på S.'
+  ],
+  2: [
+    'Läs texten ovan noga...',
+    'Kan man bara bli människa igen?',
+    'Man kan bli djur, blomma eller människa.'
+  ],
+  3: [
+    'Vad gör Amir? Bra eller dåliga saker?',
+    'Goda handlingar ger...',
+    'Goda handlingar = goda konsekvenser.'
+  ],
+  4: [
+    'Varje religion har sitt eget ord...',
+    'Tänk: M och H... N och B...',
+    'Moksha = hinduism, Nirvana = buddhism.'
+  ]
+};
+
+let hintIndex = {1:0, 2:0, 3:0, 4:0};
+
+// Match state for page 4
+let matchSelected = null;
+let matchCorrect = {moksha:false, nirvana:false};
+
+/* ========================================
+   LOCALSTORAGE HELPERS
+   ======================================== */
+function lsKey(key) { return PREFIX + key; }
+function lsGet(key) { return localStorage.getItem(lsKey(key)); }
+function lsSet(key, val) { localStorage.setItem(lsKey(key), val); }
+
+function addPoints(n) {
+  points += n;
+  localStorage.setItem(PREFIX + 'points', points);
+  updatePointsDisplay();
+}
+
+function updatePointsDisplay() {
+  document.getElementById('pointsDisplay').textContent = points;
+}
+
+/* ========================================
+   PAGE NAVIGATION
+   ======================================== */
+function goToPage(n) {
+  currentPage = n;
+  // Hide all pages
+  for (let i = 1; i <= TOTAL_PAGES; i++) {
+    document.getElementById('page' + i).style.display = 'none';
+  }
+  // Show target page
+  document.getElementById('page' + n).style.display = 'block';
+  // Update nav
+  updateNav();
+  // Save current page
+  lsSet('del4-currentPage', n);
+  // Scroll to top
+  window.scrollTo(0, 0);
+}
+
+function updateNav() {
+  // Left sidebar nav items
+  for (let i = 1; i <= TOTAL_PAGES; i++) {
+    const el = document.getElementById('nav' + i);
+    const mob = document.getElementById('mob' + i);
+    el.classList.remove('active');
+    if (mob) mob.classList.remove('active');
+
+    const status = lsGet('del4-page' + i + '-status');
+    if (status === 'completed') {
+      el.classList.add('completed');
+    } else {
+      el.classList.remove('completed');
+    }
+    if (i === currentPage) {
+      el.classList.add('active');
+      if (mob) mob.classList.add('active');
+    }
+  }
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  let completed = 0;
+  for (let i = 1; i <= TOTAL_PAGES; i++) {
+    if (lsGet('del4-page' + i + '-status') === 'completed') completed++;
+  }
+  const pct = (completed / TOTAL_PAGES) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+/* ========================================
+   FONT SIZE
+   ======================================== */
+let fontSize = parseInt(localStorage.getItem(PREFIX + 'fontSize')) || 18;
+
+function changeFontSize(delta) {
+  fontSize = Math.max(14, Math.min(28, fontSize + delta));
+  document.body.style.fontSize = fontSize + 'px';
+  localStorage.setItem(PREFIX + 'fontSize', fontSize);
+}
+
+/* ========================================
+   PAUSE
+   ======================================== */
+function togglePause() {
+  const overlay = document.getElementById('pauseOverlay');
+  overlay.classList.toggle('show');
+}
+
+/* ========================================
+   HINTS
+   ======================================== */
+function showHint(page) {
+  const hints = HINTS[page];
+  if (!hints) return;
+  const idx = hintIndex[page];
+  if (idx >= hints.length) return;
+
+  const container = document.getElementById('p' + page + '-hints');
+  const div = document.createElement('div');
+  div.className = 'hint-text';
+  div.textContent = 'Ledtråd ' + (idx + 1) + ': ' + hints[idx];
+  container.appendChild(div);
+
+  hintIndex[page]++;
+
+  // Save hint count
+  lsSet('del4-page' + page + '-hints', hintIndex[page]);
+
+  // Hide button if no more hints
+  if (hintIndex[page] >= hints.length) {
+    document.getElementById('p' + page + '-hint-btn').style.display = 'none';
+  }
+}
+
+function restoreHints(page) {
+  const saved = parseInt(lsGet('del4-page' + page + '-hints')) || 0;
+  const hints = HINTS[page];
+  if (!hints) return;
+  const container = document.getElementById('p' + page + '-hints');
+  for (let i = 0; i < saved && i < hints.length; i++) {
+    const div = document.createElement('div');
+    div.className = 'hint-text';
+    div.textContent = 'Ledtråd ' + (i + 1) + ': ' + hints[i];
+    container.appendChild(div);
+  }
+  hintIndex[page] = saved;
+  if (saved >= hints.length) {
+    const btn = document.getElementById('p' + page + '-hint-btn');
+    if (btn) btn.style.display = 'none';
+  }
+}
+
+/* ========================================
+   PAGE 1: FILL IN
+   ======================================== */
+function checkPage1() {
+  const input = document.getElementById('p1-input');
+  const val = input.value.trim().toLowerCase();
+  const fb = document.getElementById('p1-feedback');
+  const attempts = (parseInt(lsGet('del4-page1-attempts')) || 0) + 1;
+  lsSet('del4-page1-attempts', attempts);
+
+  if (val === 'samsara') {
+    input.classList.remove('incorrect');
+    input.classList.add('correct');
+    input.disabled = true;
+    document.getElementById('p1-check').disabled = true;
+    fb.innerHTML = '<div class="feedback correct-fb">Precis rätt, Esther! Samsara är det eviga kretsloppet. Bra jobbat!</div>';
+    if (lsGet('del4-page1-status') !== 'completed') {
+      addPoints(10);
+    }
+    lsSet('del4-page1-status', 'completed');
+    lsSet('del4-page1-answer', val);
+    updateNav();
+  } else {
+    input.classList.remove('correct');
+    input.classList.add('incorrect');
+    fb.innerHTML = '<div class="feedback incorrect-fb">Inte riktigt - försök igen! Kolla texten ovan eller använd en ledtråd.</div>';
+    setTimeout(() => input.classList.remove('incorrect'), 1500);
+  }
+}
+
+function restorePage1() {
+  if (lsGet('del4-page1-status') === 'completed') {
+    const input = document.getElementById('p1-input');
+    input.value = lsGet('del4-page1-answer') || 'samsara';
+    input.classList.add('correct');
+    input.disabled = true;
+    document.getElementById('p1-check').disabled = true;
+    document.getElementById('p1-feedback').innerHTML = '<div class="feedback correct-fb">Precis rätt, Esther! Samsara är det eviga kretsloppet. Bra jobbat!</div>';
+  }
+  restoreHints(1);
+}
+
+/* ========================================
+   PAGE 2: TRUE/FALSE
+   ======================================== */
+function checkPage2(answer) {
+  const fb = document.getElementById('p2-feedback');
+  const trueBtn = document.getElementById('p2-true');
+  const falseBtn = document.getElementById('p2-false');
+  const attempts = (parseInt(lsGet('del4-page2-attempts')) || 0) + 1;
+  lsSet('del4-page2-attempts', attempts);
+
+  trueBtn.classList.remove('selected', 'correct', 'incorrect');
+  falseBtn.classList.remove('selected', 'correct', 'incorrect');
+
+  if (answer === 'falskt') {
+    falseBtn.classList.add('correct');
+    trueBtn.classList.add('incorrect');
+    trueBtn.disabled = true;
+    falseBtn.disabled = true;
+    fb.innerHTML = '<div class="feedback correct-fb">Helt rätt! Man kan återfödas som vad som helst - en annan människa, ett djur eller till och med en blomma!</div>';
+    if (lsGet('del4-page2-status') !== 'completed') {
+      addPoints(10);
+    }
+    lsSet('del4-page2-status', 'completed');
+    lsSet('del4-page2-answer', 'falskt');
+    updateNav();
+  } else {
+    trueBtn.classList.add('incorrect');
+    fb.innerHTML = '<div class="feedback incorrect-fb">Inte riktigt. Läs texten en gång till - kan man bara bli människa? Försök igen!</div>';
+    setTimeout(() => trueBtn.classList.remove('incorrect'), 1500);
+  }
+}
+
+function restorePage2() {
+  if (lsGet('del4-page2-status') === 'completed') {
+    const trueBtn = document.getElementById('p2-true');
+    const falseBtn = document.getElementById('p2-false');
+    falseBtn.classList.add('correct');
+    trueBtn.classList.add('incorrect');
+    trueBtn.disabled = true;
+    falseBtn.disabled = true;
+    document.getElementById('p2-feedback').innerHTML = '<div class="feedback correct-fb">Helt rätt! Man kan återfödas som vad som helst - en annan människa, ett djur eller till och med en blomma!</div>';
+  }
+  restoreHints(2);
+}
+
+/* ========================================
+   PAGE 3: SCENARIO
+   ======================================== */
+function checkPage3(answer) {
+  const fb = document.getElementById('p3-feedback');
+  const btnA = document.getElementById('p3-a');
+  const btnB = document.getElementById('p3-b');
+  const attempts = (parseInt(lsGet('del4-page3-attempts')) || 0) + 1;
+  lsSet('del4-page3-attempts', attempts);
+
+  btnA.classList.remove('selected', 'correct', 'incorrect');
+  btnB.classList.remove('selected', 'correct', 'incorrect');
+
+  if (answer === 'b') {
+    btnB.classList.add('correct');
+    btnA.classList.add('incorrect');
+    btnA.disabled = true;
+    btnB.disabled = true;
+    fb.innerHTML = '<div class="feedback correct-fb">Snyggt! Amir gör goda handlingar, så han samlar bra karma som ger goda konsekvenser. Du förstår karma!</div>';
+    if (lsGet('del4-page3-status') !== 'completed') {
+      addPoints(10);
+    }
+    lsSet('del4-page3-status', 'completed');
+    lsSet('del4-page3-answer', 'b');
+    updateNav();
+  } else {
+    btnA.classList.add('incorrect');
+    fb.innerHTML = '<div class="feedback incorrect-fb">Hmm, tänk efter - Amir hjälper och är snäll. Är det goda eller dåliga handlingar? Försök igen!</div>';
+    setTimeout(() => btnA.classList.remove('incorrect'), 1500);
+  }
+}
+
+function restorePage3() {
+  if (lsGet('del4-page3-status') === 'completed') {
+    const btnA = document.getElementById('p3-a');
+    const btnB = document.getElementById('p3-b');
+    btnB.classList.add('correct');
+    btnA.classList.add('incorrect');
+    btnA.disabled = true;
+    btnB.disabled = true;
+    document.getElementById('p3-feedback').innerHTML = '<div class="feedback correct-fb">Snyggt! Amir gör goda handlingar, så han samlar bra karma som ger goda konsekvenser. Du förstår karma!</div>';
+  }
+  restoreHints(3);
+}
+
+/* ========================================
+   PAGE 4: MATCH PAIRS
+   ======================================== */
+function matchClick(el) {
+  // If already matched, ignore
+  if (el.classList.contains('matched')) return;
+
+  const type = el.dataset.matchType;
+  const id = el.dataset.matchId;
+
+  if (!matchSelected) {
+    // First selection
+    matchSelected = {el, type, id};
+    el.classList.add('selected-match');
+  } else {
+    // Second selection
+    if (matchSelected.type === type) {
+      // Same column: switch selection
+      matchSelected.el.classList.remove('selected-match');
+      matchSelected = {el, type, id};
+      el.classList.add('selected-match');
+      return;
+    }
+
+    // Different columns: check match
+    const concept = type === 'concept' ? id : matchSelected.id;
+    const religion = type === 'religion' ? id : matchSelected.id;
+
+    const isCorrect = (concept === 'moksha' && religion === 'hinduism') ||
+                      (concept === 'nirvana' && religion === 'buddhism');
+
+    if (isCorrect) {
+      el.classList.add('matched');
+      matchSelected.el.classList.remove('selected-match');
+      matchSelected.el.classList.add('matched');
+      matchCorrect[concept] = true;
+
+      // Check if all matched
+      if (matchCorrect.moksha && matchCorrect.nirvana) {
+        const fb = document.getElementById('p4-feedback');
+        fb.innerHTML = '<div class="feedback correct-fb">Perfekt, Esther! Moksha hör till hinduism och nirvana hör till buddhism. Du har koll!</div>';
+        if (lsGet('del4-page4-status') !== 'completed') {
+          addPoints(10);
+        }
+        lsSet('del4-page4-status', 'completed');
+        lsSet('del4-page4-answer', 'matched');
+        updateNav();
+      }
+    } else {
+      // Wrong match - flash
+      el.classList.add('wrong-flash');
+      matchSelected.el.classList.add('wrong-flash');
+      const prevSel = matchSelected.el;
+      setTimeout(() => {
+        el.classList.remove('wrong-flash');
+        prevSel.classList.remove('wrong-flash');
+        prevSel.classList.remove('selected-match');
+      }, 500);
+    }
+    matchSelected = null;
+  }
+}
+
+function restorePage4() {
+  if (lsGet('del4-page4-status') === 'completed') {
+    // Mark all as matched
+    ['m-moksha','m-nirvana','m-hinduism','m-buddhism'].forEach(id => {
+      document.getElementById(id).classList.add('matched');
+    });
+    matchCorrect = {moksha:true, nirvana:true};
+    document.getElementById('p4-feedback').innerHTML = '<div class="feedback correct-fb">Perfekt, Esther! Moksha hör till hinduism och nirvana hör till buddhism. Du har koll!</div>';
+  }
+  restoreHints(4);
+}
+
+/* ========================================
+   PAGE 5: OPEN QUESTIONS
+   ======================================== */
+function updateWordCount(q) {
+  const textarea = document.getElementById('p5-q' + q + '-text');
+  const wcEl = document.getElementById('p5-q' + q + '-wc');
+  const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+  const min = q === 1 ? 15 : 8;
+  wcEl.textContent = words + ' ord (minst ' + min + ')';
+  if (words >= min) {
+    wcEl.style.color = 'var(--success)';
+  } else {
+    wcEl.style.color = 'var(--text-light)';
+  }
+}
+
+function submitQ1() {
+  const textarea = document.getElementById('p5-q1-text');
+  const text = textarea.value.trim();
+  const words = text.split(/\s+/).filter(w => w.length > 0).length;
+  const fb = document.getElementById('p5-q1-feedback');
+
+  if (words < 15) {
+    fb.innerHTML = '<div class="feedback neutral-fb">Skriv lite till - du behöver minst 15 ord. Du klarar det!</div>';
+    return;
+  }
+
+  textarea.disabled = true;
+  document.getElementById('p5-q1-submit').disabled = true;
+  document.getElementById('p5-q1-model-btn').style.display = 'inline-flex';
+  document.getElementById('p5-q1-assess').style.display = 'block';
+  fb.innerHTML = '<div class="feedback correct-fb">Bra jobbat, Esther! Du har skrivit ett svar. Jämför gärna med exempelsvaret och bedöm själv hur det gick.</div>';
+
+  lsSet('del4-page5-q1-answer', text);
+  lsSet('del4-page5-q1-submitted', 'true');
+  checkPage5Complete();
+}
+
+function submitQ2() {
+  const textarea = document.getElementById('p5-q2-text');
+  const text = textarea.value.trim();
+  const words = text.split(/\s+/).filter(w => w.length > 0).length;
+  const fb = document.getElementById('p5-q2-feedback');
+
+  if (words < 8) {
+    fb.innerHTML = '<div class="feedback neutral-fb">Skriv lite till - du behöver minst 8 ord. Du klarar det!</div>';
+    return;
+  }
+
+  textarea.disabled = true;
+  document.getElementById('p5-q2-submit').disabled = true;
+  document.getElementById('p5-q2-model-btn').style.display = 'inline-flex';
+  document.getElementById('p5-q2-assess').style.display = 'block';
+  fb.innerHTML = '<div class="feedback correct-fb">Fint svar! Jämför med exempelsvaret och bedöm själv hur du tycker det gick.</div>';
+
+  lsSet('del4-page5-q2-answer', text);
+  lsSet('del4-page5-q2-submitted', 'true');
+  checkPage5Complete();
+}
+
+function showModel(q) {
+  document.getElementById('p5-q' + q + '-model').style.display = 'block';
+  document.getElementById('p5-q' + q + '-model-btn').style.display = 'none';
+}
+
+function selfAssess(q, level) {
+  const btns = document.querySelectorAll('#p5-q' + q + '-assess .assess-btn');
+  btns.forEach(b => b.classList.remove('chosen'));
+  event.target.classList.add('chosen');
+  lsSet('del4-page5-q' + q + '-assess', level);
+  checkPage5Complete();
+}
+
+function checkPage5Complete() {
+  const q1Done = lsGet('del4-page5-q1-submitted') === 'true' && lsGet('del4-page5-q1-assess');
+  const q2Done = lsGet('del4-page5-q2-submitted') === 'true' && lsGet('del4-page5-q2-assess');
+
+  if (q1Done && q2Done) {
+    if (lsGet('del4-page5-status') !== 'completed') {
+      addPoints(20);
+      lsSet('del4-page5-status', 'completed');
+    }
+    updateNav();
+    // Check if ALL pages complete
+    checkAllComplete();
+  }
+}
+
+function checkAllComplete() {
+  let allDone = true;
+  for (let i = 1; i <= TOTAL_PAGES; i++) {
+    if (lsGet('del4-page' + i + '-status') !== 'completed') {
+      allDone = false;
+      break;
+    }
+  }
+  if (allDone) {
+    document.getElementById('celebration').style.display = 'block';
+    launchConfetti();
+  }
+}
+
+function restorePage5() {
+  // Q1
+  if (lsGet('del4-page5-q1-submitted') === 'true') {
+    const textarea = document.getElementById('p5-q1-text');
+    textarea.value = lsGet('del4-page5-q1-answer') || '';
+    textarea.disabled = true;
+    document.getElementById('p5-q1-submit').disabled = true;
+    document.getElementById('p5-q1-model-btn').style.display = 'inline-flex';
+    document.getElementById('p5-q1-assess').style.display = 'block';
+    document.getElementById('p5-q1-feedback').innerHTML = '<div class="feedback correct-fb">Bra jobbat, Esther! Du har skrivit ett svar. Jämför gärna med exempelsvaret och bedöm själv hur det gick.</div>';
+    updateWordCount(1);
+    // Restore assessment
+    const a1 = lsGet('del4-page5-q1-assess');
+    if (a1) {
+      const btns = document.querySelectorAll('#p5-q1-assess .assess-btn');
+      btns.forEach(b => {
+        const map = {'unsure':'Osäker','ok':'Ganska bra','good':'Nöjd!'};
+        if (b.textContent === map[a1]) b.classList.add('chosen');
+      });
+    }
+  }
+
+  // Q2
+  if (lsGet('del4-page5-q2-submitted') === 'true') {
+    const textarea = document.getElementById('p5-q2-text');
+    textarea.value = lsGet('del4-page5-q2-answer') || '';
+    textarea.disabled = true;
+    document.getElementById('p5-q2-submit').disabled = true;
+    document.getElementById('p5-q2-model-btn').style.display = 'inline-flex';
+    document.getElementById('p5-q2-assess').style.display = 'block';
+    document.getElementById('p5-q2-feedback').innerHTML = '<div class="feedback correct-fb">Fint svar! Jämför med exempelsvaret och bedöm själv hur du tycker det gick.</div>';
+    updateWordCount(2);
+    const a2 = lsGet('del4-page5-q2-assess');
+    if (a2) {
+      const btns = document.querySelectorAll('#p5-q2-assess .assess-btn');
+      btns.forEach(b => {
+        const map = {'unsure':'Osäker','ok':'Ganska bra','good':'Nöjd!'};
+        if (b.textContent === map[a2]) b.classList.add('chosen');
+      });
+    }
+  }
+
+  // Check if already all complete
+  if (lsGet('del4-page5-status') === 'completed') {
+    checkAllComplete();
+  }
+}
+
+/* ========================================
+   CONFETTI
+   ======================================== */
+function launchConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+
+  const colors = ['#d4a5b5','#98d4a5','#e8a94e','#d4a0a0','#c4a55a','#7ba5c4'];
+  for (let i = 0; i < 60; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+    confetti.style.animationDelay = Math.random() * 1.5 + 's';
+    confetti.style.width = (6 + Math.random() * 8) + 'px';
+    confetti.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(confetti);
+  }
+
+  setTimeout(() => container.remove(), 5000);
+}
+
+/* ========================================
+   INITIALIZATION
+   ======================================== */
+function init() {
+  // Restore font size
+  if (fontSize !== 18) {
+    document.body.style.fontSize = fontSize + 'px';
+  }
+
+  // Restore points
+  updatePointsDisplay();
+
+  // Restore all page states
+  restorePage1();
+  restorePage2();
+  restorePage3();
+  restorePage4();
+  restorePage5();
+
+  // Go to saved page or page 1
+  const savedPage = parseInt(lsGet('del4-currentPage')) || 1;
+  goToPage(savedPage);
+}
+
+// Allow Enter key to submit on page 1
+document.getElementById('p1-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    checkPage1();
+  }
+});
+
+init();
+</script>
+</body>
+</html>
